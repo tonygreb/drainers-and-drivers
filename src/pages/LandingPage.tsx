@@ -359,7 +359,7 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="mx-auto w-full max-w-[340px]">
             <img
-              src="/images/tony-portrait.webp"
+              src="/images/tony-instructor-casual.webp"
               alt="Tony Grebmeier portrait"
               width={800}
               height={1000}
