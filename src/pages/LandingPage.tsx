@@ -54,84 +54,137 @@ const lessons = [
 export default function LandingPage() {
   return (
     <Layout dark>
-      {/* CINEMATIC MASTERCLASS HERO */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-charcoal">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            background:
-              "radial-gradient(circle at 72% 35%, rgba(200,155,60,0.14), transparent 52%), radial-gradient(circle at 20% 80%, rgba(200,155,60,0.06), transparent 45%)",
-          }}
-        />
+      {/* GOLD EDITORIAL HERO — NO PORTRAIT */}
+      <section className="dd-hero relative overflow-hidden border-b border-white/10 bg-charcoal">
+        <div className="dd-hero-art pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="dd-hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="dd-hero-beam pointer-events-none absolute inset-x-0 top-0 h-px" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-3 sm:py-16 lg:py-20">
-          <div className="grid items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
-            {/* Mobile-first visual: Tony portrait right on first screen */}
-            <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[360px] lg:order-2 lg:max-w-[440px]">
-              <img
-                src="/images/tony-portrait.webp"
-                alt="Tony Grebmeier, instructor for Drainers and Drivers"
-                width={800}
-                height={1000}
-                className="portrait-vignette mx-auto aspect-[4/4.2] w-full object-cover object-top sm:aspect-[4/4.8]"
-              />
-              {/* Floating workbook badge on desktop/tablet */}
-              <div className="hidden items-center gap-3 rounded-xl border border-white/12 bg-charcoal-2/90 p-2.5 shadow-2xl backdrop-blur-md sm:absolute sm:bottom-5 sm:left-0 sm:flex">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-6 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-16 lg:pt-14">
+          <div className="relative z-10 text-center lg:text-left">
+            <p className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-bronze-2 shadow-[0_0_10px_#ddb356]" aria-hidden="true" />
+              Drainers &amp; Drivers
+            </p>
+            <h1 className="mt-4 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.6rem]">
+              See what drains you and choose what{" "}
+              <span className="dd-hero-accent italic">drives you</span>
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-[1.02rem] leading-relaxed text-cream/84 sm:text-lg lg:mx-0">
+              Five focused days help you name the habits and distractions that quietly drain your energy, then build the drivers that bring you back to what matters.
+            </p>
+
+            <div className="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <a
+                href="#enroll"
+                className="dd-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-bronze px-8 text-sm font-semibold tracking-[0.06em] text-charcoal sm:w-auto"
+              >
+                Start Class Free
+              </a>
+              <a
+                href="#lessons"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full border border-bronze/40 bg-white/[0.02] px-7 text-sm font-medium text-cream/92 transition hover:border-bronze hover:bg-bronze/10 sm:w-auto"
+              >
+                Browse Lesson Plan
+              </a>
+            </div>
+
+            <ul className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:mt-6 lg:justify-start">
+              {["5 Days", "10 Video Lessons", "Printable Workbook", "1 Day at a Time"].map((stat) => (
+                <li
+                  key={stat}
+                  className="rounded-full border border-bronze/30 bg-charcoal-2/70 px-3 py-1 text-[11px] font-medium tracking-[0.04em] text-cream/85"
+                >
+                  {stat}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="dd-stage relative mx-auto w-full max-w-[440px] pr-7 sm:pr-0 lg:max-w-none" aria-label="Drainers and Drivers showcase">
+            <div className="dd-stage-halo pointer-events-none absolute left-1/2 top-[46%] h-[90%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
+
+            <div className="relative grid grid-cols-[132px_1fr] items-center gap-3 sm:hidden">
+              <div className="relative flex h-[196px] items-end justify-center">
+                <div className="dd-book-back pointer-events-none absolute bottom-1 h-[168px] w-[112px] rounded-[8px]" aria-hidden="true" />
                 <img
                   src="/images/workbook-cover.webp"
                   alt="Drainers and Drivers 13-page workbook cover"
-                  width={48}
-                  height={62}
-                  className="h-14 w-11 rounded border border-white/15 object-cover"
+                  width={720}
+                  height={931}
+                  className="dd-book relative z-10 h-[184px] w-auto rounded-[6px]"
                 />
-                <div className="pr-2">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze">
-                    Included Free
-                  </p>
-                  <p className="text-xs font-medium text-cream">13-Page Class Workbook</p>
+              </div>
+              <div>
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze-2">
+                  Five Days, One Clear Shift
+                </p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {[
+                    ["1", "Commitment"],
+                    ["2", "Vulnerability and Belief"],
+                    ["3", "Patterns"],
+                    ["4", "Review"],
+                    ["5", "Awareness"],
+                  ].map(([day, label]) => (
+                    <a
+                      key={day}
+                      href="#lessons"
+                      className="dd-day flex items-center gap-2 rounded-xl border border-bronze/30 bg-[#14110c]/82 px-2.5 py-1.5 backdrop-blur-md"
+                    >
+                      <span className="font-serif text-lg leading-none text-bronze-2">{day}</span>
+                      <span className="text-[11px] font-medium leading-tight text-cream/88">{label}</span>
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* MasterClass Title Lockup */}
-            <div className="relative z-10 -mt-10 text-center sm:mt-0 lg:order-1 lg:text-left">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-bronze">
-                Tony Grebmeier
-              </p>
-              <h1 className="mt-2 font-serif text-[2.75rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.5rem]">
-                Teaches{" "}
-                <span className="italic text-bronze">Drainers &amp; Drivers</span>
-              </h1>
-              <p className="mx-auto mt-3 max-w-lg text-base text-cream/78 sm:text-lg lg:mx-0">
-                Learn to cut what drains your energy and double down on what drives you.
-              </p>
+            <div className="relative hidden sm:block">
+              <div className="dd-stage-ring pointer-events-none absolute left-1/2 top-[46%] h-[86%] w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
+              <div className="relative mx-auto flex h-[430px] w-full items-end justify-center lg:h-[520px]">
+                <div className="dd-book-back pointer-events-none absolute bottom-8 h-[320px] w-[216px] rounded-[10px] lg:h-[390px] lg:w-[262px]" aria-hidden="true" />
+                <img
+                  src="/images/workbook-cover.webp"
+                  alt="Drainers and Drivers 13-page workbook cover"
+                  width={720}
+                  height={931}
+                  className="dd-book relative z-10 h-[340px] w-auto rounded-[8px] lg:h-[414px]"
+                />
 
-              {/* MasterClass Metadata Row: two clean rows on mobile, one row on larger screens */}
-              <div className="mt-4 flex flex-col items-center gap-y-1 text-xs font-medium tracking-[0.06em] text-cream/65 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5 sm:text-sm lg:justify-start">
-                <span className="whitespace-nowrap">
-                  5 Days <span className="px-1 text-bronze">·</span> 10 Video Lessons{" "}
-                  <span className="px-1 text-bronze">·</span> Printable Workbook
-                </span>
-                <span className="hidden text-bronze sm:inline">·</span>
-                <span className="whitespace-nowrap">
-                  1 Day at a Time
-                </span>
+                <div className="dd-float-card dd-float-a absolute left-0 top-8 z-20 w-[156px] rounded-2xl border border-bronze/35 bg-[#14110c]/90 p-3 text-left shadow-2xl backdrop-blur-md lg:left-2 lg:top-10 lg:w-[168px]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze-2">Included free</p>
+                  <p className="mt-1 font-serif text-lg leading-tight text-cream">13-Page Class Workbook</p>
+                </div>
+
+                <div className="dd-float-card dd-float-b absolute right-0 top-20 z-20 w-[150px] rounded-2xl border border-bronze/35 bg-[#14110c]/90 p-3 text-left shadow-2xl backdrop-blur-md lg:right-1 lg:w-[164px]">
+                  <p className="font-serif text-3xl leading-none text-cream">10</p>
+                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-cream/80">Video lessons across 5 days</p>
+                </div>
+
+                <div className="dd-float-card dd-float-c absolute bottom-16 left-0 z-20 w-[156px] rounded-2xl border border-bronze/35 bg-[#14110c]/90 p-3 text-left shadow-2xl backdrop-blur-md lg:left-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze-2">One day at a time</p>
+                  <p className="mt-1 text-sm font-medium leading-snug text-cream">About 3 minutes of video each day</p>
+                </div>
               </div>
 
-              {/* Primary CTA Buttons */}
-              <div className="mt-5 flex flex-col items-center gap-3 sm:mt-6 sm:flex-row sm:justify-center lg:justify-start">
-                <a
-                  href="#enroll"
-                  className="inline-flex h-12 w-full items-center justify-center rounded-full bg-bronze px-8 text-sm font-semibold tracking-[0.04em] text-charcoal transition hover:bg-bronze-2 sm:w-auto"
-                >
-                  Start Class Free
-                </a>
-                <a
-                  href="#lessons"
-                  className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/18 px-7 text-sm font-medium text-cream/90 transition hover:border-bronze/60 hover:text-cream sm:w-auto"
-                >
-                  Browse Lesson Plan
-                </a>
+              <div className="relative z-20 -mt-2 grid grid-cols-5 gap-2">
+                {[
+                  ["1", "Commitment"],
+                  ["2", "Belief"],
+                  ["3", "Patterns"],
+                  ["4", "Review"],
+                  ["5", "Awareness"],
+                ].map(([day, label]) => (
+                  <a
+                    key={day}
+                    href="#lessons"
+                    className="dd-day flex flex-col items-center rounded-xl border border-bronze/30 bg-[#14110c]/82 px-1 py-2 text-center backdrop-blur-md"
+                  >
+                    <span className="font-serif text-2xl leading-none text-bronze-2">{day}</span>
+                    <span className="mt-1 text-[10px] font-medium leading-tight text-cream/80">Day {day} · {label}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
