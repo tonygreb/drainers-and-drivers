@@ -11,12 +11,232 @@ export type DayEmailInput = {
   siteUrl: string;
 };
 
+export type EmailTemplateOverride = {
+  subject: string;
+  body_text: string;
+};
+
 export type RenderedEmail = {
   subject: string;
   html: string;
   text: string;
   templateKey: string;
 };
+
+export type DripEmailKey =
+  | "day1_evening"
+  | "day2_evening"
+  | "day3_evening"
+  | "day4_evening";
+
+export type EmailTemplateKey =
+  | "confirm"
+  | "day1_welcome"
+  | "day1_evening"
+  | "day2_morning"
+  | "day2_evening"
+  | "day3_morning"
+  | "day3_evening"
+  | "day4_morning"
+  | "day4_evening"
+  | "day5_morning"
+  | "signin";
+
+export type EmailTemplateDef = {
+  key: EmailTemplateKey;
+  label: string;
+  schedule: string;
+  dayNumber: number;
+  defaultSubject: string;
+  defaultHeading: string;
+  defaultPreview: string;
+  defaultBodyText: string;
+  buttonLabel: string;
+  linkKind: "confirm" | "signin" | "course";
+};
+
+export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
+  {
+    key: "confirm",
+    label: "Email Confirmation",
+    schedule: "Sent immediately on sign-up",
+    dayNumber: 0,
+    defaultSubject: "Confirm your email for Drainers and Drivers",
+    defaultHeading: "Confirm your email",
+    defaultPreview: "One click to confirm your email and unlock Day 1.",
+    defaultBodyText: [
+      "Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email below to unlock Day 1 and your course workbook. This link expires in 24 hours.",
+      "If you did not request this email, you can safely ignore this message or unsubscribe below.",
+    ].join("\n\n"),
+    buttonLabel: "Confirm your email",
+    linkKind: "confirm",
+  },
+  {
+    key: "day1_welcome",
+    label: "Day 1 Welcome",
+    schedule: "Sent immediately after confirmation",
+    dayNumber: 1,
+    defaultSubject: "Welcome to Drainers and Drivers",
+    defaultHeading: "Welcome to Day 1",
+    defaultPreview: "Your Day 1 course link and workbook are ready.",
+    defaultBodyText: [
+      "Welcome to the Drainers and Drivers Master Class. Over the next five days we will slow down long enough to notice what drains your energy and what actually drives your fulfillment.",
+      `Day 1 is Commitment. Watch both lessons, download ${WORKBOOK_TITLE} inside the course portal, and write down what you notice with honesty and simplicity.`,
+      "You can start Day 1 right now, and your evening message will arrive tonight at 7:00 PM in your time zone.",
+    ].join("\n\n"),
+    buttonLabel: "Open your course",
+    linkKind: "course",
+  },
+  {
+    key: "day1_evening",
+    label: "Day 1 Evening",
+    schedule: "Day 1 at 7:00 PM local time",
+    dayNumber: 1,
+    defaultSubject: "Your Day 1 evening message from Tony",
+    defaultHeading: "Your Day 1 evening message is ready",
+    defaultPreview: "A few quiet minutes with your Day 1 list before bed.",
+    defaultBodyText: [
+      "Tonight, take out your Drainers and Drivers list from today, even if it only has a few things on it, and highlight one drainer that came up for you.",
+      "In tonight's evening message, I share how noise outside my recording studio used to drain me, and how putting an on-air light outside the door turned that same situation into something that drives me. Some things on your list may be draining you right now, and with a small shift you can flip them into drivers.",
+      "Before you sleep, count your blessings, take a deep breath, and choose not to go to bed with the same mindset that started your day.",
+    ].join("\n\n"),
+    buttonLabel: "Watch the Day 1 Evening Message",
+    linkKind: "course",
+  },
+  {
+    key: "day2_morning",
+    label: "Day 2 Morning",
+    schedule: "Day 2 at 7:00 AM local time",
+    dayNumber: 2,
+    defaultSubject: "Day 2 is open: Vulnerability and Belief",
+    defaultHeading: "Day 2 is open",
+    defaultPreview: "Day 2 of Drainers and Drivers is ready.",
+    defaultBodyText: [
+      "Day 2 is Vulnerability and Belief. Today we look closely at the stories you carry about what is possible and the beliefs that quietly keep a drainer in place.",
+      "Watch both lessons inside the portal, then write down one belief you are ready to question today.",
+    ].join("\n\n"),
+    buttonLabel: "Continue Day 2",
+    linkKind: "course",
+  },
+  {
+    key: "day2_evening",
+    label: "Day 2 Evening",
+    schedule: "Day 2 at 7:00 PM local time",
+    dayNumber: 2,
+    defaultSubject: "Your Day 2 evening message from Tony",
+    defaultHeading: "Your Day 2 evening message is ready",
+    defaultPreview: "One simple affirmation before you go to sleep.",
+    defaultBodyText: [
+      "Day 2 was about commitment to yourself and being willing to be vulnerable. If you asked someone how they see you today, look back at what they shared, even if part of it was hard to hear.",
+      "On that same Day 2 page, write a simple one-line affirmation about yourself, such as: I am a powerful human being with amazing intentions for doing good in this world.",
+      "Read it out loud five times before you close your eyes and have an amazing night of sleep. I will see you tomorrow for Day 3.",
+    ].join("\n\n"),
+    buttonLabel: "Watch the Day 2 Evening Message",
+    linkKind: "course",
+  },
+  {
+    key: "day3_morning",
+    label: "Day 3 Morning",
+    schedule: "Day 3 at 7:00 AM local time",
+    dayNumber: 3,
+    defaultSubject: "Day 3 is open: Patterns",
+    defaultHeading: "Day 3 is open",
+    defaultPreview: "Day 3 of Drainers and Drivers is ready.",
+    defaultBodyText: [
+      "Day 3 is Patterns. Most drainers do not arrive as a single isolated event, because they show up as a repeating loop you can finally see once you pay attention.",
+      "Watch both lessons and name one pattern you are ready to interrupt this week.",
+    ].join("\n\n"),
+    buttonLabel: "Continue Day 3",
+    linkKind: "course",
+  },
+  {
+    key: "day3_evening",
+    label: "Day 3 Evening",
+    schedule: "Day 3 at 7:00 PM local time",
+    dayNumber: 3,
+    defaultSubject: "Your Day 3 evening message from Tony",
+    defaultHeading: "Your Day 3 evening message is ready",
+    defaultPreview: "Take five deep breaths and finish Day 3 well.",
+    defaultBodyText: [
+      "Congratulations on getting through Day 3, because you are doing work that is tough and meaningful.",
+      "In tonight's evening message, we take five deep breaths together. The patterns and habits that keep showing up in your life bring a lot of awareness, and the question becomes whether you are willing to do something about what you now know.",
+      "As you drift off tonight, remember that there is greatness inside of you, and I look forward to seeing you back for Day 4.",
+    ].join("\n\n"),
+    buttonLabel: "Watch the Day 3 Evening Message",
+    linkKind: "course",
+  },
+  {
+    key: "day4_morning",
+    label: "Day 4 Morning",
+    schedule: "Day 4 at 7:00 AM local time",
+    dayNumber: 4,
+    defaultSubject: "Day 4 is open: Review",
+    defaultHeading: "Day 4 is open",
+    defaultPreview: "Day 4 of Drainers and Drivers is ready.",
+    defaultBodyText: [
+      "Day 4 is Review. Take what you have noticed across the first three days and look at it clearly to see what is still draining you and what is genuinely giving you energy.",
+      "Watch both lessons, then choose one driver you will protect tomorrow.",
+    ].join("\n\n"),
+    buttonLabel: "Continue Day 4",
+    linkKind: "course",
+  },
+  {
+    key: "day4_evening",
+    label: "Day 4 Evening",
+    schedule: "Day 4 at 7:00 PM local time",
+    dayNumber: 4,
+    defaultSubject: "Your Day 4 evening message from Tony",
+    defaultHeading: "Your Day 4 evening message is ready",
+    defaultPreview: "A note of encouragement before Day 5.",
+    defaultBodyText: [
+      "In tonight's evening message, I share something vulnerable about how I used to always want to go first, and how learning to go last has helped me appreciate the joy of watching other people do what they love.",
+      "There will be moments in your life when you do not feel worthy or good enough. When those moments come, be bold and courageous, because you are capable of getting through the tough stuff.",
+      "Tomorrow is Day 5, and we are going to finish strong together.",
+    ].join("\n\n"),
+    buttonLabel: "Watch the Day 4 Evening Message",
+    linkKind: "course",
+  },
+  {
+    key: "day5_morning",
+    label: "Day 5 Morning",
+    schedule: "Day 5 at 7:00 AM local time",
+    dayNumber: 5,
+    defaultSubject: "Day 5 is open: Awareness",
+    defaultHeading: "Day 5 is open",
+    defaultPreview: "Day 5 of Drainers and Drivers is ready.",
+    defaultBodyText: [
+      "Day 5 is Awareness. Watch the final lesson and then stay for my special closing message, because this is where the week becomes a practice you can keep.",
+      "Thank you for giving these five days your full attention.",
+    ].join("\n\n"),
+    buttonLabel: "Continue Day 5",
+    linkKind: "course",
+  },
+  {
+    key: "signin",
+    label: "Sign-In Link",
+    schedule: "Sent on demand when a student signs in",
+    dayNumber: 0,
+    defaultSubject: "Your Drainers and Drivers sign-in link",
+    defaultHeading: "Your sign-in link",
+    defaultPreview: "Use this link to open your course.",
+    defaultBodyText: [
+      "Use the button below to open Drainers and Drivers on this device. This link expires in 1 hour and can be used once.",
+      "If you did not request this sign-in link, you can safely ignore this message.",
+    ].join("\n\n"),
+    buttonLabel: "Open your course",
+    linkKind: "signin",
+  },
+];
+
+export const EMAIL_TEMPLATE_KEYS = EMAIL_TEMPLATE_DEFS.map((d) => d.key);
+
+export function getTemplateDef(key: string): EmailTemplateDef | null {
+  return EMAIL_TEMPLATE_DEFS.find((d) => d.key === key) ?? null;
+}
+
+export function isValidTemplateKey(key: string): key is EmailTemplateKey {
+  return EMAIL_TEMPLATE_DEFS.some((d) => d.key === key);
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -35,11 +255,21 @@ function layout(input: {
   preview: string;
   heading: string;
   bodyHtml: string;
-  unsubscribeUrl: string;
+  unsubscribeUrl?: string;
   siteUrl: string;
+  includeUnsubscribe?: boolean;
 }): string {
   const optOutUrl = `${input.siteUrl}/opt-out`;
   const privacyUrl = `${input.siteUrl}/privacy`;
+  const unsubRow =
+    input.includeUnsubscribe !== false && input.unsubscribeUrl
+      ? `<a href="${escapeHtml(optOutUrl)}" style="color:#C69C6D;">How to Opt Out</a>
+                ·
+                <a href="${escapeHtml(privacyUrl)}" style="color:#C69C6D;">Privacy Policy</a>
+                ·
+                <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#C69C6D;">Unsubscribe in one click</a>`
+      : `<a href="${escapeHtml(privacyUrl)}" style="color:#C69C6D;">Privacy Policy</a>`;
+
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
@@ -73,11 +303,7 @@ function layout(input: {
                 Tony Grebmeier · Drainers and Drivers<br />
                 ${escapeHtml(COPYRIGHT)}<br />
                 ${escapeHtml(EDUCATIONAL_DISCLAIMER)}<br /><br />
-                <a href="${escapeHtml(optOutUrl)}" style="color:#C69C6D;">How to Opt Out</a>
-                ·
-                <a href="${escapeHtml(privacyUrl)}" style="color:#C69C6D;">Privacy Policy</a>
-                ·
-                <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#C69C6D;">Unsubscribe in one click</a>
+                ${unsubRow}
               </td>
             </tr>
           </table>
@@ -104,326 +330,144 @@ function textFooter(unsubscribeUrl: string, siteUrl: string): string {
   ].join("\n");
 }
 
-export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail {
+function splitParagraphs(bodyText: string): string[] {
+  return bodyText
+    .trim()
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+function paragraphToHtml(paragraph: string): string {
+  const escaped = escapeHtml(paragraph).replaceAll("\r\n", "\n").replaceAll("\n", "<br />");
+  return `<p style="margin:0 0 16px;">${escaped}</p>`;
+}
+
+export function renderTemplateByKey(
+  key: EmailTemplateKey,
+  input: DayEmailInput & { actionUrl?: string },
+  override?: EmailTemplateOverride | null,
+): RenderedEmail {
+  const def = getTemplateDef(key);
+  if (!def) {
+    throw new Error(`Unknown template key: ${key}`);
+  }
+
+  const subject = override?.subject?.trim() || def.defaultSubject;
+  const bodyText = override?.body_text?.trim() || def.defaultBodyText;
+  const paragraphs = splitParagraphs(bodyText);
   const hello = greeting(input.firstName);
-  const safeHello = escapeHtml(hello);
-  const layoutInput = {
+  const ctaUrl = input.actionUrl || input.courseUrl;
+  const linkPrompt =
+    def.linkKind === "course"
+      ? "Open the course portal:"
+      : "If the button does not work, open this link:";
+
+  const bodyHtml = [
+    `<p style="margin:0 0 16px;">${escapeHtml(hello)}</p>`,
+    ...paragraphs.map(paragraphToHtml),
+    button(ctaUrl, def.buttonLabel),
+    `<p style="margin:0;">${escapeHtml(linkPrompt)}<br /><a href="${escapeHtml(ctaUrl)}" style="color:#C69C6D;">${escapeHtml(ctaUrl)}</a></p>`,
+    `<p style="margin:16px 0 0;">Tony</p>`,
+  ].join("\n");
+
+  const html = layout({
+    preview: def.defaultPreview,
+    heading: def.defaultHeading,
+    bodyHtml,
     unsubscribeUrl: input.unsubscribeUrl,
     siteUrl: input.siteUrl,
-  };
-
-  if (day === 1) {
-    const subject = "Welcome to Drainers and Drivers";
-    const html = layout({
-      ...layoutInput,
-      preview: "Your Day 1 course link and workbook are ready.",
-      heading: "Welcome. Day 1 is open.",
-      bodyHtml: `
-        <p style="margin:0 0 16px;">${safeHello}</p>
-        <p style="margin:0 0 16px;">Welcome to the Drainers and Drivers Master Class. Over the next five days we will slow down long enough to notice what drains your energy, and what actually drives your fulfillment.</p>
-        <p style="margin:0 0 16px;">Day 1 is Commitment. Watch both lessons, download the workbook, and write down what you notice. Keep it simple and honest.</p>
-        ${button(input.courseUrl, "Open your course")}
-        <p style="margin:0 0 16px;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-        <p style="margin:0 0 16px;">${escapeHtml(WORKBOOK_TITLE)} is available inside the course portal after you sign in.</p>
-        <p style="margin:0;">I will send the next day to this inbox. You can start Day 1 right now.</p>
-        <p style="margin:16px 0 0;">Tony</p>
-      `,
-    });
-    const text = [
-      hello,
-      "",
-      "Welcome to the Drainers and Drivers Master Class. Over the next five days we will slow down long enough to notice what drains your energy, and what actually drives your fulfillment.",
-      "",
-      "Day 1 is Commitment. Watch both lessons, download the workbook, and write down what you notice. Keep it simple and honest.",
-      "",
-      `Open your course: ${input.courseUrl}`,
-      `${WORKBOOK_TITLE} is available inside the course portal after you sign in.`,
-      "",
-      "I will send the next day to this inbox. You can start Day 1 right now.",
-      "",
-      "Tony",
-      textFooter(input.unsubscribeUrl, input.siteUrl),
-    ].join("\n");
-    return { subject, html, text, templateKey: "day1_welcome" };
-  }
-
-  if (day === 2) {
-    const subject = "Day 2 is open: Vulnerability and Belief";
-    const html = layout({
-      ...layoutInput,
-      preview: "Day 2 of Drainers and Drivers is ready.",
-      heading: "Day 2 is open.",
-      bodyHtml: `
-        <p style="margin:0 0 16px;">${safeHello}</p>
-        <p style="margin:0 0 16px;">Day 2 is Vulnerability and Belief. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.</p>
-        <p style="margin:0 0 16px;">Watch both lessons, then write one belief you are ready to question.</p>
-        ${button(input.courseUrl, "Continue Day 2")}
-        <p style="margin:0;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-        <p style="margin:16px 0 0;">Tony</p>
-      `,
-    });
-    const text = [
-      hello,
-      "",
-      "Day 2 is Vulnerability and Belief. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.",
-      "",
-      "Watch both lessons, then write one belief you are ready to question.",
-      "",
-      `Continue Day 2: ${input.courseUrl}`,
-      "",
-      "Tony",
-      textFooter(input.unsubscribeUrl, input.siteUrl),
-    ].join("\n");
-    return { subject, html, text, templateKey: "day2_morning" };
-  }
-
-  if (day === 3) {
-    const subject = "Day 3 is open: Patterns";
-    const html = layout({
-      ...layoutInput,
-      preview: "Day 3 of Drainers and Drivers is ready.",
-      heading: "Day 3 is open.",
-      bodyHtml: `
-        <p style="margin:0 0 16px;">${safeHello}</p>
-        <p style="margin:0 0 16px;">Day 3 is Patterns. Most drainers do not arrive as a single event. They show up as a loop you can start to see once you pay attention.</p>
-        <p style="margin:0 0 16px;">Watch both lessons and name one pattern you are ready to interrupt.</p>
-        ${button(input.courseUrl, "Continue Day 3")}
-        <p style="margin:0;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-        <p style="margin:16px 0 0;">Tony</p>
-      `,
-    });
-    const text = [
-      hello,
-      "",
-      "Day 3 is Patterns. Most drainers do not arrive as a single event. They show up as a loop you can start to see once you pay attention.",
-      "",
-      "Watch both lessons and name one pattern you are ready to interrupt.",
-      "",
-      `Continue Day 3: ${input.courseUrl}`,
-      "",
-      "Tony",
-      textFooter(input.unsubscribeUrl, input.siteUrl),
-    ].join("\n");
-    return { subject, html, text, templateKey: "day3_morning" };
-  }
-
-  if (day === 4) {
-    const subject = "Day 4 is open: Review";
-    const html = layout({
-      ...layoutInput,
-      preview: "Day 4 of Drainers and Drivers is ready.",
-      heading: "Day 4 is open.",
-      bodyHtml: `
-        <p style="margin:0 0 16px;">${safeHello}</p>
-        <p style="margin:0 0 16px;">Day 4 is Review. Take what you have noticed so far and look at it in the light of day. What is still draining you? What is actually giving you energy?</p>
-        <p style="margin:0 0 16px;">Watch both lessons, then choose one driver you will protect tomorrow.</p>
-        ${button(input.courseUrl, "Continue Day 4")}
-        <p style="margin:0;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-        <p style="margin:16px 0 0;">Tony</p>
-      `,
-    });
-    const text = [
-      hello,
-      "",
-      "Day 4 is Review. Take what you have noticed so far and look at it in the light of day. What is still draining you? What is actually giving you energy?",
-      "",
-      "Watch both lessons, then choose one driver you will protect tomorrow.",
-      "",
-      `Continue Day 4: ${input.courseUrl}`,
-      "",
-      "Tony",
-      textFooter(input.unsubscribeUrl, input.siteUrl),
-    ].join("\n");
-    return { subject, html, text, templateKey: "day4_morning" };
-  }
-
-  const subject = "Day 5 is open: Awareness";
-  const html = layout({
-    ...layoutInput,
-    preview: "Day 5 of Drainers and Drivers is ready.",
-    heading: "Day 5 is open.",
-    bodyHtml: `
-      <p style="margin:0 0 16px;">${safeHello}</p>
-      <p style="margin:0 0 16px;">Day 5 is Awareness. Watch the final lesson, then stay for a special message. This is where the week becomes a practice you can keep.</p>
-      ${button(input.courseUrl, "Continue Day 5")}
-      <p style="margin:0 0 16px;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-      <p style="margin:0;">Thank you for giving these five days your attention.</p>
-      <p style="margin:16px 0 0;">Tony</p>
-    `,
   });
+
   const text = [
     hello,
     "",
-    "Day 5 is Awareness. Watch the final lesson, then stay for a special message. This is where the week becomes a practice you can keep.",
-    "",
-    `Continue Day 5: ${input.courseUrl}`,
-    "",
-    "Thank you for giving these five days your attention.",
+    ...paragraphs.flatMap((p) => [p, ""]),
+    `${def.buttonLabel}: ${ctaUrl}`,
     "",
     "Tony",
     textFooter(input.unsubscribeUrl, input.siteUrl),
   ].join("\n");
-  return { subject, html, text, templateKey: "day5_morning" };
+
+  return { subject, html, text, templateKey: key };
 }
-
-export function renderConfirmEmail(input: DayEmailInput & { confirmUrl: string }): RenderedEmail {
-  const hello = greeting(input.firstName);
-  const subject = "Confirm your email for Drainers and Drivers";
-  const html = layout({
-    preview: "Confirm your email to open Day 1.",
-    heading: "Confirm your email.",
-    unsubscribeUrl: input.unsubscribeUrl,
-    siteUrl: input.siteUrl,
-    bodyHtml: `
-      <p style="margin:0 0 16px;">${escapeHtml(hello)}</p>
-      <p style="margin:0 0 16px;">Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email to open Day 1. This link expires in 24 hours.</p>
-      ${button(input.confirmUrl, "Confirm your email")}
-      <p style="margin:0 0 16px;">If the button does not work, open this link:<br /><a href="${escapeHtml(input.confirmUrl)}" style="color:#C69C6D;">${escapeHtml(input.confirmUrl)}</a></p>
-      <p style="margin:0;">If you did not request this, you can ignore this message or unsubscribe below.</p>
-      <p style="margin:16px 0 0;">Tony</p>
-    `,
-  });
-  const text = [
-    hello,
-    "",
-    "Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email to open Day 1. This link expires in 24 hours.",
-    "",
-    `Confirm your email: ${input.confirmUrl}`,
-    "",
-    "If you did not request this, you can ignore this message or unsubscribe below.",
-    "",
-    "Tony",
-    textFooter(input.unsubscribeUrl, input.siteUrl),
-  ].join("\n");
-  return { subject, html, text, templateKey: "confirm-email" };
-}
-
-export function renderSignInEmail(input: DayEmailInput & { signInUrl: string }): RenderedEmail {
-  const hello = greeting(input.firstName);
-  const subject = "Your Drainers and Drivers sign-in link";
-  const html = layout({
-    preview: "Use this link to open your course.",
-    heading: "Your sign-in link.",
-    unsubscribeUrl: input.unsubscribeUrl,
-    siteUrl: input.siteUrl,
-    bodyHtml: `
-      <p style="margin:0 0 16px;">${escapeHtml(hello)}</p>
-      <p style="margin:0 0 16px;">Use this link to open Drainers and Drivers on this device. It expires in 1 hour and can be used once.</p>
-      ${button(input.signInUrl, "Open your course")}
-      <p style="margin:0 0 16px;">If the button does not work, open this link:<br /><a href="${escapeHtml(input.signInUrl)}" style="color:#C69C6D;">${escapeHtml(input.signInUrl)}</a></p>
-      <p style="margin:0;">If you did not request this, you can ignore this message.</p>
-      <p style="margin:16px 0 0;">Tony</p>
-    `,
-  });
-  const text = [
-    hello,
-    "",
-    "Use this link to open Drainers and Drivers on this device. It expires in 1 hour and can be used once.",
-    "",
-    `Open your course: ${input.signInUrl}`,
-    "",
-    "If you did not request this, you can ignore this message.",
-    "",
-    "Tony",
-    textFooter(input.unsubscribeUrl, input.siteUrl),
-  ].join("\n");
-  return { subject, html, text, templateKey: "sign-in-link" };
-}
-
-export type DripEmailKey =
-  | "day1_evening"
-  | "day2_evening"
-  | "day3_evening"
-  | "day4_evening";
-
-type EveningCopy = {
-  subject: string;
-  preview: string;
-  heading: string;
-  paragraphs: string[];
-  buttonLabel: string;
-  dayNumber: number;
-};
-
-const EVENING_COPY: Record<DripEmailKey, EveningCopy> = {
-  day1_evening: {
-    subject: "Your Day 1 evening message from Tony",
-    preview: "A few quiet minutes with your Day 1 list before bed.",
-    heading: "Your Day 1 evening message is ready.",
-    paragraphs: [
-      "Tonight, take out your Drainers and Drivers list from today, even if it only has a few things on it, and highlight one drainer that came up for you.",
-      "In tonight's evening message, I share how noise outside my recording studio used to drain me, and how putting an on-air light outside the door turned that same situation into something that drives me. Some things on your list may be draining you right now, and with a small shift you can flip them into drivers.",
-      "Before you sleep, count your blessings. Take a deep breath, and try not to go to bed with the same mindset that started your day.",
-    ],
-    buttonLabel: "Watch the Day 1 Evening Message",
-    dayNumber: 1,
-  },
-  day2_evening: {
-    subject: "Your Day 2 evening message from Tony",
-    preview: "One simple affirmation before you go to sleep.",
-    heading: "Your Day 2 evening message is ready.",
-    paragraphs: [
-      "Day 2 was about commitment to yourself and about being willing to be vulnerable. If you asked someone how they see you today, look back at what they shared, even if part of it was hard to hear.",
-      "On that same Day 2 page, write a simple one-line affirmation about yourself, something like: I am a powerful human being with amazing intentions for doing good in this world.",
-      "Read it out loud five times before you close your eyes, and have an amazing night of sleep. I will see you for Day 3.",
-    ],
-    buttonLabel: "Watch the Day 2 Evening Message",
-    dayNumber: 2,
-  },
-  day3_evening: {
-    subject: "Your Day 3 evening message from Tony",
-    preview: "Take five deep breaths and finish Day 3 well.",
-    heading: "Your Day 3 evening message is ready.",
-    paragraphs: [
-      "Congratulations on getting through Day 3. You are doing work that is tough, and if it were easy, everybody would be doing it.",
-      "In tonight's evening message, we take five deep breaths together. The patterns and habits that keep showing up in your life bring a lot of awareness, and the question becomes whether you are willing to do something about what you now know.",
-      "As you drift off tonight, remember that there is greatness inside of you. I can't wait to see you back for Day 4.",
-    ],
-    buttonLabel: "Watch the Day 3 Evening Message",
-    dayNumber: 3,
-  },
-  day4_evening: {
-    subject: "Your Day 4 evening message from Tony",
-    preview: "A note of encouragement before Day 5.",
-    heading: "Your Day 4 evening message is ready.",
-    paragraphs: [
-      "In tonight's evening message, I share something vulnerable about how I used to always want to go first, and how learning to go last has helped me appreciate the joy of watching other people do what they love.",
-      "There will be moments in your life when you don't feel worthy or good enough. When those moments come, be bold and courageous, because you are capable of getting through the tough stuff.",
-      "Tomorrow is Day 5, and we are going to finish strong together.",
-    ],
-    buttonLabel: "Watch the Day 4 Evening Message",
-    dayNumber: 4,
-  },
-};
 
 export function dripEmailDayNumber(key: DripEmailKey): number {
-  return EVENING_COPY[key].dayNumber;
+  return getTemplateDef(key)?.dayNumber ?? 1;
 }
 
-export function renderEveningEmail(key: DripEmailKey, input: DayEmailInput): RenderedEmail {
-  const copy = EVENING_COPY[key];
-  const hello = greeting(input.firstName);
+export function renderDayEmail(
+  day: number,
+  input: DayEmailInput,
+  override?: EmailTemplateOverride | null,
+): RenderedEmail {
+  const keyMap: Record<number, EmailTemplateKey> = {
+    1: "day1_welcome",
+    2: "day2_morning",
+    3: "day3_morning",
+    4: "day4_morning",
+    5: "day5_morning",
+  };
+  const key = keyMap[day] ?? "day5_morning";
+  return renderTemplateByKey(key, input, override);
+}
+
+export function renderEveningEmail(
+  key: DripEmailKey,
+  input: DayEmailInput,
+  override?: EmailTemplateOverride | null,
+): RenderedEmail {
+  return renderTemplateByKey(key, input, override);
+}
+
+export function renderConfirmEmail(
+  input: DayEmailInput & { confirmUrl: string },
+  override?: EmailTemplateOverride | null,
+): RenderedEmail {
+  return renderTemplateByKey(
+    "confirm",
+    { ...input, actionUrl: input.confirmUrl },
+    override,
+  );
+}
+
+export function renderSignInEmail(
+  input: DayEmailInput & { signInUrl: string },
+  override?: EmailTemplateOverride | null,
+): RenderedEmail {
+  return renderTemplateByKey(
+    "signin",
+    { ...input, actionUrl: input.signInUrl },
+    override,
+  );
+}
+
+export function renderAdminMagicLinkEmail(input: {
+  loginUrl: string;
+  siteUrl: string;
+}): { subject: string; html: string; text: string } {
+  const subject = "Your Drainers and Drivers admin login link";
   const html = layout({
-    preview: copy.preview,
-    heading: copy.heading,
-    unsubscribeUrl: input.unsubscribeUrl,
+    preview: "One-time admin sign-in link (valid for 15 minutes).",
+    heading: "Admin sign-in link",
     siteUrl: input.siteUrl,
+    includeUnsubscribe: false,
     bodyHtml: [
-      '<p style="margin:0 0 16px;">' + escapeHtml(hello) + "</p>",
-      ...copy.paragraphs.map((text) => '<p style="margin:0 0 16px;">' + escapeHtml(text) + "</p>"),
-      button(input.courseUrl, copy.buttonLabel),
-      '<p style="margin:0;">Open the course portal:<br /><a href="' + escapeHtml(input.courseUrl) + '" style="color:#C69C6D;">' + escapeHtml(input.courseUrl) + "</a></p>",
-      '<p style="margin:16px 0 0;">Tony</p>',
+      `<p style="margin:0 0 16px;">Hi Tony,</p>`,
+      `<p style="margin:0 0 16px;">Use the button below to open your Drainers and Drivers admin dashboard. This link expires in 15 minutes.</p>`,
+      button(input.loginUrl, "Open Admin Dashboard"),
+      `<p style="margin:0 0 16px;">If the button does not work, open this link:<br /><a href="${escapeHtml(input.loginUrl)}" style="color:#C69C6D;">${escapeHtml(input.loginUrl)}</a></p>`,
+      `<p style="margin:0;">If you did not request this login link, you can safely ignore this email.</p>`,
     ].join("\n"),
   });
   const text = [
-    hello,
+    "Hi Tony,",
     "",
-    ...copy.paragraphs.flatMap((paragraph) => [paragraph, ""]),
-    copy.buttonLabel + ": " + input.courseUrl,
+    "Use this link to open your Drainers and Drivers admin dashboard. This link expires in 15 minutes.",
     "",
-    "Tony",
-    textFooter(input.unsubscribeUrl, input.siteUrl),
+    `Open Admin Dashboard: ${input.loginUrl}`,
+    "",
+    "If you did not request this login link, you can safely ignore this email.",
   ].join("\n");
-  return { subject: copy.subject, html, text, templateKey: key };
+  return { subject, html, text };
 }

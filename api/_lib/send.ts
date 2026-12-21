@@ -1,11 +1,14 @@
 import { Resend } from "resend";
 import {
+  dripEmailDayNumber,
   renderConfirmEmail,
   renderDayEmail,
   renderEveningEmail,
-  dripEmailDayNumber,
   renderSignInEmail,
+  renderTemplateByKey,
   type DripEmailKey,
+  type EmailTemplateKey,
+  type EmailTemplateOverride,
   type RenderedEmail,
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
@@ -26,14 +29,29 @@ function courseLinks(enrollment: EnrollmentRow) {
   };
 }
 
+export async function getTemplateOverride(
+  key: EmailTemplateKey,
+): Promise<EmailTemplateOverride | null> {
+  try {
+    const { data, error } = await getSupabase()
+      .from("dd_email_templates")
+      .select("subject, body_text")
+      .eq("template_key", key)
+      .maybeSingle();
+    if (error || !data) return null;
+    const row = data as { subject?: string; body_text?: string };
+    if (!row.subject || !row.body_text) return null;
+    return { subject: row.subject, body_text: row.body_text };
+  } catch {
+    return null;
+  }
+}
+
 async function deliverEmail(
   enrollment: EnrollmentRow,
   rendered: RenderedEmail,
   options: { dayNumber: number; idempotencyKey: string; allowUnsubscribed?: boolean },
 ): Promise<{ sent: boolean; skipped?: string; error?: string }> {
-  // Confirmation emails may reach an address that unsubscribed earlier, so the
-  // owner can opt back in by clicking. Suppressed addresses (bounces and spam
-  // complaints) are always blocked.
   const sendable = options.allowUnsubscribed
     ? !(await isEmailSuppressed(enrollment.email))
     : await isEmailSendable(enrollment.email);
@@ -108,13 +126,25 @@ export async function sendDayEmail(
     return { sent: false, skipped: "already-sent" };
   }
 
+  const keyMap: Record<number, EmailTemplateKey> = {
+    1: "day1_welcome",
+    2: "day2_morning",
+    3: "day3_morning",
+    4: "day4_morning",
+    5: "day5_morning",
+  };
+  const override = await getTemplateOverride(keyMap[day] ?? "day5_morning");
   const links = courseLinks(enrollment);
-  const rendered = renderDayEmail(day, {
-    firstName: enrollment.first_name ?? "",
-    courseUrl: links.courseUrl,
-    unsubscribeUrl: links.unsubscribeUrl,
-    siteUrl: links.siteUrl,
-  });
+  const rendered = renderDayEmail(
+    day,
+    {
+      firstName: enrollment.first_name ?? "",
+      courseUrl: links.courseUrl,
+      unsubscribeUrl: links.unsubscribeUrl,
+      siteUrl: links.siteUrl,
+    },
+    override,
+  );
 
   const result = await deliverEmail(enrollment, rendered, {
     dayNumber: day,
@@ -145,14 +175,18 @@ export async function sendConfirmEmail(
   rawToken: string,
   options: { allowUnsubscribed?: boolean } = {},
 ): Promise<{ sent: boolean; skipped?: string; error?: string }> {
+  const override = await getTemplateOverride("confirm");
   const links = courseLinks(enrollment);
-  const rendered = renderConfirmEmail({
-    firstName: enrollment.first_name ?? "",
-    courseUrl: links.courseUrl,
-    unsubscribeUrl: links.unsubscribeUrl,
-    siteUrl: links.siteUrl,
-    confirmUrl: `${links.confirmBase}?token=${encodeURIComponent(rawToken)}`,
-  });
+  const rendered = renderConfirmEmail(
+    {
+      firstName: enrollment.first_name ?? "",
+      courseUrl: links.courseUrl,
+      unsubscribeUrl: links.unsubscribeUrl,
+      siteUrl: links.siteUrl,
+      confirmUrl: `${links.confirmBase}?token=${encodeURIComponent(rawToken)}`,
+    },
+    override,
+  );
 
   return deliverEmail(enrollment, rendered, {
     dayNumber: 0,
@@ -165,14 +199,18 @@ export async function sendSignInEmail(
   enrollment: EnrollmentRow,
   rawToken: string,
 ): Promise<{ sent: boolean; skipped?: string; error?: string }> {
+  const override = await getTemplateOverride("signin");
   const links = courseLinks(enrollment);
-  const rendered = renderSignInEmail({
-    firstName: enrollment.first_name ?? "",
-    courseUrl: links.courseUrl,
-    unsubscribeUrl: links.unsubscribeUrl,
-    siteUrl: links.siteUrl,
-    signInUrl: `${links.confirmBase}?token=${encodeURIComponent(rawToken)}`,
-  });
+  const rendered = renderSignInEmail(
+    {
+      firstName: enrollment.first_name ?? "",
+      courseUrl: links.courseUrl,
+      unsubscribeUrl: links.unsubscribeUrl,
+      siteUrl: links.siteUrl,
+      signInUrl: `${links.confirmBase}?token=${encodeURIComponent(rawToken)}`,
+    },
+    override,
+  );
 
   return deliverEmail(enrollment, rendered, {
     dayNumber: 0,
@@ -196,7 +234,6 @@ const MORNING_DAY: Record<string, number> = {
   day5_morning: 5,
 };
 
-/** Legacy template keys written before the morning/evening schedule. */
 const LEGACY_KEYS: Record<string, string[]> = {
   day1_welcome: ["day-1-welcome"],
   day2_morning: ["day-2-vulnerability"],
@@ -213,11 +250,6 @@ export function logKeysFor(key: ScheduledEmailKey): string[] {
   return [key, ...(LEGACY_KEYS[key] ?? [])];
 }
 
-/**
- * Sends one scheduled drip email. Checks dd_unsubscribed and dd_suppressed
- * through deliverEmail, and includes the tokenized unsubscribe link and
- * List-Unsubscribe headers that deliverEmail always attaches.
- */
 export async function sendScheduledEmail(
   enrollment: EnrollmentRow,
   key: ScheduledEmailKey,
@@ -226,6 +258,7 @@ export async function sendScheduledEmail(
     return { sent: false, skipped: "unconfirmed" };
   }
 
+  const override = await getTemplateOverride(key);
   const links = courseLinks(enrollment);
   const input = {
     firstName: enrollment.first_name ?? "",
@@ -236,8 +269,8 @@ export async function sendScheduledEmail(
   const day = scheduledEmailDay(key);
   const rendered =
     key in MORNING_DAY
-      ? renderDayEmail(day, input)
-      : renderEveningEmail(key as DripEmailKey, input);
+      ? renderDayEmail(day, input, override)
+      : renderEveningEmail(key as DripEmailKey, input, override);
 
   const result = await deliverEmail(enrollment, rendered, {
     dayNumber: day,
@@ -254,5 +287,44 @@ export async function sendScheduledEmail(
     })
     .eq("id", enrollment.id);
 
+  return { sent: true };
+}
+
+export async function sendAdminTestTemplate(
+  key: EmailTemplateKey,
+  toEmail: string,
+  override?: EmailTemplateOverride | null,
+): Promise<{ sent: boolean; error?: string }> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    return { sent: false, error: "Missing RESEND_API_KEY" };
+  }
+
+  const siteUrl = getSiteUrl();
+  const effectiveOverride = override ?? (await getTemplateOverride(key));
+  const rendered = renderTemplateByKey(
+    key,
+    {
+      firstName: "Tony",
+      courseUrl: `${siteUrl}/course`,
+      actionUrl: `${siteUrl}/course`,
+      unsubscribeUrl: `${siteUrl}/opt-out`,
+      siteUrl,
+    },
+    effectiveOverride,
+  );
+
+  const resend = new Resend(apiKey);
+  const { data, error } = await resend.emails.send({
+    from: getFromEmail(),
+    to: [toEmail],
+    subject: `[TEST] ${rendered.subject}`,
+    html: rendered.html,
+    text: rendered.text,
+  });
+
+  if (error || !data?.id) {
+    return { sent: false, error: error?.message || "Could not send test email." };
+  }
   return { sent: true };
 }

@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import AccessibilityPage from "./pages/AccessibilityPage.tsx";
+import AdminPage from "./pages/AdminPage.tsx";
 import CoursePage from "./pages/CoursePage.tsx";
 import FaqPage from "./pages/FaqPage.tsx";
 import LandingPage from "./pages/LandingPage.tsx";
@@ -13,6 +14,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/course" element={<CoursePage />} />
+      <Route path="/admin" element={<AdminPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
