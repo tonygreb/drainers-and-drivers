@@ -134,7 +134,7 @@ export default function CoursePage() {
               {course.firstName ? `Welcome, ${course.firstName}.` : "Welcome."}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-cream/65">
-              One day unlocks at a time. Watch the lessons, use the workbook, and mark each piece
+              Watch each lesson as it unlocks, use the workbook, and mark each piece
               complete as you go.
             </p>
 

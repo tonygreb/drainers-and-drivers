@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is it really free?",
     answer:
-      "Yes. The Drainers and Drivers Master Class is free. You get the five daily lessons, the evening messages, and the 2026 workbook PDF at no cost.",
+      "Yes, the Drainers and Drivers Master Class is free, and you get the five daily lessons, the evening messages, and the 2026 workbook PDF at no cost.",
   },
   {
     question: "How does the 5-day drip work?",
@@ -17,12 +17,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How long are the daily videos?",
     answer:
-      "The lessons are short and focused. Most videos run about 2 to 4 minutes, so you can watch them and still use the workbook the same day.",
+      "Most videos run about 2 to 4 minutes, so you can watch them and still use the workbook the same day.",
   },
   {
     question: "Do I get the workbook PDF?",
     answer:
-      "Yes. After you confirm your email, you can download the Drainers and Drivers Workbook (2026 Edition), a printable PDF workbook for all 5 days, from the course portal.",
+      "Yes, after you confirm your email, you can download the Drainers and Drivers Workbook (2026 Edition), a printable PDF workbook for all 5 days, from the course portal.",
   },
   {
     question: "How do emails work and how do I opt out?",
@@ -32,6 +32,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I rewatch lessons later?",
     answer:
-      "Yes. Once a day unlocks, it stays available in the course portal. If you open the course on another device, request a fresh sign-in link with your confirmed email. You can rewatch the videos and download the workbook again whenever you need it.",
+      "Yes, once a day unlocks, it stays available in the course portal. If you open the course on another device, request a fresh sign-in link with your confirmed email. You can rewatch the videos and download the workbook again whenever you need it.",
   },
 ];

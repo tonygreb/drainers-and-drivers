@@ -91,7 +91,7 @@ export default function Layout({ children, dark = false }: LayoutProps) {
               Tony Grebmeier
             </p>
             <p className="mt-2.5 max-w-xl text-sm text-cream/65">
-              Entrepreneur, speaker, and coach. Creator of the BeFulfilled Journal and host of The
+              Entrepreneur, speaker, and coach, creator of the BeFulfilled Journal and host of The
               Real Stories Behind Success.
             </p>
             <p className="mt-5 text-sm text-cream/80">{COPYRIGHT}</p>

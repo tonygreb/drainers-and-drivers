@@ -104,16 +104,18 @@ export default function LandingPage() {
                 <span className="italic text-bronze">Drainers &amp; Drivers</span>
               </h1>
               <p className="mx-auto mt-3 max-w-lg text-base text-cream/78 sm:text-lg lg:mx-0">
-                Cut what drains your energy. Double down on what drives your life.
+                Learn to cut what drains your energy and double down on what drives you.
               </p>
 
-              {/* MasterClass Metadata Row */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-[0.06em] text-cream/65 sm:text-sm lg:justify-start">
-                <span>5 Video Lessons</span>
-                <span className="text-bronze">·</span>
-                <span>13-Page Class Workbook</span>
-                <span className="text-bronze">·</span>
-                <span>Free · 1 Day at a Time</span>
+              {/* MasterClass Metadata Row: two clean rows on mobile, one row on larger screens */}
+              <div className="mt-4 flex flex-col items-center gap-y-1 text-xs font-medium tracking-[0.06em] text-cream/65 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5 sm:text-sm lg:justify-start">
+                <span className="whitespace-nowrap">
+                  5 Video Lessons <span className="px-1 text-bronze">·</span> 13-Page Class Workbook
+                </span>
+                <span className="hidden text-bronze sm:inline">·</span>
+                <span className="whitespace-nowrap">
+                  Free <span className="px-1 text-bronze">·</span> 1 Day at a Time
+                </span>
               </div>
 
               {/* Primary CTA Buttons */}
@@ -145,7 +147,7 @@ export default function LandingPage() {
                 Lesson Plan
               </p>
               <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
-                Five short lessons. One real shift.
+                Five short lessons for one real shift
               </h2>
             </div>
             <p className="text-sm text-cream/60">
@@ -263,7 +265,7 @@ export default function LandingPage() {
               The 13-Page Printable Workbook
             </h2>
             <p className="mt-3 text-base text-cream/70">
-              Print it once. Carry it for five days. Turn vague frustration into clear action.
+              Print it once and use it all week to turn vague frustration into clear action.
             </p>
 
             <div className="mt-6 grid gap-3">
@@ -319,7 +321,7 @@ export default function LandingPage() {
             </p>
             <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">Tony Grebmeier</h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/75">
-              Entrepreneur, speaker, and coach. Tony started his career behind a Northern California
+              Tony is an entrepreneur, speaker, and coach who started his career behind a Northern California
               radio microphone before co-founding ShipOffers and building companies for over two
               decades. Today he helps leaders cut the noise and build lives that actually fulfill
               them from his farm in Colorado.
@@ -370,7 +372,7 @@ export default function LandingPage() {
               Day 1 is ready when you are.
             </h2>
             <p className="mt-3 text-base text-cream/70">
-              Enter your first name and email. Confirm the link we send to unlock Day 1 and download
+              Enter your first name and email, then confirm the link we send to unlock Day 1 and download
               your workbook.
             </p>
           </div>
@@ -379,12 +381,12 @@ export default function LandingPage() {
       </section>
 
       {/* COMPACT FAQ */}
-      <section className="bg-cream py-14 text-ink sm:py-16">
+      <section className="border-t border-white/10 bg-charcoal py-14 text-cream sm:py-16">
         <div className="mx-auto max-w-4xl px-5">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">FAQ</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Quick answers before you start.</h2>
+          <h2 className="mt-2 font-serif text-3xl text-cream sm:text-4xl">Quick answers before you start.</h2>
           <div className="mt-7">
-            <FaqAccordion items={FAQ_ITEMS} />
+            <FaqAccordion items={FAQ_ITEMS} dark />
           </div>
         </div>
       </section>
