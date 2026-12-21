@@ -42,7 +42,7 @@ export type CourseDay = {
 export const COURSE_DAYS: CourseDay[] = [
   {
     day: 1,
-    title: "Day 1: Commitment",
+    title: "Day 1: Commitment",
     theme: "Commitment",
     summary:
       "Begin with a clear look at drainers and drivers, then close the day with a short evening message.",
@@ -55,13 +55,13 @@ export const COURSE_DAYS: CourseDay[] = [
       },
       {
         id: "day1-main",
-        title: "Day 1: Drainers and Drivers",
+        title: "Day 1: Drainers and Drivers",
         kind: "video",
         objectKey: "private/02-day-1-drainers-and-drivers.mp4",
       },
       {
         id: "day1-evening",
-        title: "Day 1: Evening Message",
+        title: "Day 1: Evening Message",
         kind: "video",
         objectKey: "private/03-day-1-evening-message.mp4",
       },
@@ -69,20 +69,20 @@ export const COURSE_DAYS: CourseDay[] = [
   },
   {
     day: 2,
-    title: "Day 2: Vulnerability and Belief",
+    title: "Day 2: Vulnerability and Belief",
     theme: "Vulnerability and Belief",
     summary:
       "Look at the beliefs that keep old patterns in place, then take the evening message with you.",
     lessons: [
       {
         id: "day2-main",
-        title: "Day 2: Belief",
+        title: "Day 2: Belief",
         kind: "video",
         objectKey: "private/01-day-2-belief.mp4",
       },
       {
         id: "day2-evening",
-        title: "Day 2: Evening Message",
+        title: "Day 2: Evening Message",
         kind: "video",
         objectKey: "private/02-day-2-evening-message.mp4",
       },
@@ -90,20 +90,20 @@ export const COURSE_DAYS: CourseDay[] = [
   },
   {
     day: 3,
-    title: "Day 3: Patterns",
+    title: "Day 3: Patterns",
     theme: "Patterns",
     summary:
       "Notice the repeating loops in your days, and name what they cost you.",
     lessons: [
       {
         id: "day3-main",
-        title: "Day 3: Patterns",
+        title: "Day 3: Patterns",
         kind: "video",
         objectKey: "private/01-day-3-patterns.mp4",
       },
       {
         id: "day3-evening",
-        title: "Day 3: Evening Message",
+        title: "Day 3: Evening Message",
         kind: "video",
         objectKey: "private/02-day-3-evening-message.mp4",
       },
@@ -111,20 +111,20 @@ export const COURSE_DAYS: CourseDay[] = [
   },
   {
     day: 4,
-    title: "Day 4: Review",
+    title: "Day 4: Review",
     theme: "Review",
     summary:
       "Step back, review what you have seen so far, and decide what deserves more of your attention.",
     lessons: [
       {
         id: "day4-main",
-        title: "Day 4: Review",
+        title: "Day 4: Review",
         kind: "video",
         objectKey: "private/01-day-4-review.mp4",
       },
       {
         id: "day4-evening",
-        title: "Day 4: Evening Message",
+        title: "Day 4: Evening Message",
         kind: "video",
         objectKey: "private/02-day-4-evening-message.mp4",
       },
@@ -132,14 +132,14 @@ export const COURSE_DAYS: CourseDay[] = [
   },
   {
     day: 5,
-    title: "Day 5: Awareness",
+    title: "Day 5: Awareness",
     theme: "Awareness",
     summary:
       "Bring the week into focus, then watch a special closing message from Tony.",
     lessons: [
       {
         id: "day5-main",
-        title: "Day 5: Awareness",
+        title: "Day 5: Awareness",
         kind: "video",
         objectKey: "private/01-day-5-awareness.mp4",
       },

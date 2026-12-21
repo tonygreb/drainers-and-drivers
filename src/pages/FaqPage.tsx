@@ -19,7 +19,7 @@ export default function FaqPage() {
           to="/#enroll"
           className="mt-8 inline-flex rounded-full bg-charcoal px-5 py-3 text-sm font-semibold text-cream"
         >
-          Start Day 1
+          Start Day 1
         </Link>
       </div>
     </Layout>

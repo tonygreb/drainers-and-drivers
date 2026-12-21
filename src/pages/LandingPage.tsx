@@ -6,7 +6,7 @@ import { FAQ_ITEMS } from "../lib/faq";
 const lessons = [
   {
     number: "01",
-    day: "Day 1",
+    day: "Day 1",
     title: "Commitment",
     duration: "1:46 + Evening Note",
     summary: "Audit your day in real time and spot hidden energy leaks.",
@@ -15,7 +15,7 @@ const lessons = [
   },
   {
     number: "02",
-    day: "Day 2",
+    day: "Day 2",
     title: "Vulnerability and Belief",
     duration: "2:59 + Evening Note",
     summary: "Drop the stories keeping you stuck in draining obligations.",
@@ -24,7 +24,7 @@ const lessons = [
   },
   {
     number: "03",
-    day: "Day 3",
+    day: "Day 3",
     title: "Patterns",
     duration: "4:07 + Evening Note",
     summary: "See what repeats every week and where you put yourself last.",
@@ -33,7 +33,7 @@ const lessons = [
   },
   {
     number: "04",
-    day: "Day 4",
+    day: "Day 4",
     title: "Review",
     duration: "1:26 + Evening Note",
     summary: "Turn four days of honest notes into one clear target.",
@@ -42,7 +42,7 @@ const lessons = [
   },
   {
     number: "05",
-    day: "Day 5",
+    day: "Day 5",
     title: "Awareness",
     duration: "2:57 + Special Message",
     summary: "Build your week around the work and people that drive you.",
@@ -211,7 +211,7 @@ export default function LandingPage() {
                   Free Access
                 </p>
                 <h3 className="mt-3 font-serif text-3xl text-cream">
-                  Unlock Day 1 in 60 seconds.
+                  Unlock Day 1 in 60 seconds.
                 </h3>
                 <p className="mt-2 text-sm text-cream/68">
                   One lesson unlocks each day so you actually apply it.
@@ -226,7 +226,7 @@ export default function LandingPage() {
       </section>
 
       {/* INCLUDED CLASS GUIDE — REAL WORKBOOK SPREADS */}
-      <section className="border-b border-white/10 bg-charcoal-2 py-16 sm:py-20">
+      <section id="workbook" className="border-b border-white/10 bg-charcoal-2 py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Tangible Spread Gallery */}
           <div className="grid grid-cols-3 items-end gap-3 sm:gap-4">
@@ -292,7 +292,7 @@ export default function LandingPage() {
                 <div>
                   <p className="text-sm font-semibold text-cream">5-Day Review Sheet</p>
                   <p className="text-xs text-cream/60">
-                    Finish Day 5 with one concrete commitment moving forward.
+                    Finish Day 5 with one concrete commitment moving forward.
                   </p>
                 </div>
               </div>
@@ -360,10 +360,10 @@ export default function LandingPage() {
               Enroll Free
             </p>
             <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
-              Day 1 is ready when you are.
+              Day 1 is ready when you are.
             </h2>
             <p className="mt-3 text-base text-cream/70">
-              Enter your first name and email, then confirm the link we send to unlock Day 1 and download
+              Enter your first name and email, then confirm the link we send to unlock Day 1 and download
               your workbook.
             </p>
           </div>

@@ -10,11 +10,20 @@ import {
 type LayoutProps = {
   children: ReactNode;
   dark?: boolean;
+  /** True when a signed-in student is viewing /course. */
+  courseSignedIn?: boolean;
+  onSignOut?: () => void;
 };
 
-export default function Layout({ children, dark = false }: LayoutProps) {
+export default function Layout({
+  children,
+  dark = false,
+  courseSignedIn = false,
+  onSignOut,
+}: LayoutProps) {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
+  const isCourse = pathname === "/course";
 
   const headerClass =
     "sticky top-0 z-40 border-b backdrop-blur-md " +
@@ -58,69 +67,98 @@ export default function Layout({ children, dark = false }: LayoutProps) {
               Drainers &amp; Drivers
             </span>
           </Link>
-          <nav className={navClass}>
-            <Link to="/course" className={"hidden sm:inline " + linkHover}>
-              Sign In
-            </Link>
-            <Link to="/faq" className={linkHover}>
-              FAQ
-            </Link>
-            {isHome ? (
-              <a
-                href="#enroll"
-                className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
-              >
-                Start Free
-              </a>
+          <nav className={navClass} aria-label="Primary">
+            {courseSignedIn ? (
+              <>
+                <Link
+                  to="/course"
+                  aria-current="page"
+                  className={"text-xs font-semibold uppercase tracking-[0.14em] " + linkHover}
+                >
+                  Course
+                </Link>
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className={
+                    "whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition " +
+                    (dark
+                      ? "border-white/20 text-cream hover:border-bronze/60"
+                      : "border-ink/20 text-ink hover:border-bronze")
+                  }
+                >
+                  Sign Out
+                </button>
+              </>
             ) : (
-              <Link
-                to="/#enroll"
-                className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
-              >
-                Start Free
-              </Link>
+              <>
+                {isCourse ? null : (
+                  <Link to="/course" className={"hidden sm:inline " + linkHover}>
+                    Sign In
+                  </Link>
+                )}
+                <Link to="/faq" className={linkHover}>
+                  FAQ
+                </Link>
+                {isHome ? (
+                  <a
+                    href="#enroll"
+                    className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                  >
+                    Start Free
+                  </a>
+                ) : (
+                  <Link
+                    to="/#enroll"
+                    className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                  >
+                    Start Free
+                  </Link>
+                )}
+              </>
             )}
           </nav>
         </div>
       </header>
       <main id="main">{children}</main>
-      <footer className="border-t border-white/10 bg-charcoal text-cream">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1.25fr_0.75fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+      <footer className="dd-footer border-t border-white/10 text-cream">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="dd-ft-top">
+            <Link to="/" aria-label="Tony Grebmeier, Drainers and Drivers home" className="dd-ft-brand">
               Tony Grebmeier
-            </p>
-            <p className="mt-2.5 max-w-xl text-sm text-cream/65">
-              Entrepreneur, speaker, and coach, creator of the BeFulfilled Journal and host of The
-              Real Stories Behind Success.
-            </p>
-            <p className="mt-5 text-sm text-cream/80">{COPYRIGHT}</p>
-            <p className="mt-3 max-w-2xl text-xs leading-5 text-cream/50">
-              {EDUCATIONAL_DISCLAIMER}
-            </p>
-            <p className="mt-2 max-w-2xl text-xs leading-5 text-cream/50">{AI_DISCLOSURE}</p>
+            </Link>
           </div>
-          <div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/70 lg:flex-col">
-              <Link to="/faq" className="hover:text-cream">
-                FAQ
-              </Link>
-              <Link to="/privacy" className="hover:text-cream">
-                Privacy Policy
-              </Link>
-              <Link to="/privacy#california" className="hover:text-cream">
-                Your California Privacy Rights
-              </Link>
-              <Link to="/terms" className="hover:text-cream">
-                Terms &amp; Disclaimer
-              </Link>
-              <Link to="/opt-out" className="hover:text-cream">
-                How to Opt Out
-              </Link>
-              <Link to="/accessibility" className="hover:text-cream">
-                Accessibility
-              </Link>
-            </div>
+
+          <div className="dd-ft-cols">
+            <nav aria-label="Class" className="dd-ft-col">
+              <p className="dd-ft-h">Class</p>
+              <Link to="/#lessons">Lesson Plan</Link>
+              <Link to="/#workbook">Workbook</Link>
+              <Link to="/course">Course Sign In</Link>
+              <Link to="/faq">FAQ</Link>
+            </nav>
+            <nav aria-label="Privacy and legal" className="dd-ft-col">
+              <p className="dd-ft-h">Privacy &amp; Legal</p>
+              <Link to="/privacy">Privacy Policy</Link>
+              <Link to="/privacy#california">California Privacy Rights</Link>
+              <Link to="/terms">Terms &amp; Disclaimer</Link>
+              <Link to="/opt-out">How to Opt Out</Link>
+              <Link to="/accessibility">Accessibility</Link>
+            </nav>
+          </div>
+
+          <div className="dd-ft-notes">
+            <p>{EDUCATIONAL_DISCLAIMER}</p>
+            <p>{AI_DISCLOSURE}</p>
+          </div>
+
+          <div className="dd-ft-legal">
+            <span className="dd-ft-copy">{COPYRIGHT}</span>
+            <nav aria-label="Legal" className="dd-ft-legal-links">
+              <Link to="/privacy">Privacy</Link>
+              <Link to="/terms">Terms &amp; Conditions</Link>
+              <Link to="/accessibility">Accessibility</Link>
+            </nav>
           </div>
         </div>
       </footer>

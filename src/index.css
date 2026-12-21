@@ -109,3 +109,193 @@ html.dd-a11y-reduce *,html.dd-a11y-reduce *::before,html.dd-a11y-reduce *::after
    Counter-scale the panel so it always stays inside the viewport. */
 html.dd-a11y-text-lg .dd-a11y-panel{width:calc((100vw - 1rem) / 1.15);max-width:calc(360px / 1.15)}
 html.dd-a11y-text-xl .dd-a11y-panel{width:calc((100vw - 1rem) / 1.3);max-width:calc(360px / 1.3)}
+
+/* ---------- Mobile stability: never allow horizontal scroll ---------- */
+html,
+body,
+#root {
+  overflow-x: clip;
+  max-width: 100%;
+}
+#root > div {
+  max-width: 100%;
+}
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+/* Balanced headings so a short word or number never sits alone on a line */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px. Keep fields at
+   16px on phones so focusing or autofilling never zooms and shifts the layout. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Keep autofilled fields in the dark obsidian style instead of pale blue */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #16161a inset;
+  box-shadow: 0 0 0 1000px #16161a inset;
+  -webkit-text-fill-color: #f5f2eb;
+  caret-color: #f5f2eb;
+  border-color: rgba(255, 255, 255, 0.12);
+  transition: background-color 9999s ease-in-out 0s;
+}
+input:autofill,
+select:autofill,
+textarea:autofill {
+  box-shadow: 0 0 0 1000px #16161a inset;
+  -webkit-text-fill-color: #f5f2eb;
+  caret-color: #f5f2eb;
+}
+
+/* Honeypot field: hidden without pushing anything off the left edge */
+.dd-hp {
+  position: absolute !important;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Footer in the tonygrebmeier.com editorial style ---------- */
+.dd-footer {
+  background: #0d0c0b;
+  padding-block: clamp(28px, 3.4vw, 44px) clamp(18px, 2.2vw, 26px);
+}
+.dd-ft-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+}
+.dd-ft-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f5f1e8;
+  text-decoration: none;
+}
+.dd-ft-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px clamp(20px, 4vw, 64px);
+  max-width: 620px;
+  margin-top: 12px;
+}
+.dd-ft-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dd-ft-h {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c8a04d;
+}
+.dd-ft-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: rgba(245, 241, 232, 0.82);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.dd-footer a:hover {
+  color: #e2bc6a;
+}
+.dd-footer a:focus-visible {
+  outline: 2px solid #e2bc6a;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.dd-ft-notes {
+  margin-top: clamp(16px, 2vw, 24px);
+  max-width: 760px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(245, 241, 232, 0.5);
+}
+.dd-ft-notes p + p {
+  margin-top: 6px;
+}
+.dd-ft-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: clamp(14px, 2vw, 22px);
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: rgba(245, 241, 232, 0.62);
+}
+.dd-ft-copy {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.dd-ft-legal-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.dd-ft-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: rgba(245, 241, 232, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.dd-ft-legal-links a + a::before {
+  content: "\00B7";
+  margin-right: 10px;
+  color: rgba(245, 241, 232, 0.4);
+}
+@media (min-width: 768px) {
+  .dd-ft-cols {
+    margin-top: clamp(14px, 1.8vw, 22px);
+  }
+  .dd-ft-legal {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 24px;
+    flex-wrap: wrap;
+  }
+}

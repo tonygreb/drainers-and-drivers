@@ -51,7 +51,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
           Check your inbox
         </p>
-        <h3 className="mt-2 font-serif text-3xl text-cream">Confirm your email to unlock Day 1.</h3>
+        <h3 className="mt-2 font-serif text-3xl text-cream">Confirm your email to unlock Day 1.</h3>
         <p className="mt-2 text-sm text-cream/70">
           {message} Sent to <span className="text-cream">{confirmedEmail}</span>.
         </p>
@@ -77,7 +77,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="w-full rounded-2xl border border-white/12 bg-charcoal-2/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-6"
+      className="relative w-full rounded-2xl border border-white/12 bg-charcoal-2/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-6"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -113,7 +113,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         </div>
       </div>
 
-      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+      <div className="dd-hp" aria-hidden="true">
         <label htmlFor={companyId}>
           Company
           <input
@@ -139,7 +139,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         disabled={pending}
         className="mt-3 h-12 w-full rounded-full bg-bronze px-6 text-sm font-semibold tracking-[0.04em] text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
       >
-        {pending ? "Sending your link..." : "Start Day 1 Free"}
+        {pending ? "Sending your link..." : "Start Day 1 Free"}
       </button>
 
       <p className="mt-3 text-center text-xs text-cream/55">

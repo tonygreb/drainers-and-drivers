@@ -39,7 +39,7 @@ export default function CourseLock({ notice }: CourseLockProps) {
       {message ? (
         <p className="mt-5 text-sm text-cream">{message}</p>
       ) : (
-        <form onSubmit={onSubmit} className="mt-5 grid gap-3">
+        <form onSubmit={onSubmit} className="relative mt-5 grid gap-3">
           <label className="block text-xs font-medium uppercase tracking-[0.14em] text-cream/70" htmlFor="course-signin-email">
             Confirmed email address
             <input
@@ -53,7 +53,7 @@ export default function CourseLock({ notice }: CourseLockProps) {
               className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 outline-none transition focus:border-bronze"
             />
           </label>
-          <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+          <div className="dd-hp" aria-hidden="true">
             <label htmlFor="course-signin-company">
               Company
               <input
