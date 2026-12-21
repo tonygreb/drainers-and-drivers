@@ -3,7 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import CourseLock from "../components/CourseLock";
 import Layout from "../components/Layout.tsx";
 import LessonVideo from "../components/LessonVideo";
-import { fetchCourse, saveProgress, type CourseState } from "../lib/api";
+import { fetchCourse, saveProgress, saveTimeZone, type CourseState } from "../lib/api";
+import { DEFAULT_TIMEZONE } from "../lib/timezones";
+import TimeZoneSelect from "../components/TimeZoneSelect";
 import { loadLocalProgress, saveLocalProgress } from "../lib/progress";
 import {
   COURSE_DAYS,
@@ -13,7 +15,7 @@ import {
   WORKBOOK_DOWNLOAD_NAME,
   WORKBOOK_SUBTITLE,
   WORKBOOK_TITLE,
-  unlockAtForDay,
+  unlockDateForDay,
 } from "../../shared/course";
 
 const PREVIEW_STATE: CourseState = {
@@ -25,13 +27,18 @@ const PREVIEW_STATE: CourseState = {
   preview: true,
 };
 
-function formatUnlock(date: Date): string {
-  return date.toLocaleString(undefined, {
+function formatUnlock(
+  enrolledAt: string,
+  day: number,
+  timeZone: string,
+): string {
+  const date = unlockDateForDay(enrolledAt, day, timeZone);
+  if (!date) return "soon";
+  return new Date(Date.UTC(date.year, date.month - 1, date.day, 12)).toLocaleDateString(undefined, {
     weekday: "long",
     month: "long",
     day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
+    timeZone: "UTC",
   });
 }
 
@@ -55,6 +62,26 @@ export default function CoursePage() {
   const [completed, setCompleted] = useState<string[]>([]);
   const [locked, setLocked] = useState(false);
   const [loading, setLoading] = useState(!preview);
+  const [tzStatus, setTzStatus] = useState("");
+
+  async function changeTimeZone(next: string) {
+    if (!course) return;
+    const previous = course.timezone;
+    setCourse({ ...course, timezone: next });
+    setTzStatus("Saving...");
+    if (preview) {
+      setTzStatus("Preview mode does not save changes.");
+      return;
+    }
+    try {
+      const saved = await saveTimeZone(next);
+      setCourse((current) => (current ? { ...current, timezone: saved } : current));
+      setTzStatus("Saved. Your daily emails will follow this time zone.");
+    } catch (err) {
+      setCourse((current) => (current ? { ...current, timezone: previous } : current));
+      setTzStatus(err instanceof Error ? err.message : "Could not save your time zone.");
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -137,6 +164,21 @@ export default function CoursePage() {
               complete as you go.
             </p>
 
+            <div className="mt-5 flex max-w-sm flex-col">
+              <TimeZoneSelect
+                id="course-timezone"
+                value={course.timezone || DEFAULT_TIMEZONE}
+                onChange={(next) => {
+                  void changeTimeZone(next);
+                }}
+              />
+              {tzStatus ? (
+                <p className="mt-1 text-xs text-cream/60" role="status">
+                  {tzStatus}
+                </p>
+              ) : null}
+            </div>
+
             {preview ? (
               <div className="mt-8 flex flex-col gap-2 rounded-3xl border hairline bg-charcoal px-5 py-5 text-cream sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -166,7 +208,7 @@ export default function CoursePage() {
             <div className="mt-10 space-y-6">
               {COURSE_DAYS.map((day) => {
                 const unlocked = day.day <= course.unlockedDay;
-                const unlockAt = unlockAtForDay(course.enrolledAt, day.day);
+                const timeZone = course.timezone || DEFAULT_TIMEZONE;
                 return (
                   <section
                     key={day.day}
@@ -178,7 +220,7 @@ export default function CoursePage() {
                         <h2 className="font-serif text-4xl">{day.theme}</h2>
                       </div>
                       <p className="text-sm text-cream/65">
-                        {unlocked ? "Unlocked" : `Unlocks ${formatUnlock(unlockAt)}`}
+                        {unlocked ? "Unlocked" : `Unlocks ${formatUnlock(course.enrolledAt, day.day, timeZone)}`}
                       </p>
                     </div>
                     <p className="mt-3 text-cream/65">{day.summary}</p>
@@ -222,7 +264,7 @@ export default function CoursePage() {
                       <div className="mt-6 rounded-2xl border border-dashed hairline bg-charcoal border-white/15 px-4 py-5">
                         <p className="font-medium">This day is still locked.</p>
                         <p className="mt-2 text-sm text-cream/65">
-                          It opens on {formatUnlock(unlockAt)}. The next day will also arrive in
+                          It opens on {formatUnlock(course.enrolledAt, day.day, timeZone)}. The next day will also arrive in
                           your inbox automatically.
                         </p>
                       </div>

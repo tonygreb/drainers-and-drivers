@@ -144,7 +144,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       "Tony",
       textFooter(input.unsubscribeUrl, input.siteUrl),
     ].join("\n");
-    return { subject, html, text, templateKey: "day-1-welcome" };
+    return { subject, html, text, templateKey: "day1_welcome" };
   }
 
   if (day === 2) {
@@ -155,7 +155,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       heading: "Day 2 is open.",
       bodyHtml: `
         <p style="margin:0 0 16px;">${safeHello}</p>
-        <p style="margin:0 0 16px;">Day 2 is Vulnerability. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.</p>
+        <p style="margin:0 0 16px;">Day 2 is Vulnerability and Belief. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.</p>
         <p style="margin:0 0 16px;">Watch both lessons, then write one belief you are ready to question.</p>
         ${button(input.courseUrl, "Continue Day 2")}
         <p style="margin:0;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
@@ -165,7 +165,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
     const text = [
       hello,
       "",
-      "Day 2 is Vulnerability. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.",
+      "Day 2 is Vulnerability and Belief. Today we look at belief: the stories you carry about what is possible, and the ones that quietly keep a drainer in place.",
       "",
       "Watch both lessons, then write one belief you are ready to question.",
       "",
@@ -174,7 +174,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       "Tony",
       textFooter(input.unsubscribeUrl, input.siteUrl),
     ].join("\n");
-    return { subject, html, text, templateKey: "day-2-vulnerability" };
+    return { subject, html, text, templateKey: "day2_morning" };
   }
 
   if (day === 3) {
@@ -204,7 +204,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       "Tony",
       textFooter(input.unsubscribeUrl, input.siteUrl),
     ].join("\n");
-    return { subject, html, text, templateKey: "day-3-patterns" };
+    return { subject, html, text, templateKey: "day3_morning" };
   }
 
   if (day === 4) {
@@ -234,7 +234,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       "Tony",
       textFooter(input.unsubscribeUrl, input.siteUrl),
     ].join("\n");
-    return { subject, html, text, templateKey: "day-4-review" };
+    return { subject, html, text, templateKey: "day4_morning" };
   }
 
   const subject = "Day 5 is open: Awareness";
@@ -263,7 +263,7 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
     "Tony",
     textFooter(input.unsubscribeUrl, input.siteUrl),
   ].join("\n");
-  return { subject, html, text, templateKey: "day-5-awareness" };
+  return { subject, html, text, templateKey: "day5_morning" };
 }
 
 export function renderConfirmEmail(input: DayEmailInput & { confirmUrl: string }): RenderedEmail {
@@ -328,4 +328,102 @@ export function renderSignInEmail(input: DayEmailInput & { signInUrl: string }):
     textFooter(input.unsubscribeUrl, input.siteUrl),
   ].join("\n");
   return { subject, html, text, templateKey: "sign-in-link" };
+}
+
+export type DripEmailKey =
+  | "day1_evening"
+  | "day2_evening"
+  | "day3_evening"
+  | "day4_evening";
+
+type EveningCopy = {
+  subject: string;
+  preview: string;
+  heading: string;
+  paragraphs: string[];
+  buttonLabel: string;
+  dayNumber: number;
+};
+
+const EVENING_COPY: Record<DripEmailKey, EveningCopy> = {
+  day1_evening: {
+    subject: "Your Day 1 evening message from Tony",
+    preview: "A few quiet minutes with your Day 1 list before bed.",
+    heading: "Your Day 1 evening message is ready.",
+    paragraphs: [
+      "Tonight, take out your Drainers and Drivers list from today, even if it only has a few things on it, and highlight one drainer that came up for you.",
+      "In tonight's evening message, I share how noise outside my recording studio used to drain me, and how putting an on-air light outside the door turned that same situation into something that drives me. Some things on your list may be draining you right now, and with a small shift you can flip them into drivers.",
+      "Before you sleep, count your blessings. Take a deep breath, and try not to go to bed with the same mindset that started your day.",
+    ],
+    buttonLabel: "Watch the Day 1 Evening Message",
+    dayNumber: 1,
+  },
+  day2_evening: {
+    subject: "Your Day 2 evening message from Tony",
+    preview: "One simple affirmation before you go to sleep.",
+    heading: "Your Day 2 evening message is ready.",
+    paragraphs: [
+      "Day 2 was about commitment to yourself and about being willing to be vulnerable. If you asked someone how they see you today, look back at what they shared, even if part of it was hard to hear.",
+      "On that same Day 2 page, write a simple one-line affirmation about yourself, something like: I am a powerful human being with amazing intentions for doing good in this world.",
+      "Read it out loud five times before you close your eyes, and have an amazing night of sleep. I will see you for Day 3.",
+    ],
+    buttonLabel: "Watch the Day 2 Evening Message",
+    dayNumber: 2,
+  },
+  day3_evening: {
+    subject: "Your Day 3 evening message from Tony",
+    preview: "Take five deep breaths and finish Day 3 well.",
+    heading: "Your Day 3 evening message is ready.",
+    paragraphs: [
+      "Congratulations on getting through Day 3. You are doing work that is tough, and if it were easy, everybody would be doing it.",
+      "In tonight's evening message, we take five deep breaths together. The patterns and habits that keep showing up in your life bring a lot of awareness, and the question becomes whether you are willing to do something about what you now know.",
+      "As you drift off tonight, remember that there is greatness inside of you. I can't wait to see you back for Day 4.",
+    ],
+    buttonLabel: "Watch the Day 3 Evening Message",
+    dayNumber: 3,
+  },
+  day4_evening: {
+    subject: "Your Day 4 evening message from Tony",
+    preview: "A note of encouragement before Day 5.",
+    heading: "Your Day 4 evening message is ready.",
+    paragraphs: [
+      "In tonight's evening message, I share something vulnerable about how I used to always want to go first, and how learning to go last has helped me appreciate the joy of watching other people do what they love.",
+      "There will be moments in your life when you don't feel worthy or good enough. When those moments come, be bold and courageous, because you are capable of getting through the tough stuff.",
+      "Tomorrow is Day 5, and we are going to finish strong together.",
+    ],
+    buttonLabel: "Watch the Day 4 Evening Message",
+    dayNumber: 4,
+  },
+};
+
+export function dripEmailDayNumber(key: DripEmailKey): number {
+  return EVENING_COPY[key].dayNumber;
+}
+
+export function renderEveningEmail(key: DripEmailKey, input: DayEmailInput): RenderedEmail {
+  const copy = EVENING_COPY[key];
+  const hello = greeting(input.firstName);
+  const html = layout({
+    preview: copy.preview,
+    heading: copy.heading,
+    unsubscribeUrl: input.unsubscribeUrl,
+    siteUrl: input.siteUrl,
+    bodyHtml: [
+      '<p style="margin:0 0 16px;">' + escapeHtml(hello) + "</p>",
+      ...copy.paragraphs.map((text) => '<p style="margin:0 0 16px;">' + escapeHtml(text) + "</p>"),
+      button(input.courseUrl, copy.buttonLabel),
+      '<p style="margin:0;">Open the course portal:<br /><a href="' + escapeHtml(input.courseUrl) + '" style="color:#C69C6D;">' + escapeHtml(input.courseUrl) + "</a></p>",
+      '<p style="margin:16px 0 0;">Tony</p>',
+    ].join("\n"),
+  });
+  const text = [
+    hello,
+    "",
+    ...copy.paragraphs.flatMap((paragraph) => [paragraph, ""]),
+    copy.buttonLabel + ": " + input.courseUrl,
+    "",
+    "Tony",
+    textFooter(input.unsubscribeUrl, input.siteUrl),
+  ].join("\n");
+  return { subject: copy.subject, html, text, templateKey: key };
 }

@@ -16,7 +16,7 @@ const lessons = [
   {
     number: "02",
     day: "Day 2",
-    title: "Belief",
+    title: "Vulnerability and Belief",
     duration: "2:59 + Evening Note",
     summary: "Drop the stories keeping you stuck in draining obligations.",
     image: "/images/day-2.webp",
@@ -109,7 +109,8 @@ export default function LandingPage() {
               {/* MasterClass Metadata Row: two clean rows on mobile, one row on larger screens */}
               <div className="mt-4 flex flex-col items-center gap-y-1 text-xs font-medium tracking-[0.06em] text-cream/65 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2.5 sm:text-sm lg:justify-start">
                 <span className="whitespace-nowrap">
-                  5 Video Lessons <span className="px-1 text-bronze">·</span> 13-Page Class Workbook
+                  5 Days <span className="px-1 text-bronze">·</span> 10 Video Lessons{" "}
+                  <span className="px-1 text-bronze">·</span> Printable Workbook
                 </span>
                 <span className="hidden text-bronze sm:inline">·</span>
                 <span className="whitespace-nowrap">

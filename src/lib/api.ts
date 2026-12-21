@@ -1,4 +1,5 @@
 export type CourseState = {
+  timezone?: string;
   firstName: string | null;
   enrolledAt: string;
   unlockedDay: number;
@@ -14,6 +15,7 @@ export async function enroll(payload: {
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
+  timezone?: string;
 }): Promise<{ email: string; message: string }> {
   const response = await fetch("/api/enroll", {
     method: "POST",
@@ -110,4 +112,18 @@ export async function unsubscribe(params: {
   if (!response.ok || data.preview || data.ok === false) {
     throw new Error(data.error || "Could not complete unsubscribe.");
   }
+}
+
+export async function saveTimeZone(timezone: string): Promise<string> {
+  const response = await fetch("/api/timezone", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ timezone }),
+  });
+  const data = (await response.json()) as { timezone?: string; error?: string };
+  if (!response.ok || !data.timezone) {
+    throw new Error(data.error || "Could not save your time zone.");
+  }
+  return data.timezone;
 }

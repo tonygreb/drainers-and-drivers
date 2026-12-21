@@ -2,6 +2,7 @@ import {
   ALL_LESSON_IDS,
   COURSE_DAYS,
   VIDEO_LESSON_IDS,
+  safeTimeZone,
   unlockedDayFromEnrollment,
 } from "../shared/course.js";
 import { getConfirmedEnrollment } from "./_lib/auth.js";
@@ -46,7 +47,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const enrollment = access.enrollment;
-  const unlockedDay = unlockedDayFromEnrollment(enrollment.enrolled_at);
+  const unlockedDay = unlockedDayFromEnrollment(enrollment.enrolled_at, safeTimeZone(enrollment.timezone));
   const completedLessons = [
     ...new Set(
       body.completedLessons.filter((item): item is string => {

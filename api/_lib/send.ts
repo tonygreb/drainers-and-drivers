@@ -2,7 +2,10 @@ import { Resend } from "resend";
 import {
   renderConfirmEmail,
   renderDayEmail,
+  renderEveningEmail,
+  dripEmailDayNumber,
   renderSignInEmail,
+  type DripEmailKey,
   type RenderedEmail,
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
@@ -175,4 +178,81 @@ export async function sendSignInEmail(
     dayNumber: 0,
     idempotencyKey: `dd-signin/${enrollment.id}/${enrollment.confirm_token_hash ?? "none"}`,
   });
+}
+
+export type ScheduledEmailKey =
+  | "day1_welcome"
+  | "day2_morning"
+  | "day3_morning"
+  | "day4_morning"
+  | "day5_morning"
+  | DripEmailKey;
+
+const MORNING_DAY: Record<string, number> = {
+  day1_welcome: 1,
+  day2_morning: 2,
+  day3_morning: 3,
+  day4_morning: 4,
+  day5_morning: 5,
+};
+
+/** Legacy template keys written before the morning/evening schedule. */
+const LEGACY_KEYS: Record<string, string[]> = {
+  day1_welcome: ["day-1-welcome"],
+  day2_morning: ["day-2-vulnerability"],
+  day3_morning: ["day-3-patterns"],
+  day4_morning: ["day-4-review"],
+  day5_morning: ["day-5-awareness"],
+};
+
+export function scheduledEmailDay(key: ScheduledEmailKey): number {
+  return key in MORNING_DAY ? MORNING_DAY[key] : dripEmailDayNumber(key as DripEmailKey);
+}
+
+export function logKeysFor(key: ScheduledEmailKey): string[] {
+  return [key, ...(LEGACY_KEYS[key] ?? [])];
+}
+
+/**
+ * Sends one scheduled drip email. Checks dd_unsubscribed and dd_suppressed
+ * through deliverEmail, and includes the tokenized unsubscribe link and
+ * List-Unsubscribe headers that deliverEmail always attaches.
+ */
+export async function sendScheduledEmail(
+  enrollment: EnrollmentRow,
+  key: ScheduledEmailKey,
+): Promise<{ sent: boolean; skipped?: string; error?: string }> {
+  if (!enrollment.email_confirmed_at) {
+    return { sent: false, skipped: "unconfirmed" };
+  }
+
+  const links = courseLinks(enrollment);
+  const input = {
+    firstName: enrollment.first_name ?? "",
+    courseUrl: links.courseUrl,
+    unsubscribeUrl: links.unsubscribeUrl,
+    siteUrl: links.siteUrl,
+  };
+  const day = scheduledEmailDay(key);
+  const rendered =
+    key in MORNING_DAY
+      ? renderDayEmail(day, input)
+      : renderEveningEmail(key as DripEmailKey, input);
+
+  const result = await deliverEmail(enrollment, rendered, {
+    dayNumber: day,
+    idempotencyKey: "dd-" + key + "/" + enrollment.id,
+  });
+  if (!result.sent) return result;
+
+  const supabase = getSupabase();
+  await supabase
+    .from("dd_enrollments")
+    .update({
+      last_day_emailed: Math.max(enrollment.last_day_emailed, day),
+      last_email_sent_at: new Date().toISOString(),
+    })
+    .eq("id", enrollment.id);
+
+  return { sent: true };
 }

@@ -12,7 +12,7 @@
   "crons": [
     {
       "path": "/api/cron/drip",
-      "schedule": "0 14 * * *"
+      "schedule": "0 * * * *"
     }
   ],
   "headers": [

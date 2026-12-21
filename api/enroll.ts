@@ -5,6 +5,7 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "./_lib/env.js";
+import { isValidTimeZone, safeTimeZone } from "../shared/course.js";
 import {
   bodyTooLarge,
   isBodyTooLarge,
@@ -25,6 +26,7 @@ type EnrollBody = {
   utmSource?: unknown;
   utmMedium?: unknown;
   utmCampaign?: unknown;
+  timezone?: unknown;
 };
 
 const CHECK_INBOX =
@@ -72,6 +74,9 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "Please enter a valid email address." }, 400);
   }
 
+  const timezoneProvided = isValidTimeZone(body.timezone);
+  const timezone = safeTimeZone(body.timezone);
+
   const ip = getClientIp(request) ?? "unknown";
   const limit = await checkPublicFormLimits("enroll", ip, email);
   if (!limit.allowed) {
@@ -116,6 +121,7 @@ export async function POST(request: Request): Promise<Response> {
         confirm_token_hash: null,
         confirm_token_expires_at: null,
         confirmed_ip: null,
+        timezone,
       })
       .select("*")
       .single();
@@ -133,10 +139,16 @@ export async function POST(request: Request): Promise<Response> {
     } else {
       enrollment = inserted.data as EnrollmentRow;
     }
-  } else if (!enrollment.email_confirmed_at && enrollment.first_name !== firstName) {
+  } else if (
+    (!enrollment.email_confirmed_at && enrollment.first_name !== firstName) ||
+    (timezoneProvided && enrollment.timezone !== timezone)
+  ) {
     const updated = await supabase
       .from("dd_enrollments")
-      .update({ first_name: firstName })
+      .update({
+        ...(!enrollment.email_confirmed_at ? { first_name: firstName } : {}),
+        ...(timezoneProvided ? { timezone } : {}),
+      })
       .eq("id", enrollment.id)
       .select("*")
       .single();

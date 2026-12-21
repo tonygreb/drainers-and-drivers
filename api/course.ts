@@ -1,4 +1,4 @@
-import { unlockedDayFromEnrollment } from "../shared/course.js";
+import { safeTimeZone, unlockedDayFromEnrollment } from "../shared/course.js";
 import { hasCourseAuthEnv } from "./_lib/env.js";
 import { getConfirmedEnrollment } from "./_lib/auth.js";
 import { json, methodNotAllowed } from "./_lib/http.js";
@@ -21,7 +21,7 @@ export async function GET(request: Request): Promise<Response> {
   }
 
   const enrollment = access.enrollment;
-  const unlockedDay = unlockedDayFromEnrollment(enrollment.enrolled_at);
+  const unlockedDay = unlockedDayFromEnrollment(enrollment.enrolled_at, safeTimeZone(enrollment.timezone));
 
   if (enrollment.current_day_unlocked !== unlockedDay) {
     await getSupabase()
@@ -36,6 +36,7 @@ export async function GET(request: Request): Promise<Response> {
     unlockedDay,
     completedAt: enrollment.completed_at,
     completedLessons: completedLessonsFromMetadata(enrollment.metadata),
+    timezone: safeTimeZone(enrollment.timezone),
   });
 }
 

@@ -2,6 +2,7 @@ import {
   WORKBOOK_DOWNLOAD_NAME,
   WORKBOOK_OBJECT_KEY,
   findVideoLesson,
+  safeTimeZone,
   unlockedDayFromEnrollment,
 } from "../../shared/course.js";
 import { getConfirmedEnrollment } from "./auth.js";
@@ -60,7 +61,7 @@ export async function handleVideo(request: Request): Promise<Response> {
     return json({ error: "Unknown lesson." }, 404);
   }
 
-  const unlockedDay = unlockedDayFromEnrollment(access.enrollment.enrolled_at);
+  const unlockedDay = unlockedDayFromEnrollment(access.enrollment.enrolled_at, safeTimeZone(access.enrollment.timezone));
   if (lesson.day > unlockedDay) {
     return json({ error: "This lesson is still locked." }, 403);
   }

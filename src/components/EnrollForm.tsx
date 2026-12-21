@@ -2,6 +2,8 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { enroll } from "../lib/api";
 import { readUtmParams } from "../lib/utm";
+import { detectTimeZone } from "../lib/timezones";
+import TimeZoneSelect from "./TimeZoneSelect";
 
 type EnrollFormProps = {
   idPrefix?: string;
@@ -11,6 +13,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
+  const [timezone, setTimezone] = useState(() => detectTimeZone());
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [confirmedEmail, setConfirmedEmail] = useState("");
@@ -25,6 +28,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         firstName: firstName.trim(),
         email: email.trim(),
         company,
+        timezone,
         ...utm,
       });
       setConfirmedEmail(result.email || email.trim());
@@ -122,6 +126,13 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
           />
         </label>
       </div>
+
+      <TimeZoneSelect
+        id={idPrefix + "-timezone"}
+        value={timezone}
+        onChange={setTimezone}
+        disabled={pending}
+      />
 
       <button
         type="submit"
