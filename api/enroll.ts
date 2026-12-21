@@ -5,11 +5,18 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "./_lib/env.js";
-import { json, methodNotAllowed, missingBackend, readJson } from "./_lib/http.js";
+import {
+  bodyTooLarge,
+  isBodyTooLarge,
+  json,
+  methodNotAllowed,
+  missingBackend,
+  readJson,
+} from "./_lib/http.js";
 import { issueAccessToken } from "./_lib/issue-token.js";
-import { recentlySent, takeRateLimit } from "./_lib/rate-limit.js";
+import { checkPublicFormLimits, recentlySent } from "./_lib/rate-limit.js";
 import { sendConfirmEmail, sendSignInEmail } from "./_lib/send.js";
-import { getSupabase, isEmailSendable, type EnrollmentRow } from "./_lib/supabase.js";
+import { getSupabase, isEmailSendable, isEmailSuppressed, type EnrollmentRow } from "./_lib/supabase.js";
 
 type EnrollBody = {
   firstName?: unknown;
@@ -45,7 +52,8 @@ export async function POST(request: Request): Promise<Response> {
   let body: EnrollBody;
   try {
     body = (await readJson(request)) as EnrollBody;
-  } catch {
+  } catch (error) {
+    if (isBodyTooLarge(error)) return bodyTooLarge();
     return json({ error: "Please send a valid request." }, 400);
   }
 
@@ -65,19 +73,17 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const ip = getClientIp(request) ?? "unknown";
-  const ipLimit = takeRateLimit(`enroll-ip:${ip}`, 8, 15 * 60 * 1000);
-  const emailLimit = takeRateLimit(`enroll-email:${email}`, 5, 15 * 60 * 1000);
-  if (!ipLimit.allowed || !emailLimit.allowed) {
+  const limit = await checkPublicFormLimits("enroll", ip, email);
+  if (!limit.allowed) {
     return json({ error: "Please wait a few minutes before trying again." }, 429);
   }
 
   const supabase = getSupabase();
 
-  // A fresh signup is a request to receive the confirmation email.
-  await supabase.from("dd_unsubscribed").delete().eq("email", email);
-
-  const sendable = await isEmailSendable(email);
-  if (!sendable) {
+  // Never clear dd_unsubscribed here: a form submission does not prove the
+  // owner of the address asked for this. Only a valid confirmation click does.
+  const suppressed = await isEmailSuppressed(email);
+  if (suppressed) {
     return inboxResponse(email);
   }
 
@@ -143,7 +149,11 @@ export async function POST(request: Request): Promise<Response> {
     return inboxResponse(email);
   }
 
-  const purpose = enrollment.email_confirmed_at ? "signin" : "confirm";
+  // An address that previously unsubscribed and is already confirmed gets a
+  // fresh confirmation link, so only the owner can opt back in by clicking it.
+  const resubscribing =
+    Boolean(enrollment.email_confirmed_at) && !(await isEmailSendable(email));
+  const purpose = enrollment.email_confirmed_at && !resubscribing ? "signin" : "confirm";
   const issued = await issueAccessToken(enrollment, purpose);
   if (!issued) {
     return json({ error: "Could not start email confirmation." }, 500);
@@ -152,7 +162,9 @@ export async function POST(request: Request): Promise<Response> {
   const sent =
     purpose === "signin"
       ? await sendSignInEmail(issued.enrollment, issued.rawToken)
-      : await sendConfirmEmail(issued.enrollment, issued.rawToken);
+      : await sendConfirmEmail(issued.enrollment, issued.rawToken, {
+          allowUnsubscribed: !enrollment.email_confirmed_at || resubscribing,
+        });
 
   if (!sent.sent && sent.error) {
     return json({ error: "Could not send the confirmation email. Please try again." }, 500);

@@ -6,7 +6,12 @@ import {
   type RenderedEmail,
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
-import { getSupabase, isEmailSendable, type EnrollmentRow } from "./supabase.js";
+import {
+  getSupabase,
+  isEmailSendable,
+  isEmailSuppressed,
+  type EnrollmentRow,
+} from "./supabase.js";
 
 function courseLinks(enrollment: EnrollmentRow) {
   const siteUrl = getSiteUrl();
@@ -21,9 +26,14 @@ function courseLinks(enrollment: EnrollmentRow) {
 async function deliverEmail(
   enrollment: EnrollmentRow,
   rendered: RenderedEmail,
-  options: { dayNumber: number; idempotencyKey: string },
+  options: { dayNumber: number; idempotencyKey: string; allowUnsubscribed?: boolean },
 ): Promise<{ sent: boolean; skipped?: string; error?: string }> {
-  const sendable = await isEmailSendable(enrollment.email);
+  // Confirmation emails may reach an address that unsubscribed earlier, so the
+  // owner can opt back in by clicking. Suppressed addresses (bounces and spam
+  // complaints) are always blocked.
+  const sendable = options.allowUnsubscribed
+    ? !(await isEmailSuppressed(enrollment.email))
+    : await isEmailSendable(enrollment.email);
   if (!sendable) {
     return { sent: false, skipped: "not-sendable" };
   }
@@ -130,6 +140,7 @@ export async function sendDayEmail(
 export async function sendConfirmEmail(
   enrollment: EnrollmentRow,
   rawToken: string,
+  options: { allowUnsubscribed?: boolean } = {},
 ): Promise<{ sent: boolean; skipped?: string; error?: string }> {
   const links = courseLinks(enrollment);
   const rendered = renderConfirmEmail({
@@ -143,6 +154,7 @@ export async function sendConfirmEmail(
   return deliverEmail(enrollment, rendered, {
     dayNumber: 0,
     idempotencyKey: `dd-confirm/${enrollment.id}/${enrollment.confirm_token_hash ?? "none"}`,
+    allowUnsubscribed: options.allowUnsubscribed === true,
   });
 }
 

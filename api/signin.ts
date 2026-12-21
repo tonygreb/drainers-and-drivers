@@ -5,9 +5,16 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "./_lib/env.js";
-import { json, methodNotAllowed, missingBackend, readJson } from "./_lib/http.js";
+import {
+  bodyTooLarge,
+  isBodyTooLarge,
+  json,
+  methodNotAllowed,
+  missingBackend,
+  readJson,
+} from "./_lib/http.js";
 import { issueAccessToken } from "./_lib/issue-token.js";
-import { recentlySent, takeRateLimit } from "./_lib/rate-limit.js";
+import { checkPublicFormLimits, recentlySent } from "./_lib/rate-limit.js";
 import { sendConfirmEmail, sendSignInEmail } from "./_lib/send.js";
 import { getSupabase, isEmailSendable, type EnrollmentRow } from "./_lib/supabase.js";
 
@@ -20,7 +27,8 @@ export async function POST(request: Request): Promise<Response> {
   let body: { email?: unknown; company?: unknown };
   try {
     body = (await readJson(request)) as { email?: unknown; company?: unknown };
-  } catch {
+  } catch (error) {
+    if (isBodyTooLarge(error)) return bodyTooLarge();
     return json({ error: "Please send a valid request." }, 400);
   }
 
@@ -34,9 +42,8 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const ip = getClientIp(request) ?? "unknown";
-  const ipLimit = takeRateLimit(`signin-ip:${ip}`, 8, 15 * 60 * 1000);
-  const emailLimit = takeRateLimit(`signin-email:${email}`, 5, 15 * 60 * 1000);
-  if (!ipLimit.allowed || !emailLimit.allowed) {
+  const limit = await checkPublicFormLimits("signin", ip, email);
+  if (!limit.allowed) {
     return json({ error: "Please wait a few minutes before trying again." }, 429);
   }
 

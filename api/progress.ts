@@ -6,7 +6,14 @@ import {
 } from "../shared/course.js";
 import { getConfirmedEnrollment } from "./_lib/auth.js";
 import { hasCourseAuthEnv } from "./_lib/env.js";
-import { json, methodNotAllowed, missingBackend, readJson } from "./_lib/http.js";
+import {
+  bodyTooLarge,
+  isBodyTooLarge,
+  json,
+  methodNotAllowed,
+  missingBackend,
+  readJson,
+} from "./_lib/http.js";
 import { getSupabase } from "./_lib/supabase.js";
 
 const allowedIds = new Set(ALL_LESSON_IDS);
@@ -24,7 +31,8 @@ export async function POST(request: Request): Promise<Response> {
   let body: { completedLessons?: unknown };
   try {
     body = (await readJson(request)) as { completedLessons?: unknown };
-  } catch {
+  } catch (error) {
+    if (isBodyTooLarge(error)) return bodyTooLarge();
     return json({ error: "Please send a valid request." }, 400);
   }
 

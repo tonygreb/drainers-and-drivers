@@ -46,6 +46,7 @@ export async function GET(request: Request): Promise<Response> {
   const now = new Date().toISOString();
   const firstConfirmation = !enrollment.email_confirmed_at;
   const metadata = { ...(enrollment.metadata ?? {}) };
+  const tokenPurpose = metadata.accessTokenPurpose;
   delete metadata.accessTokenPurpose;
 
   const update = await supabase
@@ -72,8 +73,13 @@ export async function GET(request: Request): Promise<Response> {
 
   const confirmed = update.data as EnrollmentRow;
 
-  if (firstConfirmation) {
+  // Only the owner of the inbox can reach this point with a valid token, so a
+  // confirmation click is the one place an unsubscribe may be cleared.
+  if (firstConfirmation || tokenPurpose === "confirm") {
     await supabase.from("dd_unsubscribed").delete().eq("email", confirmed.email);
+  }
+
+  if (firstConfirmation) {
     await sendDayEmail(confirmed, 1);
   }
 

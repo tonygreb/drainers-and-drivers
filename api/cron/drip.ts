@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "node:crypto";
 import { unlockedDayFromEnrollment } from "../../shared/course.js";
 import { hasBackendEnv } from "../_lib/env.js";
 import { json, methodNotAllowed, missingBackend } from "../_lib/http.js";
@@ -8,7 +9,9 @@ function authorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret) return false;
   const header = request.headers.get("authorization") ?? "";
-  return header === `Bearer ${secret}`;
+  const left = createHash("sha256").update(header).digest();
+  const right = createHash("sha256").update(`Bearer ${secret}`).digest();
+  return timingSafeEqual(left, right);
 }
 
 export async function GET(request: Request): Promise<Response> {

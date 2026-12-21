@@ -158,6 +158,20 @@ export async function isEmailSendable(email: string): Promise<boolean> {
   return data === true;
 }
 
+/** True when the address hard-bounced or filed a spam complaint. Fails closed. */
+export async function isEmailSuppressed(email: string): Promise<boolean> {
+  const { data, error } = await getSupabase()
+    .from("dd_suppressed")
+    .select("email")
+    .eq("email", email)
+    .limit(1);
+  if (error) {
+    console.error("dd_suppressed lookup failed", error.message);
+    return true;
+  }
+  return Array.isArray(data) && data.length > 0;
+}
+
 export function completedLessonsFromMetadata(
   metadata: Record<string, unknown> | null,
 ): string[] {

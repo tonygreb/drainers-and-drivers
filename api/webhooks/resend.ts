@@ -33,6 +33,10 @@ export async function POST(request: Request): Promise<Response> {
   const secret = process.env.RESEND_WEBHOOK_SECRET?.trim();
   let event: WebhookEventPayload;
 
+  if (!secret) {
+    return json({ error: "Webhook verification is not configured." }, 503);
+  }
+
   if (secret) {
     const apiKey = process.env.RESEND_API_KEY?.trim() || "re_webhook_verify";
     const resend = new Resend(apiKey);

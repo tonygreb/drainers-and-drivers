@@ -50,8 +50,13 @@ export function normalizeEmail(value: string): string {
   return value.trim().toLowerCase();
 }
 
+export const MAX_EMAIL_LENGTH = 254;
+
 export function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  return (
+    value.length <= MAX_EMAIL_LENGTH &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  );
 }
 
 export function isUuid(value: string): boolean {
