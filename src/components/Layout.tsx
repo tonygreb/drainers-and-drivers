@@ -4,7 +4,6 @@ import {
   AI_DISCLOSURE,
   COPYRIGHT,
   EDUCATIONAL_DISCLAIMER,
-  LINKS,
 } from "../../shared/course";
 
 type LayoutProps = {
@@ -100,8 +99,8 @@ export default function Layout({ children, dark = false }: LayoutProps) {
             </p>
             <p className="mt-2 max-w-2xl text-xs leading-5 text-cream/50">{AI_DISCLOSURE}</p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="flex flex-col gap-2 text-sm text-cream/70">
+          <div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/70 lg:flex-col">
               <Link to="/faq" className="hover:text-cream">
                 FAQ
               </Link>
@@ -117,20 +116,6 @@ export default function Layout({ children, dark = false }: LayoutProps) {
               <Link to="/opt-out" className="hover:text-cream">
                 How to Opt Out
               </Link>
-            </div>
-            <div className="flex flex-col gap-2 text-sm text-cream/70">
-              <a href={LINKS.tony} className="hover:text-cream">
-                tonygrebmeier.com
-              </a>
-              <a href={LINKS.journal} className="hover:text-cream">
-                BeFulfilled Journal
-              </a>
-              <a href={LINKS.applePodcast} className="hover:text-cream">
-                Podcast
-              </a>
-              <a href={LINKS.spotifyPodcast} className="hover:text-cream">
-                Podcast on Spotify
-              </a>
             </div>
           </div>
         </div>

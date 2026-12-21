@@ -22,14 +22,6 @@ export const EDUCATIONAL_DISCLAIMER =
 export const AI_DISCLOSURE =
   "AI Disclosure: Portions of this website and its supporting tools were built with AI assistance and reviewed by Tony Grebmeier and TAEO, LLC.";
 
-export const LINKS = {
-  tony: "https://tonygrebmeier.com",
-  journal: "https://befulfilledjournal.com",
-  applePodcast:
-    "https://podcasts.apple.com/us/podcast/the-real-stories-behind-success/id1323200438",
-  spotifyPodcast: "https://open.spotify.com/show/3bapOEFE0catGv4z4ESEhd",
-} as const;
-
 export type LessonKind = "video" | "pdf";
 
 export type Lesson = {

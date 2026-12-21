@@ -1,7 +1,6 @@
 import {
   COPYRIGHT,
   EDUCATIONAL_DISCLAIMER,
-  LINKS,
   WORKBOOK_TITLE,
 } from "../shared/course.js";
 
@@ -71,7 +70,7 @@ function layout(input: {
             </tr>
             <tr>
               <td style="padding:20px 32px 28px;border-top:1px solid #2A2824;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#C69C6D;">
-                Tony Grebmeier · tonygrebmeier.com<br />
+                Tony Grebmeier · Drainers and Drivers<br />
                 ${escapeHtml(COPYRIGHT)}<br />
                 ${escapeHtml(EDUCATIONAL_DISCLAIMER)}<br /><br />
                 <a href="${escapeHtml(optOutUrl)}" style="color:#C69C6D;">How to Opt Out</a>
@@ -96,7 +95,7 @@ function button(href: string, label: string): string {
 function textFooter(unsubscribeUrl: string, siteUrl: string): string {
   return [
     "",
-    "Tony Grebmeier · tonygrebmeier.com",
+    "Tony Grebmeier · Drainers and Drivers",
     COPYRIGHT,
     EDUCATIONAL_DISCLAIMER,
     `How to Opt Out: ${siteUrl}/opt-out`,
@@ -248,11 +247,6 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
       <p style="margin:0 0 16px;">Day 5 is Awareness. Watch the final lesson, then stay for a special message. This is where the week becomes a practice you can keep.</p>
       ${button(input.courseUrl, "Continue Day 5")}
       <p style="margin:0 0 16px;">Open the course portal:<br /><a href="${escapeHtml(input.courseUrl)}" style="color:#C69C6D;">${escapeHtml(input.courseUrl)}</a></p>
-      <p style="margin:0 0 16px;">If this work was useful, I would be glad to stay connected:</p>
-      <p style="margin:0 0 8px;"><a href="${LINKS.tony}" style="color:#C69C6D;">tonygrebmeier.com</a></p>
-      <p style="margin:0 0 8px;"><a href="${LINKS.journal}" style="color:#C69C6D;">The BeFulfilled Journal</a></p>
-      <p style="margin:0 0 8px;"><a href="${LINKS.applePodcast}" style="color:#C69C6D;">The Real Stories Behind Success on Apple Podcasts</a></p>
-      <p style="margin:0 0 16px;"><a href="${LINKS.spotifyPodcast}" style="color:#C69C6D;">The Real Stories Behind Success on Spotify</a></p>
       <p style="margin:0;">Thank you for giving these five days your attention.</p>
       <p style="margin:16px 0 0;">Tony</p>
     `,
@@ -263,12 +257,6 @@ export function renderDayEmail(day: number, input: DayEmailInput): RenderedEmail
     "Day 5 is Awareness. Watch the final lesson, then stay for a special message. This is where the week becomes a practice you can keep.",
     "",
     `Continue Day 5: ${input.courseUrl}`,
-    "",
-    "If this work was useful, I would be glad to stay connected:",
-    LINKS.tony,
-    LINKS.journal,
-    `Apple Podcasts: ${LINKS.applePodcast}`,
-    `Spotify: ${LINKS.spotifyPodcast}`,
     "",
     "Thank you for giving these five days your attention.",
     "",

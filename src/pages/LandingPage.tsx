@@ -1,4 +1,3 @@
-import { LINKS } from "../../shared/course";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
 import Layout from "../components/Layout";
@@ -348,15 +347,6 @@ export default function LandingPage() {
                 <p className="mt-1 text-xs text-cream/60">Podcast Guest Appearances</p>
               </div>
             </div>
-
-            <p className="mt-5 text-sm">
-              <a
-                href={LINKS.tony}
-                className="font-medium text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-2"
-              >
-                tonygrebmeier.com →
-              </a>
-            </p>
           </div>
         </div>
       </section>

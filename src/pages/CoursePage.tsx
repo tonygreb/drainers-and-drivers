@@ -7,7 +7,6 @@ import { fetchCourse, saveProgress, type CourseState } from "../lib/api";
 import { loadLocalProgress, saveLocalProgress } from "../lib/progress";
 import {
   COURSE_DAYS,
-  LINKS,
   VIDEO_LESSON_IDS,
   WORKBOOK_ASSET_PATH,
   WORKBOOK_BUTTON,
@@ -241,23 +240,16 @@ export default function CoursePage() {
                 <h2 className="mt-3 font-serif text-4xl">Keep the practice going.</h2>
                 <p className="mt-4 max-w-2xl text-cream/75">
                   {allVideosDone
-                    ? "You finished the Master Class. If you want to stay close to this work, start with Tony, the BeFulfilled Journal, or The Real Stories Behind Success."
-                    : "When you finish Day 5, these are good next places to continue with Tony, the BeFulfilled Journal, and The Real Stories Behind Success."}
+                    ? "You finished the Master Class and can come back to any lesson or your workbook whenever you need a fresh audit."
+                    : "Finish Day 5, then come back to any lesson or your workbook whenever you need a fresh audit."}
                 </p>
-                <div className="mt-6 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap">
-                  <a href={LINKS.tony} className="rounded-full bg-bronze px-4 py-2 font-semibold text-charcoal">
-                    tonygrebmeier.com
-                  </a>
-                  <a href={LINKS.journal} className="rounded-full border border-white/15 px-4 py-2">
-                    BeFulfilled Journal
-                  </a>
-                  <a href={LINKS.applePodcast} className="rounded-full border border-white/15 px-4 py-2">
-                    Apple Podcasts
-                  </a>
-                  <a href={LINKS.spotifyPodcast} className="rounded-full border border-white/15 px-4 py-2">
-                    Spotify
-                  </a>
-                </div>
+                <a
+                  href={WORKBOOK_ASSET_PATH}
+                  download={WORKBOOK_DOWNLOAD_NAME}
+                  className="mt-6 inline-flex rounded-full bg-bronze px-4 py-2 text-sm font-semibold text-charcoal"
+                >
+                  {WORKBOOK_BUTTON}
+                </a>
               </section>
             ) : null}
           </>
