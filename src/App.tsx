@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import AccessibilityPage from "./pages/AccessibilityPage.tsx";
 import CoursePage from "./pages/CoursePage.tsx";
 import FaqPage from "./pages/FaqPage.tsx";
 import LandingPage from "./pages/LandingPage.tsx";
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/opt-out" element={<OptOutPage />} />
+      <Route path="/accessibility" element={<AccessibilityPage />} />
     </Routes>
   );
 }

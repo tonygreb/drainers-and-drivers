@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
+import AccessibilityWidget from "./AccessibilityWidget";
 import {
   AI_DISCLOSURE,
   COPYRIGHT,
@@ -116,10 +117,14 @@ export default function Layout({ children, dark = false }: LayoutProps) {
               <Link to="/opt-out" className="hover:text-cream">
                 How to Opt Out
               </Link>
+              <Link to="/accessibility" className="hover:text-cream">
+                Accessibility
+              </Link>
             </div>
           </div>
         </div>
       </footer>
+      <AccessibilityWidget />
     </div>
   );
 }

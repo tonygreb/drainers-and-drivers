@@ -113,7 +113,7 @@ export default function LandingPage() {
                 </span>
                 <span className="hidden text-bronze sm:inline">·</span>
                 <span className="whitespace-nowrap">
-                  Free <span className="px-1 text-bronze">·</span> 1 Day at a Time
+                  1 Day at a Time
                 </span>
               </div>
 
