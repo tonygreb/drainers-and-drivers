@@ -28,25 +28,29 @@ export default function CourseLock({ notice }: CourseLockProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-3xl border hairline bg-cream-2 p-6 sm:p-8">
-      <h1 className="font-serif text-3xl">Unlock your course</h1>
-      <p className="mt-2 text-sm text-muted">Confirm your email, or request a sign-in link.</p>
-      {notice ? <p className="mt-3 text-sm text-bronze">{notice}</p> : null}
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-white/12 bg-charcoal-2 p-6 text-cream shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+        Tony Grebmeier
+      </p>
+      <h1 className="mt-2 font-serif text-3xl text-cream">Unlock your course</h1>
+      <p className="mt-2 text-sm text-cream/70">Confirm your email, or request a sign-in link.</p>
+      {notice ? <p className="mt-3 text-sm text-bronze-2">{notice}</p> : null}
 
       {message ? (
-        <p className="mt-5 text-sm text-ink">{message}</p>
+        <p className="mt-5 text-sm text-cream">{message}</p>
       ) : (
         <form onSubmit={onSubmit} className="mt-5 grid gap-3">
-          <label className="block text-sm" htmlFor="course-signin-email">
+          <label className="block text-xs font-medium uppercase tracking-[0.14em] text-cream/70" htmlFor="course-signin-email">
             Confirmed email address
             <input
               id="course-signin-email"
               required
               type="email"
               autoComplete="email"
+              placeholder="you@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-2 h-11 w-full rounded-2xl border hairline bg-cream px-4 outline-none"
+              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 outline-none transition focus:border-bronze"
             />
           </label>
           <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -64,15 +68,18 @@ export default function CourseLock({ notice }: CourseLockProps) {
           <button
             type="submit"
             disabled={pending}
-            className="h-11 rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal disabled:opacity-70"
+            className="h-11 rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
           >
             {pending ? "Sending..." : "Email me a sign-in link"}
           </button>
-          {error ? <p className="text-sm text-bronze">{error}</p> : null}
+          {error ? <p className="text-sm text-bronze-2">{error}</p> : null}
         </form>
       )}
 
-      <Link to="/" className="mt-4 inline-flex text-sm text-muted underline decoration-bronze/50 underline-offset-4 hover:text-ink">
+      <Link
+        to="/"
+        className="mt-4 inline-flex text-sm text-cream/65 underline decoration-bronze/50 underline-offset-4 hover:text-cream"
+      >
         Return to the start page
       </Link>
     </div>

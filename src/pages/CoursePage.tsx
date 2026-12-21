@@ -113,15 +113,15 @@ export default function CoursePage() {
   }
 
   return (
-    <Layout>
+    <Layout dark>
       <div className="mx-auto max-w-5xl px-5 py-10 sm:py-14">
         {preview ? (
-          <p className="mb-6 rounded-2xl border hairline bg-cream-2 px-4 py-3 text-sm text-muted">
+          <p className="mb-6 rounded-2xl border hairline bg-charcoal-2 border-white/10 px-4 py-3 text-sm text-cream/65">
             Preview mode. This demo does not load real enrollment data or protected course files.
           </p>
         ) : null}
 
-        {loading ? <p className="text-muted">Loading your course...</p> : null}
+        {loading ? <p className="text-cream/65">Loading your course...</p> : null}
 
         {locked ? <CourseLock notice={notice} /> : null}
 
@@ -133,7 +133,7 @@ export default function CoursePage() {
             <h1 className="mt-3 font-serif text-5xl">
               {course.firstName ? `Welcome, ${course.firstName}.` : "Welcome."}
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-muted">
+            <p className="mt-4 max-w-2xl text-lg text-cream/65">
               One day unlocks at a time. Watch the lessons, use the workbook, and mark each piece
               complete as you go.
             </p>
@@ -171,26 +171,26 @@ export default function CoursePage() {
                 return (
                   <section
                     key={day.day}
-                    className="rounded-3xl border hairline bg-cream-2 p-5 sm:p-6"
+                    className="rounded-3xl border hairline bg-charcoal-2 border-white/10 p-5 sm:p-6"
                   >
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                       <div>
                         <p className="text-sm text-bronze">Day {day.day}</p>
                         <h2 className="font-serif text-4xl">{day.theme}</h2>
                       </div>
-                      <p className="text-sm text-muted">
+                      <p className="text-sm text-cream/65">
                         {unlocked ? "Unlocked" : `Unlocks ${formatUnlock(unlockAt)}`}
                       </p>
                     </div>
-                    <p className="mt-3 text-muted">{day.summary}</p>
+                    <p className="mt-3 text-cream/65">{day.summary}</p>
 
                     {unlocked ? (
                       <div className="mt-6 space-y-6">
                         {day.lessons.map((lesson) => (
-                          <article key={lesson.id} className="rounded-2xl bg-cream p-4">
+                          <article key={lesson.id} className="rounded-2xl bg-charcoal border border-white/10 p-4">
                             <div className="flex items-start justify-between gap-4">
                               <h3 className="font-medium">{lesson.title}</h3>
-                              <label className="flex items-center gap-2 text-sm text-muted">
+                              <label className="flex items-center gap-2 text-sm text-cream/65">
                                 <input
                                   type="checkbox"
                                   checked={completed.includes(lesson.id)}
@@ -204,7 +204,7 @@ export default function CoursePage() {
                             {lesson.kind === "video" ? (
                               <LessonVideo lessonId={lesson.id} preview={preview} />
                             ) : preview ? (
-                              <p className="mt-4 text-sm text-muted">
+                              <p className="mt-4 text-sm text-cream/65">
                                 The workbook download unlocks after you confirm your email.
                               </p>
                             ) : (
@@ -220,9 +220,9 @@ export default function CoursePage() {
                         ))}
                       </div>
                     ) : (
-                      <div className="mt-6 rounded-2xl border border-dashed hairline bg-cream px-4 py-5">
+                      <div className="mt-6 rounded-2xl border border-dashed hairline bg-charcoal border-white/15 px-4 py-5">
                         <p className="font-medium">This day is still locked.</p>
-                        <p className="mt-2 text-sm text-muted">
+                        <p className="mt-2 text-sm text-cream/65">
                           It opens on {formatUnlock(unlockAt)}. The next day will also arrive in
                           your inbox automatically.
                         </p>

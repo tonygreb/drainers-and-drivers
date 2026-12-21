@@ -45,11 +45,16 @@ export default function Layout({ children, dark = false }: LayoutProps) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
           <Link
             to="/"
-            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em]"
+            className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.22em]"
           >
             <span>Tony Grebmeier</span>
-            <span className="text-bronze">·</span>
-            <span className={dark ? "font-normal text-cream/70" : "font-normal text-muted"}>
+            <span className="hidden text-bronze sm:inline">·</span>
+            <span
+              className={
+                "hidden sm:inline " +
+                (dark ? "font-normal text-cream/70" : "font-normal text-muted")
+              }
+            >
               Drainers &amp; Drivers
             </span>
           </Link>
@@ -63,14 +68,14 @@ export default function Layout({ children, dark = false }: LayoutProps) {
             {isHome ? (
               <a
                 href="#enroll"
-                className="rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
               >
                 Start Free
               </a>
             ) : (
               <Link
                 to="/#enroll"
-                className="rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
               >
                 Start Free
               </Link>
