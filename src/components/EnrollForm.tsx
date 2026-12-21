@@ -143,7 +143,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
       </button>
 
       <p className="mt-3 text-center text-xs text-cream/55">
-        Free 5-day class · 13-page PDF workbook included · Opt out in one click.{" "}
+        Free 5-day class with the companion workbook included. Opt out in one click.{" "}
         <Link
           to="/privacy#california"
           className="underline decoration-bronze/60 underline-offset-2 hover:text-cream"

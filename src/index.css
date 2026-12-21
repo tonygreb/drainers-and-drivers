@@ -468,3 +468,157 @@ textarea:autofill {
   .dd-float-card { animation: none; }
   .dd-hero-cta:hover, .dd-day:hover { transform: none; }
 }
+
+/* ---------- MasterClass-style horizontal video carousel ---------- */
+.dd-carousel-wrap { min-width: 0; max-width: 100%; }
+.dd-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 0;
+  padding: 4px 2px 8px;
+  margin: 0 -2px;
+  outline-offset: 4px;
+}
+.dd-carousel::-webkit-scrollbar { display: none; }
+.dd-carousel-slide {
+  flex: 0 0 74%;
+  max-width: 320px;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (min-width: 640px) { .dd-carousel-slide { flex-basis: 42%; max-width: none; } }
+@media (min-width: 1024px) { .dd-carousel-slide { flex-basis: calc((100% - 48px) / 3.35); } }
+.dd-carousel-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 242, 235, 0.1);
+  background: #141416;
+  overflow: hidden;
+  color: #f5f2eb;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.dd-carousel-card:hover { border-color: rgba(200, 155, 60, 0.5); }
+.dd-carousel-card.is-active {
+  border-color: rgba(221, 179, 86, 0.9);
+  box-shadow: 0 0 0 1px rgba(221, 179, 86, 0.55), 0 14px 40px -18px rgba(200, 155, 60, 0.6);
+}
+.dd-carousel-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.dd-carousel-thumb img { transition: transform 500ms ease; }
+.dd-carousel-card:hover .dd-carousel-thumb img { transform: scale(1.03); }
+.dd-carousel-card.is-locked .dd-carousel-thumb img { opacity: 0.62; filter: saturate(0.75); }
+.dd-carousel-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05) 55%, transparent);
+}
+.dd-carousel-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(245, 242, 235, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+.dd-carousel-done {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #c89b3c;
+  color: #0a0a0b;
+}
+.dd-carousel-done svg { width: 14px; height: 14px; }
+.dd-carousel-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.55);
+  color: #f5f2eb;
+  backdrop-filter: blur(4px);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.dd-carousel-card:hover .dd-carousel-badge:not(.is-lock),
+.dd-carousel-card.is-active .dd-carousel-badge:not(.is-lock) {
+  background: #c89b3c;
+  border-color: #c89b3c;
+  color: #0a0a0b;
+}
+.dd-carousel-badge.is-lock { color: rgba(245, 242, 235, 0.85); }
+.dd-carousel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px 14px;
+}
+.dd-carousel-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c89b3c;
+  white-space: nowrap;
+}
+.dd-carousel-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.15;
+  color: #f5f2eb;
+}
+.dd-carousel-locknote {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(245, 242, 235, 0.55);
+}
+.dd-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 235, 0.18);
+  color: #f5f2eb;
+  background: transparent;
+  transition: border-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.dd-carousel-arrow svg { width: 18px; height: 18px; }
+.dd-carousel-arrow:hover:not(:disabled) { border-color: rgba(200, 155, 60, 0.7); color: #ddb356; }
+.dd-carousel-arrow:disabled { opacity: 0.35; cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .dd-carousel { scroll-behavior: auto; }
+  .dd-carousel-thumb img { transition: none; }
+}

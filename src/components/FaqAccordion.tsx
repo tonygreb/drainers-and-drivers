@@ -7,7 +7,7 @@ type FaqAccordionProps = {
 };
 
 export default function FaqAccordion({ items, dark = false }: FaqAccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <div

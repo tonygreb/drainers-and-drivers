@@ -132,8 +132,7 @@ export default function Layout({
           <div className="dd-ft-cols">
             <nav aria-label="Class" className="dd-ft-col">
               <p className="dd-ft-h">Class</p>
-              <Link to="/#lessons">Lesson Plan</Link>
-              <Link to="/#workbook">Workbook</Link>
+              <Link to="/#lessons">Course Lessons</Link>
               <Link to="/course">Course Sign In</Link>
               <Link to="/faq">FAQ</Link>
             </nav>
