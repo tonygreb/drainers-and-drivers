@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /course
+Disallow: /unsubscribe
+Disallow: /opt-out
+Disallow: /api/
