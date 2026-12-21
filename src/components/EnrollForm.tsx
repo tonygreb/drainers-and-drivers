@@ -30,7 +30,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
       setConfirmedEmail(result.email || email.trim());
       setMessage(result.message);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start the course.");
+      setError(err instanceof Error ? err.message : "Could not start the class.");
     } finally {
       setPending(false);
     }
@@ -43,13 +43,13 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
 
   if (confirmedEmail) {
     return (
-      <div className="mx-auto w-full max-w-lg rounded-3xl border border-white/10 bg-charcoal-2 p-5 text-cream shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-2">
-          Almost there
+      <div className="w-full rounded-2xl border border-bronze/30 bg-charcoal-2 p-6 text-cream shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+          Check your inbox
         </p>
-        <h2 className="mt-3 font-serif text-3xl">Check your inbox to confirm your email.</h2>
-        <p className="mt-3 text-sm leading-6 text-cream/75">
-          {message} We sent the link to {confirmedEmail}. Day 1 opens after you confirm.
+        <h3 className="mt-2 font-serif text-3xl text-cream">Confirm your email to unlock Day 1.</h3>
+        <p className="mt-2 text-sm text-cream/70">
+          {message} Sent to <span className="text-cream">{confirmedEmail}</span>.
         </p>
         <button
           type="button"
@@ -57,7 +57,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
           onClick={() => {
             void submitEnrollment();
           }}
-          className="mt-5 h-11 w-full rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+          className="mt-4 h-11 w-full rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
         >
           {pending ? "Sending..." : "Resend confirmation email"}
         </button>
@@ -66,43 +66,54 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
     );
   }
 
+  const firstId = idPrefix + "-first-name";
+  const emailId = idPrefix + "-email";
+  const companyId = idPrefix + "-company";
+
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto w-full max-w-lg rounded-3xl border border-white/10 bg-charcoal-2 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:p-6"
+      className="w-full rounded-2xl border border-white/12 bg-charcoal-2/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-6"
     >
-      <div className="grid gap-4">
-        <label className="block text-sm text-cream/80" htmlFor={`${idPrefix}-first-name`}>
-          First name
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <label className="sr-only" htmlFor={firstId}>
+            First name
+          </label>
           <input
-            id={`${idPrefix}-first-name`}
+            id={firstId}
             required
             name="firstName"
+            placeholder="First name"
             autoComplete="given-name"
             value={firstName}
             onChange={(event) => setFirstName(event.target.value)}
-            className="mt-2 h-11 w-full rounded-2xl border border-white/10 bg-charcoal px-4 text-cream outline-none"
+            className="h-12 w-full rounded-xl border border-white/12 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none"
           />
-        </label>
-        <label className="block text-sm text-cream/80" htmlFor={`${idPrefix}-email`}>
-          Email address
+        </div>
+        <div>
+          <label className="sr-only" htmlFor={emailId}>
+            Email address
+          </label>
           <input
-            id={`${idPrefix}-email`}
+            id={emailId}
             required
             type="email"
             name="email"
+            placeholder="Email address"
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-2 h-11 w-full rounded-2xl border border-white/10 bg-charcoal px-4 text-cream outline-none"
+            className="h-12 w-full rounded-xl border border-white/12 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none"
           />
-        </label>
+        </div>
       </div>
+
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-        <label htmlFor={`${idPrefix}-company`}>
+        <label htmlFor={companyId}>
           Company
           <input
-            id={`${idPrefix}-company`}
+            id={companyId}
             name="company"
             tabIndex={-1}
             autoComplete="off"
@@ -111,29 +122,33 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
           />
         </label>
       </div>
+
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 h-11 w-full rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+        className="mt-3 h-12 w-full rounded-full bg-bronze px-6 text-sm font-semibold tracking-[0.04em] text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
       >
-        {pending ? "Sending confirmation..." : "Start Day 1"}
+        {pending ? "Sending your link..." : "Start Day 1 Free"}
       </button>
-      <p className="mt-3 text-sm text-cream/65">
-        Free 5-day course. Confirm your email to open Day 1. One email a day after that. Opt out in
-        one click anytime.
-      </p>
-      <p className="mt-2 text-xs leading-5 text-cream/55">
-        Notice at Collection: see{" "}
-        <Link to="/privacy#california" className="underline decoration-bronze/70 underline-offset-2 hover:text-cream">
-          Your California Privacy Rights
+
+      <p className="mt-3 text-center text-xs text-cream/55">
+        Free 5-day class · 13-page PDF workbook included · Opt out in one click.{" "}
+        <Link
+          to="/privacy#california"
+          className="underline decoration-bronze/60 underline-offset-2 hover:text-cream"
+        >
+          CA Privacy
         </Link>{" "}
-        and{" "}
-        <Link to="/terms" className="underline decoration-bronze/70 underline-offset-2 hover:text-cream">
-          Terms & Disclaimer
+        &amp;{" "}
+        <Link
+          to="/terms"
+          className="underline decoration-bronze/60 underline-offset-2 hover:text-cream"
+        >
+          Terms
         </Link>
         .
       </p>
-      {error ? <p className="mt-3 text-sm text-bronze-2">{error}</p> : null}
+      {error ? <p className="mt-2.5 text-center text-sm text-bronze-2">{error}</p> : null}
     </form>
   );
 }

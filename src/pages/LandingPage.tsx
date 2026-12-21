@@ -1,197 +1,390 @@
+import { LINKS } from "../../shared/course";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
 import Layout from "../components/Layout";
 import { FAQ_ITEMS } from "../lib/faq";
-import { COURSE_DAYS, LINKS } from "../../shared/course";
 
-const outcomes = [
+const lessons = [
   {
-    title: "10 focused video lessons",
-    body: "Two short lessons each day, including the evening messages that help the work settle.",
+    number: "01",
+    day: "Day 1",
+    title: "Commitment",
+    duration: "1:46 + Evening Note",
+    summary: "Audit your day in real time and spot hidden energy leaks.",
+    image: "/images/day-1.webp",
+    alt: "Tony Grebmeier teaching Day 1: Commitment",
   },
   {
-    title: "Daily evening reflections",
-    body: "A quiet close to each day so you can notice what changed and what still needs attention.",
+    number: "02",
+    day: "Day 2",
+    title: "Belief",
+    duration: "2:59 + Evening Note",
+    summary: "Drop the stories keeping you stuck in draining obligations.",
+    image: "/images/day-2.webp",
+    alt: "Tony Grebmeier teaching Day 2: Belief",
   },
   {
-    title: "2026 workbook PDF",
-    body: "A printable workbook for all 5 days, ready to download and keep beside you.",
+    number: "03",
+    day: "Day 3",
+    title: "Patterns",
+    duration: "4:07 + Evening Note",
+    summary: "See what repeats every week and where you put yourself last.",
+    image: "/images/day-3.webp",
+    alt: "Tony Grebmeier teaching Day 3: Patterns",
   },
   {
-    title: "1-day-at-a-time pacing",
-    body: "One day unlocks at a time, so the practice stays simple and you can actually finish it.",
+    number: "04",
+    day: "Day 4",
+    title: "Review",
+    duration: "1:26 + Evening Note",
+    summary: "Turn four days of honest notes into one clear target.",
+    image: "/images/day-4.webp",
+    alt: "Tony Grebmeier teaching Day 4: Review",
+  },
+  {
+    number: "05",
+    day: "Day 5",
+    title: "Awareness",
+    duration: "2:57 + Special Message",
+    summary: "Build your week around the work and people that drive you.",
+    image: "/images/day-5.webp",
+    alt: "Tony Grebmeier teaching Day 5: Awareness",
   },
 ];
 
 export default function LandingPage() {
   return (
     <Layout dark>
-      <section className="on-dark bg-charcoal">
-        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-2">
-              Free 5-day Master Class
-            </p>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.05] text-cream sm:text-6xl">
-              Spot what drains you. Double down on what drives you.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-cream/75">
-              Five focused days to spot what drains your energy, double down on what drives your
-              fulfillment, and reset your daily momentum.
-            </p>
-          </div>
-          <div id="enroll" className="w-full lg:justify-self-end">
-            <EnrollForm idPrefix="hero" />
-          </div>
-        </div>
-      </section>
+      {/* CINEMATIC MASTERCLASS HERO */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-charcoal">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              "radial-gradient(circle at 72% 35%, rgba(200,155,60,0.14), transparent 52%), radial-gradient(circle at 20% 80%, rgba(200,155,60,0.06), transparent 45%)",
+          }}
+        />
 
-      <section className="bg-cream text-ink">
-        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-              Why Drainers and Drivers?
-            </p>
-            <h2 className="mt-3 font-serif text-4xl">Most days leak energy before you notice it.</h2>
-          </div>
-          <div className="space-y-4 text-lg text-muted">
-            <p>
-              Some parts of a day quietly drain you: the meeting that never ends, the habit that
-              steals the morning, the work that looks busy and leaves you empty. Other parts drive
-              you: the conversation that matters, the craft you care about, the hour that actually
-              moves your life forward.
-            </p>
-            <p>
-              The trouble is that drainers and drivers often hide in plain sight. This Master Class
-              helps you name both, cut the friction, and put more of your attention on what fulfills
-              you.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-cream-2 text-ink">
-        <div className="mx-auto max-w-5xl px-5 py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-            What you will get over 5 days
-          </p>
-          <h2 className="mt-3 max-w-2xl font-serif text-4xl">A complete practice, not a pile of content.</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {outcomes.map((item) => (
-              <article key={item.title} className="rounded-3xl border hairline bg-cream px-5 py-6">
-                <h3 className="font-serif text-3xl">{item.title}</h3>
-                <p className="mt-3 text-muted">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-cream text-ink">
-        <div className="mx-auto max-w-5xl px-5 py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-            The five days
-          </p>
-          <h2 className="mt-3 font-serif text-4xl">A simple path, one day at a time.</h2>
-          <div className="mt-10 grid gap-4">
-            {COURSE_DAYS.map((day) => (
-              <article
-                key={day.day}
-                className="rounded-3xl border hairline bg-cream-2 px-5 py-5 sm:flex sm:items-start sm:justify-between sm:gap-8"
-              >
-                <div>
-                  <p className="text-sm text-bronze">Day {day.day}</p>
-                  <h3 className="mt-1 font-serif text-3xl">{day.theme}</h3>
-                  <p className="mt-2 max-w-2xl text-muted">{day.summary}</p>
+        <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-3 sm:py-16 lg:py-20">
+          <div className="grid items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+            {/* Mobile-first visual: Tony portrait right on first screen */}
+            <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[360px] lg:order-2 lg:max-w-[440px]">
+              <img
+                src="/images/tony-portrait.webp"
+                alt="Tony Grebmeier, instructor for Drainers and Drivers"
+                width={800}
+                height={1000}
+                className="portrait-vignette mx-auto aspect-[4/4.2] w-full object-cover object-top sm:aspect-[4/4.8]"
+              />
+              {/* Floating workbook badge on desktop/tablet */}
+              <div className="hidden items-center gap-3 rounded-xl border border-white/12 bg-charcoal-2/90 p-2.5 shadow-2xl backdrop-blur-md sm:absolute sm:bottom-5 sm:left-0 sm:flex">
+                <img
+                  src="/images/workbook-cover.webp"
+                  alt="Drainers and Drivers 13-page workbook cover"
+                  width={48}
+                  height={62}
+                  className="h-14 w-11 rounded border border-white/15 object-cover"
+                />
+                <div className="pr-2">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bronze">
+                    Included Free
+                  </p>
+                  <p className="text-xs font-medium text-cream">13-Page Class Workbook</p>
                 </div>
-                <ul className="mt-4 space-y-1 text-sm text-ink/80 sm:mt-1 sm:min-w-56">
-                  {day.lessons.map((lesson) => (
-                    <li key={lesson.id}>{lesson.title}</li>
-                  ))}
-                </ul>
-              </article>
+              </div>
+            </div>
+
+            {/* MasterClass Title Lockup */}
+            <div className="relative z-10 -mt-10 text-center sm:mt-0 lg:order-1 lg:text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-bronze">
+                Tony Grebmeier
+              </p>
+              <h1 className="mt-2 font-serif text-[2.75rem] leading-[0.98] tracking-tight text-cream sm:text-6xl lg:text-[4.5rem]">
+                Teaches{" "}
+                <span className="italic text-bronze">Drainers &amp; Drivers</span>
+              </h1>
+              <p className="mx-auto mt-3 max-w-lg text-base text-cream/78 sm:text-lg lg:mx-0">
+                Cut what drains your energy. Double down on what drives your life.
+              </p>
+
+              {/* MasterClass Metadata Row */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-[0.06em] text-cream/65 sm:text-sm lg:justify-start">
+                <span>5 Video Lessons</span>
+                <span className="text-bronze">·</span>
+                <span>13-Page Class Workbook</span>
+                <span className="text-bronze">·</span>
+                <span>Free · 1 Day at a Time</span>
+              </div>
+
+              {/* Primary CTA Buttons */}
+              <div className="mt-5 flex flex-col items-center gap-3 sm:mt-6 sm:flex-row sm:justify-center lg:justify-start">
+                <a
+                  href="#enroll"
+                  className="inline-flex h-12 w-full items-center justify-center rounded-full bg-bronze px-8 text-sm font-semibold tracking-[0.04em] text-charcoal transition hover:bg-bronze-2 sm:w-auto"
+                >
+                  Start Class Free
+                </a>
+                <a
+                  href="#lessons"
+                  className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/18 px-7 text-sm font-medium text-cream/90 transition hover:border-bronze/60 hover:text-cream sm:w-auto"
+                >
+                  Browse Lesson Plan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* BROWSE LESSON PLAN — REAL DAY 1-5 VIDEO STILLS */}
+      <section id="lessons" className="border-b border-white/10 bg-charcoal py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
+                Lesson Plan
+              </p>
+              <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+                Five short lessons. One real shift.
+              </h2>
+            </div>
+            <p className="text-sm text-cream/60">
+              10 videos total · Watch in 3 minutes a day
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {lessons.map((lesson) => (
+              <a
+                key={lesson.number}
+                href="#enroll"
+                className="group overflow-hidden rounded-2xl border border-white/10 bg-charcoal-2 transition hover:border-bronze/45"
+              >
+                <div className="relative aspect-video overflow-hidden bg-black">
+                  <img
+                    src={lesson.image}
+                    alt={lesson.alt}
+                    width={880}
+                    height={495}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <span className="absolute left-3.5 top-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze backdrop-blur-sm">
+                    {lesson.day}
+                  </span>
+                  <span className="absolute bottom-3 right-3 rounded bg-black/75 px-2 py-0.5 text-[11px] font-medium text-cream/85 backdrop-blur-sm">
+                    {lesson.duration}
+                  </span>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/55 text-cream backdrop-blur-sm transition group-hover:scale-105 group-hover:border-bronze group-hover:bg-bronze group-hover:text-charcoal">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="ml-0.5 h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-serif text-2xl text-bronze">{lesson.number}</span>
+                    <h3 className="font-serif text-2xl text-cream">{lesson.title}</h3>
+                  </div>
+                  <p className="mt-1.5 text-sm text-cream/68">{lesson.summary}</p>
+                </div>
+              </a>
             ))}
+
+            {/* 6th Card: Direct CTA into the Class */}
+            <a
+              href="#enroll"
+              className="flex flex-col justify-between rounded-2xl border border-bronze/30 bg-gradient-to-br from-charcoal-2 to-charcoal p-6 transition hover:border-bronze/70"
+            >
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+                  Free Access
+                </p>
+                <h3 className="mt-3 font-serif text-3xl text-cream">
+                  Unlock Day 1 in 60 seconds.
+                </h3>
+                <p className="mt-2 text-sm text-cream/68">
+                  One lesson unlocks each day so you actually apply it.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-bronze">
+                Start Class Free <span aria-hidden="true">→</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream-2 text-ink">
-        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-              Who this is for
-            </p>
-            <h2 className="mt-3 font-serif text-4xl">Built for people who want their days back.</h2>
+      {/* INCLUDED CLASS GUIDE — REAL WORKBOOK SPREADS */}
+      <section className="border-b border-white/10 bg-charcoal-2 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Tangible Spread Gallery */}
+          <div className="grid grid-cols-3 items-end gap-3 sm:gap-4">
+            <img
+              src="/images/workbook-cover.webp"
+              alt="Drainers and Drivers 2026 Edition workbook cover"
+              width={720}
+              height={931}
+              loading="lazy"
+              className="w-full rounded-lg border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+            />
+            <img
+              src="/images/workbook-welcome.webp"
+              alt="Drainers and Drivers workbook welcome and benefits page"
+              width={720}
+              height={931}
+              loading="lazy"
+              className="w-full rounded-lg border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+            />
+            <img
+              src="/images/workbook-day1.webp"
+              alt="Drainers and Drivers printable Day 1 worksheet"
+              width={720}
+              height={931}
+              loading="lazy"
+              className="w-full rounded-lg border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+            />
           </div>
-          <div className="space-y-4 text-lg text-muted">
-            <p>
-              This Master Class is for entrepreneurs, leaders, builders, and anyone ready to cut
-              friction and build real daily momentum.
+
+          {/* Crisp 3-Bullet Callouts */}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
+              Included Class Guide
             </p>
-            <p>
-              If you are tired of ending the day busy and still unfinished, this is a practical way
-              to see what is costing you and what is worth protecting.
+            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+              The 13-Page Printable Workbook
+            </h2>
+            <p className="mt-3 text-base text-cream/70">
+              Print it once. Carry it for five days. Turn vague frustration into clear action.
             </p>
+
+            <div className="mt-6 grid gap-3">
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-charcoal/70 px-4 py-3.5">
+                <span className="font-serif text-xl text-bronze">01</span>
+                <div>
+                  <p className="text-sm font-semibold text-cream">Daily Pen-on-Paper Audits</p>
+                  <p className="text-xs text-cream/60">
+                    Clean white Drainers &amp; Drivers sheets built for real handwriting.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-charcoal/70 px-4 py-3.5">
+                <span className="font-serif text-xl text-bronze">02</span>
+                <div>
+                  <p className="text-sm font-semibold text-cream">Focused Action Prompts</p>
+                  <p className="text-xs text-cream/60">
+                    One takeaway per day so you see patterns fast.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-charcoal/70 px-4 py-3.5">
+                <span className="font-serif text-xl text-bronze">03</span>
+                <div>
+                  <p className="text-sm font-semibold text-cream">5-Day Review Sheet</p>
+                  <p className="text-xs text-cream/60">
+                    Finish Day 5 with one concrete commitment moving forward.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream text-ink">
-        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-              Meet Tony Grebmeier
-            </p>
-            <h2 className="mt-3 font-serif text-4xl">A practical guide for the next five days.</h2>
+      {/* MEET YOUR INSTRUCTOR */}
+      <section className="border-b border-white/10 bg-charcoal py-16 sm:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="mx-auto w-full max-w-[340px]">
+            <img
+              src="/images/tony-portrait.webp"
+              alt="Tony Grebmeier portrait"
+              width={800}
+              height={1000}
+              loading="lazy"
+              className="portrait-vignette aspect-[4/4.6] w-full object-cover object-top"
+            />
           </div>
-          <div className="space-y-4 text-lg text-muted">
-            <p>
-              Tony Grebmeier is an entrepreneur, speaker, and coach. He is co-founder and former CEO
-              of ShipOffers, which has earned 11x Inc. 5000 recognition. He created the BeFulfilled
-              Journal, with over 35,000 journals worldwide, founded SteelWithin, and hosts The Real
-              Stories Behind Success podcast, with over 500 guests interviewed and 100+ guest
-              appearances.
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
+              Meet Your Instructor
             </p>
-            <p>
-              He lives with his wife Amber on their Colorado farm. This Master Class is the same
-              simple practice he has used for years: name the drainers, protect the drivers, and
-              give your attention back to what matters.
+            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">Tony Grebmeier</h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-cream/75">
+              Entrepreneur, speaker, and coach. Tony started his career behind a Northern California
+              radio microphone before co-founding ShipOffers and building companies for over two
+              decades. Today he helps leaders cut the noise and build lives that actually fulfill
+              them from his farm in Colorado.
             </p>
-            <p>
-              <a href={LINKS.tony} className="text-ink underline decoration-bronze underline-offset-4">
-                Learn more at tonygrebmeier.com
+
+            {/* Verified 2026 Stats */}
+            <div className="mt-8 grid grid-cols-3 gap-4 border-y border-white/10 py-5">
+              <div>
+                <p className="font-serif text-3xl text-cream sm:text-4xl">
+                  35,000<span className="text-bronze">+</span>
+                </p>
+                <p className="mt-1 text-xs text-cream/60">BeFulfilled Journals Worldwide</p>
+              </div>
+              <div>
+                <p className="font-serif text-3xl text-cream sm:text-4xl">
+                  500<span className="text-bronze">+</span>
+                </p>
+                <p className="mt-1 text-xs text-cream/60">Podcast Guests Interviewed</p>
+              </div>
+              <div>
+                <p className="font-serif text-3xl text-cream sm:text-4xl">
+                  100<span className="text-bronze">+</span>
+                </p>
+                <p className="mt-1 text-xs text-cream/60">Podcast Guest Appearances</p>
+              </div>
+            </div>
+
+            <p className="mt-5 text-sm">
+              <a
+                href={LINKS.tony}
+                className="font-medium text-bronze underline decoration-bronze/40 underline-offset-4 hover:text-bronze-2"
+              >
+                tonygrebmeier.com →
               </a>
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream-2 text-ink">
-        <div className="mx-auto max-w-5xl px-5 py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
-            Frequently asked questions
-          </p>
-          <h2 className="mt-3 font-serif text-4xl">Straight answers before you start.</h2>
-          <div className="mt-8">
-            <FaqAccordion items={FAQ_ITEMS} />
+      {/* FINAL ENROLLMENT BAND */}
+      <section id="enroll" className="border-b border-white/10 bg-charcoal-2 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-5xl items-center gap-8 px-5 lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">
+              Enroll Free
+            </p>
+            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">
+              Day 1 is ready when you are.
+            </h2>
+            <p className="mt-3 text-base text-cream/70">
+              Enter your first name and email. Confirm the link we send to unlock Day 1 and download
+              your workbook.
+            </p>
           </div>
+          <EnrollForm idPrefix="enroll" />
         </div>
       </section>
 
-      <section className="on-dark bg-charcoal text-cream">
-        <div className="mx-auto grid max-w-5xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-2">
-              Start today
-            </p>
-            <h2 className="mt-3 font-serif text-4xl sm:text-5xl">Day 1 is ready when you are.</h2>
-            <p className="mt-4 max-w-xl text-lg text-cream/75">
-              Enter your first name and email. Confirm the message we send, then Day 1 opens and the
-              daily lessons follow in your inbox.
-            </p>
-          </div>
-          <div className="w-full lg:justify-self-end">
-            <EnrollForm idPrefix="footer-cta" />
+      {/* COMPACT FAQ */}
+      <section className="bg-cream py-14 text-ink sm:py-16">
+        <div className="mx-auto max-w-4xl px-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">FAQ</p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">Quick answers before you start.</h2>
+          <div className="mt-7">
+            <FaqAccordion items={FAQ_ITEMS} />
           </div>
         </div>
       </section>
