@@ -271,7 +271,7 @@ export default function CoursePage() {
                               </label>
                             </div>
                             {lesson.kind === "video" ? (
-                              <LessonVideo lessonId={lesson.id} preview={preview} />
+                              <LessonVideo lessonId={lesson.id} preview={preview} title={lesson.title} />
                             ) : preview ? (
                               <p className="mt-4 text-sm text-cream/65">
                                 The workbook download unlocks after you confirm your email.

@@ -299,3 +299,103 @@ textarea:autofill {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- Custom MasterClass-style course video player ---------- */
+.dd-player video::-webkit-media-controls,
+.dd-player video::-webkit-media-controls-enclosure,
+.dd-player video::-webkit-media-controls-panel {
+  display: none !important;
+}
+.dd-player-video {
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+.dd-player-fs {
+  border-radius: 0;
+}
+.dd-player-fs .dd-player-video {
+  max-height: 100vh;
+}
+.dd-player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #f5f2eb;
+  background: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.dd-player-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.dd-player-btn:hover {
+  color: #ddb356;
+  background: rgba(245, 242, 235, 0.08);
+}
+.dd-player-speed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 44px;
+  margin: 0 2px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 155, 60, 0.7);
+  color: #ddb356;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(10, 10, 11, 0.55);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.dd-player-speed:hover {
+  background: rgba(200, 155, 60, 0.18);
+  color: #f5f2eb;
+}
+.dd-player button:focus-visible,
+.dd-player input:focus-visible {
+  outline: 2px solid #ddb356;
+  outline-offset: 2px;
+}
+.dd-player-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background-clip: content-box !important;
+  padding: 12px 0;
+  border-radius: 999px;
+  cursor: pointer;
+  outline-offset: 4px;
+}
+.dd-player-seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.dd-player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: #ddb356;
+  border: 2px solid #0a0a0b;
+  box-shadow: 0 0 0 1px rgba(200, 155, 60, 0.8);
+}
+.dd-player-seek::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.dd-player-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ddb356;
+  border: 2px solid #0a0a0b;
+}
