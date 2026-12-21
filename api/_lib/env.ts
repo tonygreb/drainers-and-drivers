@@ -15,11 +15,22 @@ export function getFromEmail(): string {
   );
 }
 
-export function hasBackendEnv(): boolean {
+export function hasEdgeBackendEnv(): boolean {
+  return Boolean(
+    process.env.DD_BACKEND_URL?.trim() &&
+      process.env.DD_BACKEND_SECRET?.trim(),
+  );
+}
+
+export function hasDirectSupabaseEnv(): boolean {
   return Boolean(
     process.env.SUPABASE_URL?.trim() &&
       process.env.SUPABASE_SERVICE_ROLE_KEY?.trim(),
   );
+}
+
+export function hasBackendEnv(): boolean {
+  return hasEdgeBackendEnv() || hasDirectSupabaseEnv();
 }
 
 export function hasCourseAuthEnv(): boolean {

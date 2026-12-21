@@ -1,6 +1,6 @@
 export const STORAGE_BUCKET = "drainers-and-drivers";
 
-export const WORKBOOK_OBJECT_KEY = "drainersanddrivers.pdf";
+export const WORKBOOK_OBJECT_KEY = "private/drainersanddrivers.pdf";
 
 export const WORKBOOK_DOWNLOAD_NAME = "drainersanddrivers.pdf";
 
@@ -65,13 +65,13 @@ export const COURSE_DAYS: CourseDay[] = [
         id: "day1-main",
         title: "Day 1: Drainers and Drivers",
         kind: "video",
-        objectKey: "02-day-1-drainers-and-drivers.mp4",
+        objectKey: "private/02-day-1-drainers-and-drivers.mp4",
       },
       {
         id: "day1-evening",
         title: "Day 1: Evening Message",
         kind: "video",
-        objectKey: "03-day-1-evening-message.mp4",
+        objectKey: "private/03-day-1-evening-message.mp4",
       },
     ],
   },
@@ -86,13 +86,13 @@ export const COURSE_DAYS: CourseDay[] = [
         id: "day2-main",
         title: "Day 2: Belief",
         kind: "video",
-        objectKey: "01-day-2-belief.mp4",
+        objectKey: "private/01-day-2-belief.mp4",
       },
       {
         id: "day2-evening",
         title: "Day 2: Evening Message",
         kind: "video",
-        objectKey: "02-day-2-evening-message.mp4",
+        objectKey: "private/02-day-2-evening-message.mp4",
       },
     ],
   },
@@ -107,13 +107,13 @@ export const COURSE_DAYS: CourseDay[] = [
         id: "day3-main",
         title: "Day 3: Patterns",
         kind: "video",
-        objectKey: "01-day-3-patterns.mp4",
+        objectKey: "private/01-day-3-patterns.mp4",
       },
       {
         id: "day3-evening",
         title: "Day 3: Evening Message",
         kind: "video",
-        objectKey: "02-day-3-evening-message.mp4",
+        objectKey: "private/02-day-3-evening-message.mp4",
       },
     ],
   },
@@ -128,13 +128,13 @@ export const COURSE_DAYS: CourseDay[] = [
         id: "day4-main",
         title: "Day 4: Review",
         kind: "video",
-        objectKey: "01-day-4-review.mp4",
+        objectKey: "private/01-day-4-review.mp4",
       },
       {
         id: "day4-evening",
         title: "Day 4: Evening Message",
         kind: "video",
-        objectKey: "02-day-4-evening-message.mp4",
+        objectKey: "private/02-day-4-evening-message.mp4",
       },
     ],
   },
@@ -149,13 +149,13 @@ export const COURSE_DAYS: CourseDay[] = [
         id: "day5-main",
         title: "Day 5: Awareness",
         kind: "video",
-        objectKey: "01-day-5-awareness.mp4",
+        objectKey: "private/01-day-5-awareness.mp4",
       },
       {
         id: "day5-special",
         title: "A Special Message",
         kind: "video",
-        objectKey: "02-a-special-message.mp4",
+        objectKey: "private/02-a-special-message.mp4",
       },
     ],
   },

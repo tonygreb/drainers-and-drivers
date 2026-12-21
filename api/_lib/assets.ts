@@ -1,5 +1,4 @@
 import {
-  STORAGE_BUCKET,
   WORKBOOK_DOWNLOAD_NAME,
   WORKBOOK_OBJECT_KEY,
   findVideoLesson,
@@ -8,7 +7,7 @@ import {
 import { getConfirmedEnrollment } from "./auth.js";
 import { hasCourseAuthEnv } from "./env.js";
 import { json, missingBackend } from "./http.js";
-import { getSupabase } from "./supabase.js";
+import { createSignedAssetUrl } from "./supabase.js";
 
 const WORKBOOK_TTL_SECONDS = 60;
 const VIDEO_TTL_SECONDS = 900;
@@ -26,13 +25,13 @@ export async function handleWorkbook(request: Request): Promise<Response> {
     return json({ error: access.error, needsAuth: access.status === 401 }, access.status);
   }
 
-  const { data, error } = await getSupabase()
-    .storage.from(STORAGE_BUCKET)
-    .createSignedUrl(WORKBOOK_OBJECT_KEY, WORKBOOK_TTL_SECONDS, {
-      download: WORKBOOK_DOWNLOAD_NAME,
-    });
+  const { signedUrl, error } = await createSignedAssetUrl(
+    WORKBOOK_OBJECT_KEY,
+    WORKBOOK_TTL_SECONDS,
+    WORKBOOK_DOWNLOAD_NAME,
+  );
 
-  if (error || !data?.signedUrl) {
+  if (error || !signedUrl) {
     return json({ error: "Could not prepare the workbook download." }, 500);
   }
 
@@ -40,7 +39,7 @@ export async function handleWorkbook(request: Request): Promise<Response> {
     new Response(null, {
       status: 302,
       headers: {
-        Location: data.signedUrl,
+        Location: signedUrl,
         "Cache-Control": "no-store",
       },
     }),
@@ -66,13 +65,14 @@ export async function handleVideo(request: Request): Promise<Response> {
     return json({ error: "This lesson is still locked." }, 403);
   }
 
-  const { data, error } = await getSupabase()
-    .storage.from(STORAGE_BUCKET)
-    .createSignedUrl(lesson.objectKey, VIDEO_TTL_SECONDS);
+  const { signedUrl, error } = await createSignedAssetUrl(
+    lesson.objectKey,
+    VIDEO_TTL_SECONDS,
+  );
 
-  if (error || !data?.signedUrl) {
+  if (error || !signedUrl) {
     return json({ error: "Could not prepare this video." }, 500);
   }
 
-  return json({ url: data.signedUrl, expiresIn: VIDEO_TTL_SECONDS });
+  return json({ url: signedUrl, expiresIn: VIDEO_TTL_SECONDS });
 }
