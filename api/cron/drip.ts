@@ -1,8 +1,8 @@
-import { unlockedDayFromEnrollment } from "../../shared/course";
-import { hasBackendEnv } from "../_lib/env";
-import { json, methodNotAllowed, missingBackend } from "../_lib/http";
-import { sendDayEmail } from "../_lib/send";
-import { getSupabase, isEmailSendable, type EnrollmentRow } from "../_lib/supabase";
+import { unlockedDayFromEnrollment } from "../../shared/course.js";
+import { hasBackendEnv } from "../_lib/env.js";
+import { json, methodNotAllowed, missingBackend } from "../_lib/http.js";
+import { sendDayEmail } from "../_lib/send.js";
+import { getSupabase, isEmailSendable, type EnrollmentRow } from "../_lib/supabase.js";
 
 function authorized(request: Request): boolean {
   const secret = process.env.CRON_SECRET?.trim();

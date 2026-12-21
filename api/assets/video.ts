@@ -1,5 +1,5 @@
-import { handleVideo } from "../_lib/assets";
-import { methodNotAllowed } from "../_lib/http";
+import { handleVideo } from "../_lib/assets.js";
+import { methodNotAllowed } from "../_lib/http.js";
 
 export async function GET(request: Request): Promise<Response> {
   return handleVideo(request);

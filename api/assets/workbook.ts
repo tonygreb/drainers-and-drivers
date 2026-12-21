@@ -1,5 +1,5 @@
-import { handleWorkbook } from "../_lib/assets";
-import { methodNotAllowed } from "../_lib/http";
+import { handleWorkbook } from "../_lib/assets.js";
+import { methodNotAllowed } from "../_lib/http.js";
 
 export async function GET(request: Request): Promise<Response> {
   return handleWorkbook(request);

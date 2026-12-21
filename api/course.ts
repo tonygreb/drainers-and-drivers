@@ -1,8 +1,8 @@
-import { unlockedDayFromEnrollment } from "../shared/course";
-import { hasCourseAuthEnv } from "./_lib/env";
-import { getConfirmedEnrollment } from "./_lib/auth";
-import { json, methodNotAllowed } from "./_lib/http";
-import { completedLessonsFromMetadata, getSupabase } from "./_lib/supabase";
+import { unlockedDayFromEnrollment } from "../shared/course.js";
+import { hasCourseAuthEnv } from "./_lib/env.js";
+import { getConfirmedEnrollment } from "./_lib/auth.js";
+import { json, methodNotAllowed } from "./_lib/http.js";
+import { completedLessonsFromMetadata, getSupabase } from "./_lib/supabase.js";
 
 export async function GET(request: Request): Promise<Response> {
   if (!hasCourseAuthEnv()) {

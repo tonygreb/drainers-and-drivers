@@ -3,7 +3,7 @@ import {
   EDUCATIONAL_DISCLAIMER,
   LINKS,
   WORKBOOK_TITLE,
-} from "../shared/course";
+} from "../shared/course.js";
 
 export type DayEmailInput = {
   firstName: string;

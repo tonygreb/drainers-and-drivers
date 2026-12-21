@@ -4,9 +4,9 @@ import {
   isUuid,
   isValidEmail,
   normalizeEmail,
-} from "./_lib/env";
-import { html, json, missingBackend } from "./_lib/http";
-import { getSupabase } from "./_lib/supabase";
+} from "./_lib/env.js";
+import { html, json, missingBackend } from "./_lib/http.js";
+import { getSupabase } from "./_lib/supabase.js";
 
 async function resolveEmail(
   request: Request,

@@ -4,11 +4,11 @@ import {
   WORKBOOK_OBJECT_KEY,
   findVideoLesson,
   unlockedDayFromEnrollment,
-} from "../../shared/course";
-import { getConfirmedEnrollment } from "./auth";
-import { hasCourseAuthEnv } from "./env";
-import { json, missingBackend } from "./http";
-import { getSupabase } from "./supabase";
+} from "../../shared/course.js";
+import { getConfirmedEnrollment } from "./auth.js";
+import { hasCourseAuthEnv } from "./env.js";
+import { json, missingBackend } from "./http.js";
+import { getSupabase } from "./supabase.js";
 
 const WORKBOOK_TTL_SECONDS = 60;
 const VIDEO_TTL_SECONDS = 900;

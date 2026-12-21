@@ -1,9 +1,9 @@
-import { readSessionEnrollmentId } from "./session";
+import { readSessionEnrollmentId } from "./session.js";
 import {
   getSupabase,
   isEmailSendable,
   type EnrollmentRow,
-} from "./supabase";
+} from "./supabase.js";
 
 export async function getConfirmedEnrollment(
   request: Request,

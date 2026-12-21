@@ -4,9 +4,9 @@ import {
   renderDayEmail,
   renderSignInEmail,
   type RenderedEmail,
-} from "../../emails/templates";
-import { getFromEmail, getSiteUrl } from "./env";
-import { getSupabase, isEmailSendable, type EnrollmentRow } from "./supabase";
+} from "../../emails/templates.js";
+import { getFromEmail, getSiteUrl } from "./env.js";
+import { getSupabase, isEmailSendable, type EnrollmentRow } from "./supabase.js";
 
 function courseLinks(enrollment: EnrollmentRow) {
   const siteUrl = getSiteUrl();

@@ -4,12 +4,12 @@ import {
   honeypotFilled,
   isValidEmail,
   normalizeEmail,
-} from "./_lib/env";
-import { json, methodNotAllowed, missingBackend, readJson } from "./_lib/http";
-import { issueAccessToken } from "./_lib/issue-token";
-import { recentlySent, takeRateLimit } from "./_lib/rate-limit";
-import { sendConfirmEmail, sendSignInEmail } from "./_lib/send";
-import { getSupabase, isEmailSendable, type EnrollmentRow } from "./_lib/supabase";
+} from "./_lib/env.js";
+import { json, methodNotAllowed, missingBackend, readJson } from "./_lib/http.js";
+import { issueAccessToken } from "./_lib/issue-token.js";
+import { recentlySent, takeRateLimit } from "./_lib/rate-limit.js";
+import { sendConfirmEmail, sendSignInEmail } from "./_lib/send.js";
+import { getSupabase, isEmailSendable, type EnrollmentRow } from "./_lib/supabase.js";
 
 type EnrollBody = {
   firstName?: unknown;

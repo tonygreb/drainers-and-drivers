@@ -3,8 +3,8 @@ import {
   SIGNIN_TOKEN_TTL_MS,
   createRawToken,
   hashToken,
-} from "./tokens";
-import { getSupabase, type EnrollmentRow } from "./supabase";
+} from "./tokens.js";
+import { getSupabase, type EnrollmentRow } from "./supabase.js";
 
 export async function issueAccessToken(
   enrollment: EnrollmentRow,

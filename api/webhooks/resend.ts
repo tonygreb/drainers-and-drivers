@@ -1,7 +1,7 @@
 import { Resend, type WebhookEventPayload } from "resend";
-import { hasBackendEnv, normalizeEmail } from "../_lib/env";
-import { json, methodNotAllowed, missingBackend } from "../_lib/http";
-import { getSupabase } from "../_lib/supabase";
+import { hasBackendEnv, normalizeEmail } from "../_lib/env.js";
+import { json, methodNotAllowed, missingBackend } from "../_lib/http.js";
+import { getSupabase } from "../_lib/supabase.js";
 
 function headerValue(request: Request, names: string[]): string {
   for (const name of names) {

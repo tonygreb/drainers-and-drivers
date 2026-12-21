@@ -1,9 +1,9 @@
-import { getClientIp, hasCourseAuthEnv } from "./_lib/env";
-import { methodNotAllowed, missingBackend } from "./_lib/http";
-import { sendDayEmail } from "./_lib/send";
-import { createSessionValue, sessionCookie } from "./_lib/session";
-import { getSupabase, type EnrollmentRow } from "./_lib/supabase";
-import { hashToken } from "./_lib/tokens";
+import { getClientIp, hasCourseAuthEnv } from "./_lib/env.js";
+import { methodNotAllowed, missingBackend } from "./_lib/http.js";
+import { sendDayEmail } from "./_lib/send.js";
+import { createSessionValue, sessionCookie } from "./_lib/session.js";
+import { getSupabase, type EnrollmentRow } from "./_lib/supabase.js";
+import { hashToken } from "./_lib/tokens.js";
 
 function redirect(location: string, cookie?: string): Response {
   const headers = new Headers({
