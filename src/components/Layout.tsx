@@ -154,11 +154,6 @@ export default function Layout({
 
           <div className="dd-ft-legal">
             <span className="dd-ft-copy">{COPYRIGHT}</span>
-            <nav aria-label="Legal" className="dd-ft-legal-links">
-              <Link to="/privacy">Privacy</Link>
-              <Link to="/terms">Terms &amp; Conditions</Link>
-              <Link to="/accessibility">Accessibility</Link>
-            </nav>
           </div>
         </div>
       </footer>
