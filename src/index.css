@@ -60,7 +60,7 @@ body {
 .dd-a11y-tab:focus-visible,.dd-a11y-panel :focus-visible{outline:3px solid #c89b3c;outline-offset:2px}
 .dd-a11y-tab svg{width:26px;height:26px}
 .dd-a11y-backdrop{position:fixed;inset:0;z-index:950;background:rgba(10,10,11,.55)}
-.dd-a11y-panel{position:fixed;top:0;right:0;bottom:0;z-index:960;box-sizing:border-box;width:min(360px,calc(100vw - 1rem));max-width:calc(100vw - 1rem);overflow-y:auto;overflow-x:hidden;background:#141416;color:#f5f2eb;border-left:1px solid rgba(200,155,60,.4);padding:22px 22px 28px;font-family:"Instrument Sans",system-ui,sans-serif;box-shadow:-16px 0 40px rgba(0,0,0,.45)}
+.dd-a11y-panel{position:fixed;top:0;right:0;bottom:0;z-index:960;box-sizing:border-box;width:calc(100vw - 1rem);max-width:360px;overflow-y:auto;overflow-x:hidden;background:#141416;color:#f5f2eb;border-left:1px solid rgba(200,155,60,.4);padding:22px 22px 28px;font-family:"Instrument Sans",system-ui,sans-serif;box-shadow:-16px 0 40px rgba(0,0,0,.45)}
 .dd-a11y-panel[hidden],.dd-a11y-backdrop[hidden]{display:none!important}
 .dd-a11y-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .dd-a11y-title{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:1.6rem;font-weight:400;color:#f5f2eb}
