@@ -68,7 +68,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email below to unlock Day 1 and your course workbook. This link expires in 24 hours.",
       "If you did not request this email, you can safely ignore this message or unsubscribe below.",
     ].join("\n\n"),
-    buttonLabel: "Confirm your email",
+    buttonLabel: "Confirm Email",
     linkKind: "confirm",
   },
   {
@@ -84,7 +84,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       `Day 1 is Commitment. Watch both lessons, download ${WORKBOOK_TITLE} inside the course portal, and write down what you notice with honesty and simplicity.`,
       "You can start Day 1 right now, and your evening message will arrive tonight at 7:00 PM in your time zone.",
     ].join("\n\n"),
-    buttonLabel: "Open your course",
+    buttonLabel: "Open Course",
     linkKind: "course",
   },
   {
@@ -100,7 +100,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "In tonight's evening message, I share how noise outside my recording studio used to drain me, and how putting an on-air light outside the door turned that same situation into something that drives me. Some things on your list may be draining you right now, and with a small shift you can flip them into drivers.",
       "Before you sleep, count your blessings, take a deep breath, and choose not to go to bed with the same mindset that started your day.",
     ].join("\n\n"),
-    buttonLabel: "Watch the Day 1 Evening Message",
+    buttonLabel: "Watch Day 1 Evening",
     linkKind: "course",
   },
   {
@@ -115,7 +115,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Day 2 is Vulnerability and Belief. Today we look closely at the stories you carry about what is possible and the beliefs that quietly keep a drainer in place.",
       "Watch both lessons inside the portal, then write down one belief you are ready to question today.",
     ].join("\n\n"),
-    buttonLabel: "Continue Day 2",
+    buttonLabel: "Watch Day 2",
     linkKind: "course",
   },
   {
@@ -131,7 +131,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "On that same Day 2 page, write a simple one-line affirmation about yourself, such as: I am a powerful human being with amazing intentions for doing good in this world.",
       "Read it out loud five times before you close your eyes and have an amazing night of sleep. I will see you tomorrow for Day 3.",
     ].join("\n\n"),
-    buttonLabel: "Watch the Day 2 Evening Message",
+    buttonLabel: "Watch Day 2 Evening",
     linkKind: "course",
   },
   {
@@ -146,7 +146,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Day 3 is Patterns. Most drainers do not arrive as a single isolated event, because they show up as a repeating loop you can finally see once you pay attention.",
       "Watch both lessons and name one pattern you are ready to interrupt this week.",
     ].join("\n\n"),
-    buttonLabel: "Continue Day 3",
+    buttonLabel: "Watch Day 3",
     linkKind: "course",
   },
   {
@@ -162,7 +162,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "In tonight's evening message, we take five deep breaths together. The patterns and habits that keep showing up in your life bring a lot of awareness, and the question becomes whether you are willing to do something about what you now know.",
       "As you drift off tonight, remember that there is greatness inside of you, and I look forward to seeing you back for Day 4.",
     ].join("\n\n"),
-    buttonLabel: "Watch the Day 3 Evening Message",
+    buttonLabel: "Watch Day 3 Evening",
     linkKind: "course",
   },
   {
@@ -177,7 +177,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Day 4 is Review. Take what you have noticed across the first three days and look at it clearly to see what is still draining you and what is genuinely giving you energy.",
       "Watch both lessons, then choose one driver you will protect tomorrow.",
     ].join("\n\n"),
-    buttonLabel: "Continue Day 4",
+    buttonLabel: "Watch Day 4",
     linkKind: "course",
   },
   {
@@ -193,7 +193,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "There will be moments in your life when you do not feel worthy or good enough. When those moments come, be bold and courageous, because you are capable of getting through the tough stuff.",
       "Tomorrow is Day 5, and we are going to finish strong together.",
     ].join("\n\n"),
-    buttonLabel: "Watch the Day 4 Evening Message",
+    buttonLabel: "Watch Day 4 Evening",
     linkKind: "course",
   },
   {
@@ -208,7 +208,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Day 5 is Awareness. Watch the final lesson and then stay for my special closing message, because this is where the week becomes a practice you can keep.",
       "Thank you for giving these five days your full attention.",
     ].join("\n\n"),
-    buttonLabel: "Continue Day 5",
+    buttonLabel: "Watch Day 5",
     linkKind: "course",
   },
   {
@@ -223,7 +223,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
       "Use the button below to open Drainers and Drivers on this device. This link expires in 1 hour and can be used once.",
       "If you did not request this sign-in link, you can safely ignore this message.",
     ].join("\n\n"),
-    buttonLabel: "Open your course",
+    buttonLabel: "Open Course",
     linkKind: "signin",
   },
 ];
@@ -315,7 +315,7 @@ function layout(input: {
 }
 
 function button(href: string, label: string): string {
-  return `<p style="margin:24px 0;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#B88B58;color:#111110;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;">${escapeHtml(label)}</a></p>`;
+  return `<p style="margin:22px 0;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#B88B58;color:#111110;text-decoration:none;padding:9px 18px;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap;">${escapeHtml(label)}</a></p>`;
 }
 
 function textFooter(unsubscribeUrl: string, siteUrl: string): string {
@@ -358,17 +358,11 @@ export function renderTemplateByKey(
   const paragraphs = splitParagraphs(bodyText);
   const hello = greeting(input.firstName);
   const ctaUrl = input.actionUrl || input.courseUrl;
-  const linkPrompt =
-    def.linkKind === "course"
-      ? "Open the course portal:"
-      : "If the button does not work, open this link:";
-
   const bodyHtml = [
     `<p style="margin:0 0 16px;">${escapeHtml(hello)}</p>`,
     ...paragraphs.map(paragraphToHtml),
     button(ctaUrl, def.buttonLabel),
-    `<p style="margin:0;">${escapeHtml(linkPrompt)}<br /><a href="${escapeHtml(ctaUrl)}" style="color:#C69C6D;">${escapeHtml(ctaUrl)}</a></p>`,
-    `<p style="margin:16px 0 0;">Tony</p>`,
+    `<p style="margin:20px 0 0;">Tony</p>`,
   ].join("\n");
 
   const html = layout({
@@ -455,8 +449,7 @@ export function renderAdminMagicLinkEmail(input: {
     bodyHtml: [
       `<p style="margin:0 0 16px;">Hi Tony,</p>`,
       `<p style="margin:0 0 16px;">Use the button below to open your Drainers and Drivers admin dashboard. This link expires in 15 minutes.</p>`,
-      button(input.loginUrl, "Open Admin Dashboard"),
-      `<p style="margin:0 0 16px;">If the button does not work, open this link:<br /><a href="${escapeHtml(input.loginUrl)}" style="color:#C69C6D;">${escapeHtml(input.loginUrl)}</a></p>`,
+      button(input.loginUrl, "Admin Sign In"),
       `<p style="margin:0;">If you did not request this login link, you can safely ignore this email.</p>`,
     ].join("\n"),
   });
