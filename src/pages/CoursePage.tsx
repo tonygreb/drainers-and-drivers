@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import CourseLock from "../components/CourseLock";
 import Layout from "../components/Layout.tsx";
-import LessonVideo from "../components/LessonVideo";
+import LessonVideo, { posterForLesson } from "../components/LessonVideo";
 import VideoCarousel, { type CarouselItem } from "../components/VideoCarousel";
 import { fetchCourse, saveProgress, saveTimeZone, type CourseState } from "../lib/api";
 import { DEFAULT_TIMEZONE } from "../lib/timezones";
@@ -253,7 +253,7 @@ export default function CoursePage() {
               ) : (
                 <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-charcoal-2">
                   <img
-                    src={"/images/day-" + active.day + ".webp"}
+                    src={posterForLesson(active.id)}
                     alt=""
                     className="h-full w-full object-cover opacity-35"
                   />

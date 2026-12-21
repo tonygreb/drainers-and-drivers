@@ -8,25 +8,22 @@ type LessonVideoProps = {
 };
 
 // Poster stills shown before play. iPhone renders a <video> without a poster
-// as an empty black box, so every lesson gets a real frame from the class.
+// as an empty black box, so every lesson gets its own real frame from that video.
 const POSTERS: Record<string, string> = {
-  "day1-main": "/images/day-1.webp",
-  "day1-evening": "/images/day-1.webp",
-  "day2-main": "/images/day-2.webp",
-  "day2-evening": "/images/day-2.webp",
-  "day3-main": "/images/day-3.webp",
-  "day3-evening": "/images/day-3.webp",
-  "day4-main": "/images/day-4.webp",
-  "day4-evening": "/images/day-4.webp",
-  "day5-main": "/images/day-5.webp",
-  "day5-evening": "/images/day-5.webp",
-  "day5-special": "/images/day-5.webp",
+  "day1-main": "/images/lesson-01-day1-main.webp",
+  "day1-evening": "/images/lesson-02-day1-evening.webp",
+  "day2-main": "/images/lesson-03-day2-main.webp",
+  "day2-evening": "/images/lesson-04-day2-evening.webp",
+  "day3-main": "/images/lesson-05-day3-main.webp",
+  "day3-evening": "/images/lesson-06-day3-evening.webp",
+  "day4-main": "/images/lesson-07-day4-main.webp",
+  "day4-evening": "/images/lesson-08-day4-evening.webp",
+  "day5-main": "/images/lesson-09-day5-main.webp",
+  "day5-special": "/images/lesson-10-day5-special.webp",
 };
 
 export function posterForLesson(lessonId: string): string {
-  if (POSTERS[lessonId]) return POSTERS[lessonId];
-  const match = /^day(\d)/.exec(lessonId);
-  return match ? "/images/day-" + match[1] + ".webp" : "/images/day-1.webp";
+  return POSTERS[lessonId] ?? POSTERS["day1-main"];
 }
 
 type IOSVideo = HTMLVideoElement & {

@@ -130,7 +130,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-bronze">Course Lessons</p>
-            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">Ten short videos across five days</h2>
+            <h2 className="mt-2 font-serif text-4xl text-cream sm:text-5xl">Five days to reclaim your energy and focus</h2>
             <p className="mt-3 text-base text-cream/68">
               {course
                 ? "Swipe through the lessons and tap any unlocked video to watch it here."
