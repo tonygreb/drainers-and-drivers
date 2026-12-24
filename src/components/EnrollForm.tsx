@@ -51,7 +51,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
           Check your inbox
         </p>
-        <h3 className="mt-2 font-serif text-3xl text-ink">Confirm your email to unlock Day 1.</h3>
+        <h3 className="mt-2 font-serif text-3xl text-ink">Confirm your email to open Day 1.</h3>
         <p className="mt-2 text-sm text-muted">
           {message} Sent to <span className="text-ink">{confirmedEmail}</span>.
         </p>
@@ -143,7 +143,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
       </button>
 
       <p className="mt-3 text-center text-xs text-muted">
-        Free 5-day class with the companion workbook included. Opt out in one click.{" "}
+        Free 5-day class with the 2026 companion workbook included. Opt out in one click.{" "}
         <Link
           to="/privacy#california"
           className="underline decoration-blue/60 underline-offset-2 hover:text-ink"

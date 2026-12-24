@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How long are the daily videos?",
     answer:
-      "Most videos run about 2 to 4 minutes, so you can watch them and still use the workbook the same day.",
+      "Most videos run about 2 to 4 minutes, so you can watch a lesson and still use the workbook the same day.",
   },
   {
     question: "Do I get the workbook PDF?",
@@ -32,6 +32,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I rewatch lessons later?",
     answer:
-      "Yes, once a day unlocks, it stays available in the course portal. If you open the course on another device, request a fresh sign-in link with your confirmed email. You can rewatch the videos and download the workbook again whenever you need it.",
+      "Yes. Once a day opens, it stays available in the course portal. If you open the course on another device, request a fresh sign-in link with your confirmed email. You can rewatch the videos and download the workbook again whenever you need it.",
   },
 ];
