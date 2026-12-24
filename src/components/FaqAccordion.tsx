@@ -6,17 +6,11 @@ type FaqAccordionProps = {
   dark?: boolean;
 };
 
-export default function FaqAccordion({ items, dark = false }: FaqAccordionProps) {
+export default function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div
-      className={
-        dark
-          ? "divide-y divide-white/10 rounded-2xl border border-white/10 bg-charcoal-2 text-cream"
-          : "divide-y divide-[rgba(17,17,16,0.12)] rounded-3xl border hairline bg-cream-2"
-      }
-    >
+    <div className="divide-y divide-line rounded-3xl border border-line bg-mist text-ink">
       {items.map((item, index) => {
         const open = openIndex === index;
         const panelId = `faq-panel-${index}`;
@@ -33,7 +27,7 @@ export default function FaqAccordion({ items, dark = false }: FaqAccordionProps)
                 onClick={() => setOpenIndex(open ? null : index)}
               >
                 <span className="font-medium">{item.question}</span>
-                <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-bronze" aria-hidden="true">
+                <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-blue" aria-hidden="true">
                   {open ? "Close" : "Open"}
                 </span>
               </button>
@@ -43,7 +37,7 @@ export default function FaqAccordion({ items, dark = false }: FaqAccordionProps)
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className={dark ? "px-5 pb-5 text-sm text-cream/70" : "px-5 pb-5 text-muted"}
+                className="px-5 pb-5 text-muted"
               >
                 {item.answer}
               </div>

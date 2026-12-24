@@ -58,7 +58,7 @@ export default function UnsubscribePage() {
   return (
     <Layout>
       <div className="mx-auto max-w-xl px-5 py-16">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
           Email preferences
         </p>
         <h1 className="mt-3 font-serif text-5xl">Unsubscribe</h1>
@@ -68,19 +68,19 @@ export default function UnsubscribePage() {
         ) : null}
 
         {status === "done" ? (
-          <div className="mt-6 rounded-3xl border hairline bg-cream-2 p-6">
+          <div className="mt-6 rounded-3xl border hairline bg-sage p-6">
             <p className="text-lg">{message}</p>
-            <Link to="/" className="mt-4 inline-flex text-sm text-bronze">
+            <Link to="/" className="mt-4 inline-flex text-sm text-blue">
               Return to Drainers and Drivers
             </Link>
-            <Link to="/opt-out" className="mt-2 block text-sm text-bronze">
+            <Link to="/opt-out" className="mt-2 block text-sm text-blue">
               More ways to opt out
             </Link>
           </div>
         ) : null}
 
         {status === "idle" || status === "error" ? (
-          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-cream-2 p-6">
+          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-sage p-6">
             <p className="text-muted">
               Enter the email address you used for the course. We will remove it from all course
               emails.
@@ -92,16 +92,16 @@ export default function UnsubscribePage() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full rounded-2xl border hairline bg-cream px-4 py-3"
+                className="mt-2 w-full rounded-2xl border hairline bg-paper px-4 py-3"
               />
             </label>
             <button
               type="submit"
-              className="mt-5 rounded-full bg-charcoal px-5 py-3 text-sm font-semibold text-cream"
+              className="mt-5 rounded-full bg-blue px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-2"
             >
               Unsubscribe
             </button>
-            {status === "error" ? <p className="mt-3 text-sm text-bronze">{message}</p> : null}
+            {status === "error" ? <p className="mt-3 text-sm text-blue">{message}</p> : null}
           </form>
         ) : null}
       </div>

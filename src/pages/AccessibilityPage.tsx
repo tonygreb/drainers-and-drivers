@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
         If you encounter any accessibility barrier or need course content in an alternative format,
         please email{" "}
         <a
-          className="text-ink underline decoration-bronze underline-offset-4"
+          className="text-ink underline decoration-blue underline-offset-4"
           href={"mailto:" + CONTACT_EMAIL}
         >
           {CONTACT_EMAIL}
