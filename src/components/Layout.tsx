@@ -17,7 +17,6 @@ type LayoutProps = {
 
 export default function Layout({
   children,
-  dark = false,
   courseSignedIn = false,
   onSignOut,
 }: LayoutProps) {
@@ -25,67 +24,40 @@ export default function Layout({
   const isHome = pathname === "/";
   const isCourse = pathname === "/course";
 
-  const headerClass =
-    "sticky top-0 z-40 border-b backdrop-blur-md " +
-    (dark
-      ? "border-white/10 bg-charcoal/85 text-cream"
-      : "hairline bg-cream/90 text-ink");
-
-  const navClass =
-    "flex items-center gap-4 text-sm " + (dark ? "text-cream/75" : "text-muted");
-
-  const linkHover = dark ? "hover:text-cream" : "hover:text-ink";
-
   return (
-    <div
-      className={
-        dark
-          ? "on-dark min-h-screen bg-charcoal text-cream"
-          : "min-h-screen bg-cream text-ink"
-      }
-    >
+    <div className="min-h-screen bg-paper text-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-bronze focus:px-4 focus:py-2 focus:text-charcoal"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <header className={headerClass}>
+      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 text-ink backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
           <Link
             to="/"
             className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.22em]"
           >
             <span>Tony Grebmeier</span>
-            <span className="hidden text-bronze sm:inline">·</span>
-            <span
-              className={
-                "hidden sm:inline " +
-                (dark ? "font-normal text-cream/70" : "font-normal text-muted")
-              }
-            >
+            <span className="hidden text-blue sm:inline">·</span>
+            <span className="hidden font-normal text-muted sm:inline">
               Drainers &amp; Drivers
             </span>
           </Link>
-          <nav className={navClass} aria-label="Primary">
+          <nav className="flex items-center gap-4 text-sm text-muted" aria-label="Primary">
             {courseSignedIn ? (
               <>
                 <Link
                   to="/course"
                   aria-current="page"
-                  className={"text-xs font-semibold uppercase tracking-[0.14em] " + linkHover}
+                  className="text-xs font-semibold uppercase tracking-[0.14em] hover:text-ink"
                 >
                   Course
                 </Link>
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className={
-                    "whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition " +
-                    (dark
-                      ? "border-white/20 text-cream hover:border-bronze/60"
-                      : "border-ink/20 text-ink hover:border-bronze")
-                  }
+                  className="whitespace-nowrap rounded-full border border-ink/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:border-navy"
                 >
                   Sign Out
                 </button>
@@ -93,24 +65,24 @@ export default function Layout({
             ) : (
               <>
                 {isCourse ? null : (
-                  <Link to="/course" className={"hidden sm:inline " + linkHover}>
+                  <Link to="/course" className="hidden hover:text-ink sm:inline">
                     Sign In
                   </Link>
                 )}
-                <Link to="/faq" className={linkHover}>
+                <Link to="/faq" className="hover:text-ink">
                   FAQ
                 </Link>
                 {isHome ? (
                   <a
                     href="#enroll"
-                    className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
                   >
                     Start Free
                   </a>
                 ) : (
                   <Link
                     to="/#enroll"
-                    className="whitespace-nowrap rounded-full bg-bronze px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal transition hover:bg-bronze-2"
+                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
                   >
                     Start Free
                   </Link>
@@ -121,7 +93,7 @@ export default function Layout({
         </div>
       </header>
       <main id="main">{children}</main>
-      <footer className="dd-footer border-t border-white/10 text-cream">
+      <footer className="dd-footer border-t border-line text-ink">
         <div className="mx-auto max-w-6xl px-5">
           <div className="dd-ft-top">
             <Link to="/" aria-label="Tony Grebmeier, Drainers and Drivers home" className="dd-ft-brand">

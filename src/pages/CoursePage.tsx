@@ -186,7 +186,6 @@ export default function CoursePage() {
 
   return (
     <Layout
-      dark
       courseSignedIn={Boolean(course && !locked && !preview)}
       onSignOut={() => {
         void signOut();
@@ -194,12 +193,12 @@ export default function CoursePage() {
     >
       <div className="mx-auto max-w-5xl overflow-hidden px-5 py-8 sm:py-12">
         {preview ? (
-          <p className="mb-6 rounded-2xl border hairline bg-charcoal-2 border-white/10 px-4 py-3 text-sm text-cream/65">
+          <p className="mb-6 rounded-2xl border hairline bg-mist border-line px-4 py-3 text-sm text-muted">
             Preview mode. This demo does not load real enrollment data or protected course files.
           </p>
         ) : null}
 
-        {loading ? <p className="text-cream/65">Loading your course...</p> : null}
+        {loading ? <p className="text-muted">Loading your course...</p> : null}
 
         {locked ? <CourseLock notice={notice} /> : null}
 
@@ -207,13 +206,13 @@ export default function CoursePage() {
           <>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
                   Drainers and Drivers
                 </p>
                 <h1 className="mt-2 font-serif text-4xl sm:text-5xl">
                   {course.firstName ? "Welcome, " + course.firstName + "." : "Welcome."}
                 </h1>
-                <p className="mt-2 text-base text-cream/65">
+                <p className="mt-2 text-base text-muted">
                   {course.unlockedDay >= 5
                     ? "All five days are open, so you can watch any lesson below."
                     : "Day " + course.unlockedDay + " is open now, and Day " + (course.unlockedDay + 1) + " opens " +
@@ -229,7 +228,7 @@ export default function CoursePage() {
                   }}
                 />
                 {tzStatus ? (
-                  <p className="mt-1 text-xs text-cream/60" role="status">
+                  <p className="mt-1 text-xs text-muted" role="status">
                     {tzStatus}
                   </p>
                 ) : null}
@@ -240,32 +239,32 @@ export default function CoursePage() {
             <section id="course-player" className="mt-8 scroll-mt-24" aria-label="Lesson player">
               <div className="flex items-end justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
                     Day&nbsp;{active.day} <span aria-hidden="true">·</span> {active.label}
-                    {active.duration ? <span className="text-cream/50"> <span aria-hidden="true">·</span> {active.duration}</span> : null}
+                    {active.duration ? <span className="text-muted"> <span aria-hidden="true">·</span> {active.duration}</span> : null}
                   </p>
-                  <h2 className="mt-1 font-serif text-3xl leading-tight text-cream sm:text-4xl">{active.title}</h2>
+                  <h2 className="mt-1 font-serif text-3xl leading-tight text-ink sm:text-4xl">{active.title}</h2>
                 </div>
               </div>
 
               {activeUnlocked ? (
                 <LessonVideo key={active.id} lessonId={active.id} preview={preview} title={active.title} />
               ) : (
-                <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-charcoal-2">
+                <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-ink">
                   <img
                     src={posterForLesson(active.id)}
                     alt=""
-                    className="h-full w-full object-cover opacity-35"
+                    className="h-full w-full object-cover opacity-40"
                   />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-black/60 text-cream">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-ink/45 px-6 text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-ink/70 text-white">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
                         <rect x="5" y="10.5" width="14" height="10" rx="2.2" />
                         <path d="M8.2 10.5V7.8a3.8 3.8 0 017.6 0v2.7" strokeLinecap="round" />
                       </svg>
                     </span>
-                    <p className="mt-3 font-medium text-cream">Day&nbsp;{active.day} is still locked.</p>
-                    <p className="mt-1 text-sm text-cream/70">
+                    <p className="mt-3 font-medium text-white">Day&nbsp;{active.day} is still locked.</p>
+                    <p className="mt-1 text-sm text-white/80">
                       It opens on {formatUnlock(course.enrolledAt, active.day, timeZone)}, and it will also arrive in your inbox.
                     </p>
                   </div>
@@ -278,13 +277,13 @@ export default function CoursePage() {
                     className={
                       "inline-flex h-9 cursor-pointer select-none items-center gap-2 rounded-full border px-3 text-sm transition " +
                       (completed.includes(active.id)
-                        ? "border-bronze/60 bg-bronze/15 text-bronze-2"
-                        : "border-white/15 text-cream/70 hover:border-bronze/50 hover:text-cream")
+                        ? "border-blue/60 bg-blue/10 text-blue"
+                        : "border-line text-muted hover:border-blue hover:text-ink")
                     }
                   >
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-[#c89b3c]"
+                      className="h-4 w-4 accent-[#376CBE]"
                       checked={completed.includes(active.id)}
                       onChange={() => {
                         void toggleLesson(active.id);
@@ -296,12 +295,12 @@ export default function CoursePage() {
                     <button
                       type="button"
                       onClick={() => selectLesson({ id: nextEntry.id, day: nextEntry.day, label: nextEntry.label, title: nextEntry.title })}
-                      className="inline-flex items-center gap-1.5 text-sm text-cream/70 underline-offset-4 hover:text-cream hover:underline"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
                     >
                       {nextUnlocked ? "Next lesson" : "See what comes next"} <span aria-hidden="true">→</span>
                     </button>
                   ) : allVideosDone ? (
-                    <p className="text-sm text-bronze-2">You finished the Master Class.</p>
+                    <p className="text-sm text-blue">You finished the Master Class.</p>
                   ) : null}
                 </div>
               ) : null}
@@ -309,20 +308,20 @@ export default function CoursePage() {
 
             {/* ALL 10 VIDEOS IN ONE CAROUSEL */}
             <section className="mt-10" aria-label="All course videos">
-              <h2 className="mb-3 font-serif text-2xl text-cream sm:text-3xl">All lessons</h2>
+              <h2 className="mb-3 font-serif text-2xl text-ink sm:text-3xl">All lessons</h2>
               <VideoCarousel items={items} activeId={active.id} onSelect={selectLesson} ariaLabel="All 10 course videos" />
             </section>
 
             {/* WORKBOOK: one subtle download */}
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-cream/65">Your companion workbook covers all five days.</p>
+            <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-muted">Your companion workbook covers all five days.</p>
               {preview ? (
-                <span className="text-sm text-cream/55">Available after email confirmation</span>
+                <span className="text-sm text-muted">Available after email confirmation</span>
               ) : (
                 <a
                   href={WORKBOOK_ASSET_PATH}
                   download={WORKBOOK_DOWNLOAD_NAME}
-                  className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-medium text-cream transition hover:border-bronze/60"
+                  className="inline-flex h-10 w-fit items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-ink transition hover:border-blue"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
                     <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" strokeLinecap="round" strokeLinejoin="round" />

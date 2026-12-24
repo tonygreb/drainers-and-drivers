@@ -39,7 +39,7 @@ export default function TermsPage() {
       <h2 className="font-serif text-3xl text-ink">Contact</h2>
       <p>
         Questions about these terms can be sent to{" "}
-        <a className="text-ink underline decoration-bronze underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+        <a className="text-ink underline decoration-blue underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>
         .

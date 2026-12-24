@@ -47,13 +47,13 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
 
   if (confirmedEmail) {
     return (
-      <div className="w-full rounded-2xl border border-bronze/30 bg-charcoal-2 p-6 text-cream shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
+      <div className="w-full rounded-2xl border border-line bg-paper p-6 text-ink shadow-[0_24px_70px_-36px_rgba(20,32,51,0.35)]">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
           Check your inbox
         </p>
-        <h3 className="mt-2 font-serif text-3xl text-cream">Confirm your email to unlock Day 1.</h3>
-        <p className="mt-2 text-sm text-cream/70">
-          {message} Sent to <span className="text-cream">{confirmedEmail}</span>.
+        <h3 className="mt-2 font-serif text-3xl text-ink">Confirm your email to unlock Day 1.</h3>
+        <p className="mt-2 text-sm text-muted">
+          {message} Sent to <span className="text-ink">{confirmedEmail}</span>.
         </p>
         <button
           type="button"
@@ -61,11 +61,11 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
           onClick={() => {
             void submitEnrollment();
           }}
-          className="mt-4 h-11 w-full rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+          className="mt-4 h-11 w-full rounded-full bg-blue px-5 text-sm font-semibold text-white transition hover:bg-blue-2 disabled:opacity-70"
         >
           {pending ? "Sending..." : "Resend confirmation email"}
         </button>
-        {error ? <p className="mt-3 text-sm text-bronze-2">{error}</p> : null}
+        {error ? <p className="mt-3 text-sm text-blue">{error}</p> : null}
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="relative w-full rounded-2xl border border-white/12 bg-charcoal-2/95 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.5)] sm:p-6"
+      className="relative w-full rounded-2xl border border-line bg-paper p-5 shadow-[0_24px_70px_-36px_rgba(20,32,51,0.35)] sm:p-6"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -92,7 +92,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
             autoComplete="given-name"
             value={firstName}
             onChange={(event) => setFirstName(event.target.value)}
-            className="h-12 w-full rounded-xl border border-white/12 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none"
+            className="h-12 w-full rounded-xl border border-line bg-paper px-4 text-sm text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none"
           />
         </div>
         <div>
@@ -108,7 +108,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
             autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-12 w-full rounded-xl border border-white/12 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none"
+            className="h-12 w-full rounded-xl border border-line bg-paper px-4 text-sm text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none"
           />
         </div>
       </div>
@@ -137,29 +137,29 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-3 h-12 w-full rounded-full bg-bronze px-6 text-sm font-semibold tracking-[0.04em] text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+        className="mt-3 h-12 w-full rounded-full bg-blue px-6 text-sm font-semibold tracking-[0.04em] text-white transition hover:bg-blue-2 disabled:opacity-70"
       >
-        {pending ? "Sending your link..." : "Start Day 1 Free"}
+        {pending ? "Sending your link..." : "Start Day 1 Free"}
       </button>
 
-      <p className="mt-3 text-center text-xs text-cream/55">
+      <p className="mt-3 text-center text-xs text-muted">
         Free 5-day class with the companion workbook included. Opt out in one click.{" "}
         <Link
           to="/privacy#california"
-          className="underline decoration-bronze/60 underline-offset-2 hover:text-cream"
+          className="underline decoration-blue/60 underline-offset-2 hover:text-ink"
         >
           CA Privacy
         </Link>{" "}
         &amp;{" "}
         <Link
           to="/terms"
-          className="underline decoration-bronze/60 underline-offset-2 hover:text-cream"
+          className="underline decoration-blue/60 underline-offset-2 hover:text-ink"
         >
           Terms
         </Link>
         .
       </p>
-      {error ? <p className="mt-2.5 text-center text-sm text-bronze-2">{error}</p> : null}
+      {error ? <p className="mt-2.5 text-center text-sm text-blue">{error}</p> : null}
     </form>
   );
 }

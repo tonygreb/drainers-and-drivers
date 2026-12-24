@@ -111,8 +111,8 @@ export default function VideoCarousel({
   return (
     <div className="dd-carousel-wrap">
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm tabular-nums text-cream/60" aria-live="polite">
-          <span className="text-cream">{position + 1}</span> / {items.length}
+        <p className="text-sm tabular-nums text-muted" aria-live="polite">
+          <span className="text-ink">{position + 1}</span> / {items.length}
         </p>
         <div className="flex items-center gap-3">
           {aside}

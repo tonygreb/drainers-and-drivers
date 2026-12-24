@@ -219,7 +219,7 @@ function Player({ src, poster, label }: { src: string; poster: string; label: st
             draggable={false}
           />
           <span className="dd-player-big absolute inset-0 bg-black/20" aria-hidden="true" />
-          <span className="dd-player-bigplay relative flex h-16 w-16 items-center justify-center rounded-full bg-bronze text-charcoal shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition hover:bg-bronze-2 sm:h-[72px] sm:w-[72px]">
+          <span className="dd-player-bigplay relative flex h-16 w-16 items-center justify-center rounded-full bg-blue text-white shadow-[0_12px_40px_rgba(20,32,51,0.35)] transition hover:bg-blue-2 sm:h-[72px] sm:w-[72px]">
             <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor" aria-hidden="true">
               <path d="M8 5.14v13.72L19 12 8 5.14z" />
             </svg>
@@ -247,11 +247,11 @@ function Player({ src, poster, label }: { src: string; poster: string; label: st
             aria-valuetext={formatTime(current) + " of " + formatTime(duration)}
             style={{
               background:
-                "linear-gradient(to right, #c89b3c 0%, #c89b3c " +
+                "linear-gradient(to right, #376cbe 0%, #376cbe " +
                 progress +
-                "%, rgba(245,242,235,0.28) " +
+                "%, rgba(255,255,255,0.28) " +
                 progress +
-                "%, rgba(245,242,235,0.28) 100%)",
+                "%, rgba(255,255,255,0.28) 100%)",
             }}
           />
         </div>
@@ -292,7 +292,7 @@ function Player({ src, poster, label }: { src: string; poster: string; label: st
                 </svg>
               )}
             </button>
-            <span className="ml-1 whitespace-nowrap text-xs tabular-nums text-cream/85" aria-live="off">
+            <span className="ml-1 whitespace-nowrap text-xs tabular-nums text-white/90" aria-live="off">
               {formatTime(current)} / {formatTime(duration)}
             </span>
           </div>
@@ -328,7 +328,7 @@ function Player({ src, poster, label }: { src: string; poster: string; label: st
       ) : null}
 
       {failed ? (
-        <p className="absolute inset-x-0 top-3 text-center text-sm text-bronze-2">
+        <p className="absolute inset-x-0 top-3 text-center text-sm text-white">
           This video could not be loaded. Refresh the page to try again.
         </p>
       ) : null}
@@ -367,9 +367,9 @@ export default function LessonVideo({ lessonId, preview = false, title }: Lesson
 
   if (preview) {
     return (
-      <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-charcoal">
+      <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-ink">
         <img src={poster} alt="" className="h-full w-full object-cover" loading="lazy" />
-        <p className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center text-sm text-cream/85">
+        <p className="absolute inset-x-0 bottom-0 bg-ink/70 px-4 py-3 text-center text-sm text-white/90">
           Preview mode does not load protected course videos.
         </p>
       </div>
@@ -377,13 +377,13 @@ export default function LessonVideo({ lessonId, preview = false, title }: Lesson
   }
 
   if (error) {
-    return <p className="mt-4 text-sm text-bronze">{error}</p>;
+    return <p className="mt-4 text-sm text-blue">{error}</p>;
   }
 
   if (!src) {
     return (
       <div
-        className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-charcoal"
+        className="relative mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-ink"
         aria-busy="true"
       >
         <img src={poster} alt="" className="h-full w-full object-cover opacity-70" />

@@ -28,19 +28,19 @@ export default function CourseLock({ notice }: CourseLockProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-white/12 bg-charcoal-2 p-6 text-cream shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-paper p-6 text-ink shadow-[0_24px_60px_-32px_rgba(20,32,51,0.35)] sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
         Tony Grebmeier
       </p>
-      <h1 className="mt-2 font-serif text-3xl text-cream">Unlock your course</h1>
-      <p className="mt-2 text-sm text-cream/70">Confirm your email, or request a sign-in link.</p>
-      {notice ? <p className="mt-3 text-sm text-bronze-2">{notice}</p> : null}
+      <h1 className="mt-2 font-serif text-3xl text-ink">Unlock your course</h1>
+      <p className="mt-2 text-sm text-muted">Confirm your email, or request a sign-in link.</p>
+      {notice ? <p className="mt-3 text-sm text-blue">{notice}</p> : null}
 
       {message ? (
-        <p className="mt-5 text-sm text-cream">{message}</p>
+        <p className="mt-5 text-sm text-ink">{message}</p>
       ) : (
         <form onSubmit={onSubmit} className="relative mt-5 grid gap-3">
-          <label className="block text-xs font-medium uppercase tracking-[0.14em] text-cream/70" htmlFor="course-signin-email">
+          <label className="block text-xs font-medium uppercase tracking-[0.14em] text-muted" htmlFor="course-signin-email">
             Confirmed email address
             <input
               id="course-signin-email"
@@ -50,7 +50,7 @@ export default function CourseLock({ notice }: CourseLockProps) {
               placeholder="you@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 outline-none transition focus:border-bronze"
+              className="mt-2 h-11 w-full rounded-xl border border-line bg-paper px-4 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-blue"
             />
           </label>
           <div className="dd-hp" aria-hidden="true">
@@ -68,17 +68,17 @@ export default function CourseLock({ notice }: CourseLockProps) {
           <button
             type="submit"
             disabled={pending}
-            className="h-11 rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+            className="h-11 rounded-full bg-blue px-5 text-sm font-semibold text-white transition hover:bg-blue-2 disabled:opacity-70"
           >
             {pending ? "Sending..." : "Email me a sign-in link"}
           </button>
-          {error ? <p className="text-sm text-bronze-2">{error}</p> : null}
+          {error ? <p className="text-sm text-blue">{error}</p> : null}
         </form>
       )}
 
       <Link
         to="/"
-        className="mt-4 inline-flex text-sm text-cream/65 underline decoration-bronze/50 underline-offset-4 hover:text-cream"
+        className="mt-4 inline-flex text-sm text-muted underline decoration-blue/50 underline-offset-4 hover:text-ink"
       >
         Return to the start page
       </Link>

@@ -22,7 +22,7 @@ export default function TimeZoneSelect({
     <div className={compact ? "mt-3" : ""}>
       <label
         htmlFor={id}
-        className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/60"
+        className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-muted"
       >
         Time zone for your daily emails
       </label>
@@ -31,7 +31,7 @@ export default function TimeZoneSelect({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full rounded-xl border border-white/12 bg-charcoal px-3 text-sm text-cream focus:border-bronze focus:outline-none disabled:opacity-70"
+        className="h-10 w-full rounded-xl border border-line bg-paper px-3 text-sm text-ink focus:border-blue focus:outline-none disabled:opacity-70"
       >
         {choices.map((choice) => (
           <option key={choice.value} value={choice.value}>

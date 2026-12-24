@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       </p>
       <p>
         California residents can jump to{" "}
-        <a className="text-ink underline decoration-bronze underline-offset-4" href="#california">
+        <a className="text-ink underline decoration-blue underline-offset-4" href="#california">
           Your California Privacy Rights (CCPA / CPRA)
         </a>
         .
@@ -42,6 +42,26 @@ export default function PrivacyPage() {
       <p>
         Course records are stored with Supabase. Course emails are sent with Resend. These providers
         process data only as needed to run the course.
+      </p>
+      <h2 className="font-serif text-3xl text-ink">Cookies and browser storage</h2>
+      <p>
+        This site does not set tracking or advertising cookies. It does not load third-party
+        analytics or advertising pixels.
+      </p>
+      <p>
+        We use your browser's local storage, under the key dd-a11y-settings, to remember the
+        accessibility preferences you choose, such as text size, contrast, and reduced motion. Those
+        preferences stay on your device.
+      </p>
+      <p>
+        After you sign in to the course, we set a strictly necessary session cookie so the course
+        can stay open for you. That cookie is used only to keep your signed-in session working. We
+        also keep a local copy of the lessons you mark complete, so your progress can still appear
+        if a save does not reach our servers.
+      </p>
+      <p>
+        You can clear cookies and local storage in your browser settings. Clearing the session
+        cookie will sign you out of the course.
       </p>
       <h2 className="font-serif text-3xl text-ink">We do not sell personal data</h2>
       <p>
@@ -82,11 +102,11 @@ export default function PrivacyPage() {
         </ul>
         <p>
           To submit a request, email{" "}
-          <a className="text-ink underline decoration-bronze underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+          <a className="text-ink underline decoration-blue underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
           </a>
           . To stop course emails immediately, use{" "}
-          <Link to="/opt-out" className="text-ink underline decoration-bronze underline-offset-4">
+          <Link to="/opt-out" className="text-ink underline decoration-blue underline-offset-4">
             How to Opt Out
           </Link>
           .
@@ -98,7 +118,7 @@ export default function PrivacyPage() {
           Course emails are sent by Tony Grebmeier / TAEO, LLC. Subject lines describe the course
           day and are not misleading. Every email includes a clear opt-out notice. You can
           unsubscribe immediately with the one-click link to{" "}
-          <Link to="/unsubscribe" className="text-ink underline decoration-bronze underline-offset-4">
+          <Link to="/unsubscribe" className="text-ink underline decoration-blue underline-offset-4">
             /unsubscribe
           </Link>{" "}
           or with your mail client's RFC 8058 List-Unsubscribe option. Unsubscribed, bounced, and
@@ -116,7 +136,7 @@ export default function PrivacyPage() {
       <h2 className="font-serif text-3xl text-ink">Contact</h2>
       <p>
         Questions about this policy can be sent to{" "}
-        <a className="text-ink underline decoration-bronze underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+        <a className="text-ink underline decoration-blue underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
         </a>
         .

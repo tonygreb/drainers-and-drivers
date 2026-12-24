@@ -26,7 +26,7 @@ export default function OptOutPage() {
   return (
     <Layout>
       <div className="mx-auto max-w-3xl px-5 py-14">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze">Email</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">Email</p>
         <h1 className="mt-3 font-serif text-5xl">How to Opt Out</h1>
         <div className="mt-8 space-y-5 text-[1.05rem] leading-7 text-muted">
           <p>
@@ -46,14 +46,14 @@ export default function OptOutPage() {
         </div>
 
         {status === "done" ? (
-          <div className="mt-8 rounded-3xl border hairline bg-cream-2 p-6">
+          <div className="mt-8 rounded-3xl border hairline bg-sage p-6">
             <p className="text-lg text-ink">{message}</p>
-            <Link to="/" className="mt-4 inline-flex text-sm text-bronze">
+            <Link to="/" className="mt-4 inline-flex text-sm text-blue">
               Return to Drainers and Drivers
             </Link>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-cream-2 p-6">
+          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-sage p-6">
             <label className="block text-sm text-ink" htmlFor="opt-out-email">
               Email address
               <input
@@ -62,17 +62,17 @@ export default function OptOutPage() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full rounded-2xl border hairline bg-cream px-4 py-3"
+                className="mt-2 w-full rounded-2xl border hairline bg-paper px-4 py-3"
               />
             </label>
             <button
               type="submit"
               disabled={status === "working"}
-              className="mt-5 rounded-full bg-charcoal px-5 py-3 text-sm font-semibold text-cream disabled:opacity-70"
+              className="mt-5 rounded-full bg-blue px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-2 disabled:opacity-70"
             >
               {status === "working" ? "Opting out..." : "Opt out"}
             </button>
-            {status === "error" ? <p className="mt-3 text-sm text-bronze">{message}</p> : null}
+            {status === "error" ? <p className="mt-3 text-sm text-blue">{message}</p> : null}
           </form>
         )}
       </div>

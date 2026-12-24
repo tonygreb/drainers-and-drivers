@@ -375,28 +375,28 @@ export default function AdminPage() {
   }
 
   return (
-    <Layout dark>
+    <Layout>
       <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
         {loading && !authed ? (
-          <p className="text-center text-sm text-cream/65">Loading admin...</p>
+          <p className="text-center text-sm text-muted">Loading admin...</p>
         ) : !authed ? (
-          <div className="mx-auto w-full max-w-md rounded-2xl border border-white/12 bg-charcoal-2 p-6 text-cream shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+          <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-mist p-6 text-ink shadow-[0_24px_60px_-32px_rgba(20,32,51,0.28)] sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
               Drainers and Drivers Admin
             </p>
-            <h1 className="mt-2 font-serif text-3xl text-cream">Sign in to manage the class</h1>
-            <p className="mt-2 text-sm text-cream/70">
+            <h1 className="mt-2 font-serif text-3xl text-ink">Sign in to manage the class</h1>
+            <p className="mt-2 text-sm text-muted">
               Send a one-time login link straight to your admin inbox, or sign in with your admin password.
             </p>
 
             {authError ? (
-              <p className="mt-4 rounded-xl border border-bronze/40 bg-bronze/10 px-3.5 py-2.5 text-sm text-bronze-2">
+              <p className="mt-4 rounded-xl border border-blue/40 bg-pale px-3.5 py-2.5 text-sm text-blue">
                 {authError}
               </p>
             ) : null}
 
             {linkMessage ? (
-              <p className="mt-4 rounded-xl border border-white/15 bg-charcoal px-3.5 py-2.5 text-sm text-cream">
+              <p className="mt-4 rounded-xl border border-line bg-paper px-3.5 py-2.5 text-sm text-ink">
                 {linkMessage}
               </p>
             ) : null}
@@ -407,16 +407,16 @@ export default function AdminPage() {
               onClick={() => {
                 void requestMagicLink();
               }}
-              className="mt-6 h-12 w-full rounded-full bg-bronze px-5 text-sm font-semibold text-charcoal transition hover:bg-bronze-2 disabled:opacity-70"
+              className="mt-6 h-12 w-full rounded-full bg-blue px-5 text-sm font-semibold text-white transition hover:bg-blue-2 disabled:opacity-70"
             >
               {linkPending ? "Sending login link..." : "Email me a one-time login link"}
             </button>
 
-            <div className="mt-5 border-t border-white/10 pt-4">
+            <div className="mt-5 border-t border-line pt-4">
               <button
                 type="button"
                 onClick={() => setShowPasswordForm((prev) => !prev)}
-                className="text-xs font-medium uppercase tracking-[0.14em] text-cream/65 hover:text-cream"
+                className="text-xs font-medium uppercase tracking-[0.14em] text-muted hover:text-ink"
               >
                 {showPasswordForm ? "Hide password sign-in" : "Sign in with password instead"}
               </button>
@@ -434,12 +434,12 @@ export default function AdminPage() {
                     placeholder="Admin password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-white/15 bg-charcoal px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none"
+                    className="h-11 w-full rounded-xl border border-line bg-paper px-4 text-sm text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={pwPending}
-                    className="h-11 rounded-full border border-bronze/60 bg-transparent px-5 text-sm font-semibold text-bronze transition hover:bg-bronze hover:text-charcoal disabled:opacity-70"
+                    className="h-11 rounded-full border border-blue/60 bg-transparent px-5 text-sm font-semibold text-blue transition hover:bg-blue hover:text-white disabled:opacity-70"
                   >
                     {pwPending ? "Signing in..." : "Sign in with password"}
                   </button>
@@ -450,13 +450,13 @@ export default function AdminPage() {
         ) : data ? (
           <div>
             {/* Top bar */}
-            <div className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
                   Drainers and Drivers Admin
                 </p>
-                <h1 className="mt-1 font-serif text-4xl text-cream">Course Manager</h1>
-                <p className="mt-1 text-sm text-cream/60">
+                <h1 className="mt-1 font-serif text-4xl text-ink">Course Manager</h1>
+                <p className="mt-1 text-sm text-muted">
                   Manage subscribers, customize the 11-email sequence, and review compliance logs.
                 </p>
               </div>
@@ -466,7 +466,7 @@ export default function AdminPage() {
                   onClick={() => {
                     void loadOverview();
                   }}
-                  className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-cream/80 transition hover:border-bronze hover:text-cream"
+                  className="rounded-full border border-line px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted transition hover:border-blue hover:text-ink"
                 >
                   Refresh
                 </button>
@@ -475,7 +475,7 @@ export default function AdminPage() {
                   onClick={() => {
                     void handleLogout();
                   }}
-                  className="rounded-full border border-bronze/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-bronze transition hover:bg-bronze hover:text-charcoal"
+                  className="rounded-full border border-blue/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-blue transition hover:bg-blue hover:text-white"
                 >
                   Sign out
                 </button>
@@ -493,18 +493,18 @@ export default function AdminPage() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/10 bg-charcoal-2 p-4"
+                  className="rounded-2xl border border-line bg-mist p-4"
                 >
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-cream/55">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                     {stat.label}
                   </p>
-                  <p className="mt-2 font-serif text-3xl text-cream">{stat.value}</p>
+                  <p className="mt-2 font-serif text-3xl text-ink">{stat.value}</p>
                 </div>
               ))}
             </div>
 
             {/* Tabs */}
-            <div className="mt-8 flex flex-wrap gap-2 border-b border-white/10 pb-3">
+            <div className="mt-8 flex flex-wrap gap-2 border-b border-line pb-3">
               {(
                 [
                   { key: "subscribers", label: "Subscribers" },
@@ -518,8 +518,8 @@ export default function AdminPage() {
                   onClick={() => setTab(item.key)}
                   className={
                     tab === item.key
-                      ? "rounded-full bg-bronze px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-charcoal"
-                      : "rounded-full border border-white/12 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-cream/70 hover:border-bronze/50 hover:text-cream"
+                      ? "rounded-full bg-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+                      : "rounded-full border border-line px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted hover:border-blue hover:text-ink"
                   }
                 >
                   {item.label}
@@ -528,12 +528,12 @@ export default function AdminPage() {
             </div>
 
             {actionNotice ? (
-              <p className="mt-4 rounded-xl border border-bronze/40 bg-bronze/10 px-4 py-2.5 text-sm text-cream">
+              <p className="mt-4 rounded-xl border border-blue/40 bg-pale px-4 py-2.5 text-sm text-ink">
                 {actionNotice}
               </p>
             ) : null}
             {actionError ? (
-              <p className="mt-4 rounded-xl border border-bronze/60 bg-charcoal-2 px-4 py-2.5 text-sm text-bronze-2">
+              <p className="mt-4 rounded-xl border border-blue/60 bg-mist px-4 py-2.5 text-sm text-blue">
                 {actionError}
               </p>
             ) : null}
@@ -547,19 +547,19 @@ export default function AdminPage() {
                     placeholder="Search by email, first name, or time zone..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-white/12 bg-charcoal-2 px-4 text-sm text-cream placeholder:text-cream/40 focus:border-bronze focus:outline-none sm:max-w-sm"
+                    className="h-11 w-full rounded-xl border border-line bg-mist px-4 text-sm text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none sm:max-w-sm"
                   />
                   <button
                     type="button"
                     onClick={exportSubscribersCsv}
-                    className="h-11 rounded-full border border-white/15 px-5 text-xs font-semibold uppercase tracking-[0.12em] text-cream/85 transition hover:border-bronze hover:text-cream"
+                    className="h-11 rounded-full border border-line px-5 text-xs font-semibold uppercase tracking-[0.12em] text-muted transition hover:border-blue hover:text-ink"
                   >
                     Export CSV
                   </button>
                 </div>
 
                 {filteredEnrollments.length === 0 ? (
-                  <p className="mt-8 rounded-2xl border border-white/10 bg-charcoal-2 p-6 text-sm text-cream/65">
+                  <p className="mt-8 rounded-2xl border border-line bg-mist p-6 text-sm text-muted">
                     No subscribers match your search yet.
                   </p>
                 ) : (
@@ -567,33 +567,33 @@ export default function AdminPage() {
                     {filteredEnrollments.map((sub) => (
                       <article
                         key={sub.id}
-                        className="rounded-2xl border border-white/10 bg-charcoal-2 p-4 sm:p-5"
+                        className="rounded-2xl border border-line bg-mist p-4 sm:p-5"
                       >
                         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="truncate font-medium text-cream">{sub.email}</p>
+                              <p className="truncate font-medium text-ink">{sub.email}</p>
                               {sub.confirmed_at ? (
-                                <span className="rounded-full bg-bronze/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-bronze">
+                                <span className="rounded-full bg-blue/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-blue">
                                   Confirmed
                                 </span>
                               ) : (
-                                <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/60">
+                                <span className="rounded-full border border-line px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
                                   Pending
                                 </span>
                               )}
                               {sub.unsubscribed ? (
-                                <span className="rounded-full border border-bronze/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-bronze-2">
+                                <span className="rounded-full border border-blue/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-blue">
                                   Unsubscribed
                                 </span>
                               ) : null}
                               {sub.suppressed ? (
-                                <span className="rounded-full border border-red-400/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-red-300">
+                                <span className="rounded-full border border-red-400/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-red-700">
                                   Suppressed
                                 </span>
                               ) : null}
                             </div>
-                            <p className="mt-1 text-xs text-cream/60">
+                            <p className="mt-1 text-xs text-muted">
                               {sub.first_name || "No name"} · {sub.timezone} · Day{" "}
                               {sub.current_day_unlocked} unlocked · {sub.emails_sent_count} emails
                               sent · Enrolled {formatDate(sub.created_at)}
@@ -612,7 +612,7 @@ export default function AdminPage() {
                                     `Sent a fresh sign-in link to ${sub.email}.`,
                                   );
                                 }}
-                                className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-cream/85 hover:border-bronze hover:text-cream disabled:opacity-60"
+                                className="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-muted hover:border-blue hover:text-ink disabled:opacity-60"
                               >
                                 Resend Sign-In
                               </button>
@@ -628,7 +628,7 @@ export default function AdminPage() {
                                     `Unsubscribed ${sub.email}.`,
                                   );
                                 }}
-                                className="rounded-full border border-bronze/40 px-3.5 py-1.5 text-xs font-medium text-bronze hover:bg-bronze hover:text-charcoal disabled:opacity-60"
+                                className="rounded-full border border-blue/40 px-3.5 py-1.5 text-xs font-medium text-blue hover:bg-blue hover:text-white disabled:opacity-60"
                               >
                                 Unsubscribe
                               </button>
@@ -650,7 +650,7 @@ export default function AdminPage() {
                                   `Deleted enrollment for ${sub.email}.`,
                                 );
                               }}
-                              className="rounded-full border border-white/12 px-3.5 py-1.5 text-xs font-medium text-cream/65 hover:border-red-400/60 hover:text-red-300 disabled:opacity-60"
+                              className="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-muted hover:border-red-400/60 hover:text-red-700 disabled:opacity-60"
                             >
                               Delete
                             </button>
@@ -666,7 +666,7 @@ export default function AdminPage() {
             {/* EMAIL SEQUENCE TAB */}
             {tab === "templates" ? (
               <section className="mt-6 space-y-5">
-                <p className="text-sm text-cream/65">
+                <p className="text-sm text-muted">
                   Edit the subject or body paragraphs for any email below. The branded wrapper,
                   personalized greeting, course button, and one-click unsubscribe footer are always
                   applied automatically so compliance stays intact.
@@ -680,16 +680,16 @@ export default function AdminPage() {
                   return (
                     <article
                       key={t.template_key}
-                      className="rounded-2xl border border-white/10 bg-charcoal-2 p-5"
+                      className="rounded-2xl border border-line bg-mist p-5"
                     >
                       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
+                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
                             {String(index + 1).padStart(2, "0")} · {t.schedule}
                           </p>
-                          <h2 className="mt-0.5 font-serif text-2xl text-cream">{t.label}</h2>
+                          <h2 className="mt-0.5 font-serif text-2xl text-ink">{t.label}</h2>
                         </div>
-                        <span className="text-xs text-cream/55">
+                        <span className="text-xs text-muted">
                           {t.customized
                             ? `Customized (${formatDate(t.updated_at)})`
                             : "Using default copy"}
@@ -700,7 +700,7 @@ export default function AdminPage() {
                         <div>
                           <label
                             htmlFor={`subj-${t.template_key}`}
-                            className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/60"
+                            className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-muted"
                           >
                             Subject line
                           </label>
@@ -715,13 +715,13 @@ export default function AdminPage() {
                                 [t.template_key]: { ...draft, subject: e.target.value },
                               }))
                             }
-                            className="h-11 w-full rounded-xl border border-white/12 bg-charcoal px-3.5 text-sm text-cream focus:border-bronze focus:outline-none"
+                            className="h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-sm text-ink focus:border-blue focus:outline-none"
                           />
                         </div>
                         <div>
                           <label
                             htmlFor={`body-${t.template_key}`}
-                            className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-cream/60"
+                            className="mb-1 block text-[11px] font-medium uppercase tracking-[0.14em] text-muted"
                           >
                             Body paragraphs (separate paragraphs with a blank line)
                           </label>
@@ -735,7 +735,7 @@ export default function AdminPage() {
                                 [t.template_key]: { ...draft, body_text: e.target.value },
                               }))
                             }
-                            className="w-full rounded-xl border border-white/12 bg-charcoal p-3.5 text-sm leading-relaxed text-cream focus:border-bronze focus:outline-none"
+                            className="w-full rounded-xl border border-line bg-paper p-3.5 text-sm leading-relaxed text-ink focus:border-blue focus:outline-none"
                           />
                         </div>
                       </div>
@@ -747,7 +747,7 @@ export default function AdminPage() {
                           onClick={() => {
                             void handleTemplateAction(t.template_key, "save");
                           }}
-                          className="rounded-full bg-bronze px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-charcoal transition hover:bg-bronze-2 disabled:opacity-60"
+                          className="rounded-full bg-blue px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-blue-2 disabled:opacity-60"
                         >
                           {templateBusy === `${t.template_key}:save` ? "Saving..." : "Save"}
                         </button>
@@ -757,7 +757,7 @@ export default function AdminPage() {
                           onClick={() => {
                             void handleTemplateAction(t.template_key, "send_test");
                           }}
-                          className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-cream/85 transition hover:border-bronze hover:text-cream disabled:opacity-60"
+                          className="rounded-full border border-line px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-muted transition hover:border-blue hover:text-ink disabled:opacity-60"
                         >
                           {templateBusy === `${t.template_key}:send_test`
                             ? "Sending..."
@@ -770,12 +770,12 @@ export default function AdminPage() {
                             onClick={() => {
                               void handleTemplateAction(t.template_key, "reset");
                             }}
-                            className="rounded-full border border-white/12 px-4 py-2 text-xs font-medium text-cream/65 hover:border-bronze/50 hover:text-cream disabled:opacity-60"
+                            className="rounded-full border border-line px-4 py-2 text-xs font-medium text-muted hover:border-blue hover:text-ink disabled:opacity-60"
                           >
                             Reset to Default
                           </button>
                         ) : null}
-                        {msg ? <span className="text-xs text-bronze-2">{msg}</span> : null}
+                        {msg ? <span className="text-xs text-blue">{msg}</span> : null}
                       </div>
                     </article>
                   );
@@ -788,30 +788,30 @@ export default function AdminPage() {
               <section className="mt-6 space-y-8">
                 <div className="grid gap-6 lg:grid-cols-2">
                   {/* Unsubscribed */}
-                  <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-5">
+                  <div className="rounded-2xl border border-line bg-mist p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-serif text-2xl text-cream">
+                      <h2 className="font-serif text-2xl text-ink">
                         Unsubscribed ({data.unsubscribed.length})
                       </h2>
                       <button
                         type="button"
                         onClick={() => exportComplianceCsv("unsubscribed")}
-                        className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-cream/80 hover:border-bronze"
+                        className="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-muted hover:border-blue"
                       >
                         Export CSV
                       </button>
                     </div>
                     {data.unsubscribed.length === 0 ? (
-                      <p className="mt-4 text-sm text-cream/55">No unsubscribed addresses.</p>
+                      <p className="mt-4 text-sm text-muted">No unsubscribed addresses.</p>
                     ) : (
                       <ul className="mt-4 space-y-2.5 text-sm">
                         {data.unsubscribed.map((u) => (
                           <li
                             key={u.id}
-                            className="rounded-xl border border-white/8 bg-charcoal px-3.5 py-2.5"
+                            className="rounded-xl border border-line bg-paper px-3.5 py-2.5"
                           >
-                            <p className="font-medium text-cream">{u.email}</p>
-                            <p className="text-xs text-cream/55">
+                            <p className="font-medium text-ink">{u.email}</p>
+                            <p className="text-xs text-muted">
                               {u.reason || "unsubscribed"} · {u.source || "—"} ·{" "}
                               {formatDate(u.unsubscribed_at)}
                             </p>
@@ -822,30 +822,30 @@ export default function AdminPage() {
                   </div>
 
                   {/* Suppressed */}
-                  <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-5">
+                  <div className="rounded-2xl border border-line bg-mist p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-serif text-2xl text-cream">
+                      <h2 className="font-serif text-2xl text-ink">
                         Suppressed ({data.suppressed.length})
                       </h2>
                       <button
                         type="button"
                         onClick={() => exportComplianceCsv("suppressed")}
-                        className="rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-cream/80 hover:border-bronze"
+                        className="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium text-muted hover:border-blue"
                       >
                         Export CSV
                       </button>
                     </div>
                     {data.suppressed.length === 0 ? (
-                      <p className="mt-4 text-sm text-cream/55">No suppressed addresses.</p>
+                      <p className="mt-4 text-sm text-muted">No suppressed addresses.</p>
                     ) : (
                       <ul className="mt-4 space-y-2.5 text-sm">
                         {data.suppressed.map((s) => (
                           <li
                             key={s.id}
-                            className="rounded-xl border border-white/8 bg-charcoal px-3.5 py-2.5"
+                            className="rounded-xl border border-line bg-paper px-3.5 py-2.5"
                           >
-                            <p className="font-medium text-cream">{s.email}</p>
-                            <p className="text-xs text-cream/55">
+                            <p className="font-medium text-ink">{s.email}</p>
+                            <p className="text-xs text-muted">
                               {s.reason || "suppressed"} · {s.event_type || "—"} ·{" "}
                               {formatDate(s.suppressed_at)}
                             </p>
@@ -857,16 +857,16 @@ export default function AdminPage() {
                 </div>
 
                 {/* Delivery Log */}
-                <div className="rounded-2xl border border-white/10 bg-charcoal-2 p-5">
-                  <h2 className="font-serif text-2xl text-cream">
+                <div className="rounded-2xl border border-line bg-mist p-5">
+                  <h2 className="font-serif text-2xl text-ink">
                     Recent Delivery Log (Last {data.emailLog.length})
                   </h2>
                   {data.emailLog.length === 0 ? (
-                    <p className="mt-4 text-sm text-cream/55">No emails logged yet.</p>
+                    <p className="mt-4 text-sm text-muted">No emails logged yet.</p>
                   ) : (
                     <div className="mt-4 overflow-x-auto">
-                      <table className="w-full text-left text-xs text-cream/80">
-                        <thead className="border-b border-white/10 text-[11px] uppercase tracking-[0.12em] text-cream/55">
+                      <table className="w-full text-left text-xs text-muted">
+                        <thead className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-muted">
                           <tr>
                             <th className="py-2 pr-4">Time</th>
                             <th className="py-2 pr-4">Recipient</th>
@@ -878,19 +878,19 @@ export default function AdminPage() {
                         <tbody className="divide-y divide-white/8">
                           {data.emailLog.map((row) => (
                             <tr key={row.id}>
-                              <td className="whitespace-nowrap py-2.5 pr-4 text-cream/60">
+                              <td className="whitespace-nowrap py-2.5 pr-4 text-muted">
                                 {formatDate(row.sent_at)}
                               </td>
-                              <td className="py-2.5 pr-4 font-medium text-cream">{row.email}</td>
-                              <td className="whitespace-nowrap py-2.5 pr-4 text-bronze">
+                              <td className="py-2.5 pr-4 font-medium text-ink">{row.email}</td>
+                              <td className="whitespace-nowrap py-2.5 pr-4 text-blue">
                                 {row.template_key || `day ${row.day_number ?? "—"}`}
                               </td>
                               <td className="py-2.5 pr-4">{row.subject || "—"}</td>
                               <td className="whitespace-nowrap py-2.5">
                                 {row.status === "sent" ? (
-                                  <span className="text-cream/80">Sent</span>
+                                  <span className="text-muted">Sent</span>
                                 ) : (
-                                  <span className="text-red-300">
+                                  <span className="text-red-700">
                                     {row.status}
                                     {row.error ? `: ${row.error}` : ""}
                                   </span>
