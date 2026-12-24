@@ -9,22 +9,62 @@ import { fetchCourse, type CourseState } from "../lib/api";
 import { FAQ_ITEMS } from "../lib/faq";
 import { VIDEO_CATALOG } from "../lib/videoCatalog";
 
+const HIGHLIGHTS = [
+  { label: "5 focused days", detail: "One lesson and one evening message each day" },
+  { label: "Short videos", detail: "Most lessons run about 2 to 4 minutes" },
+  { label: "Self-paced access", detail: "Unlocked days stay available to rewatch" },
+  { label: "100% free", detail: "Lessons, evening messages, and the workbook" },
+];
+
+const FEATURES = [
+  {
+    number: "01",
+    title: "Daily video lessons",
+    text: "Each day pairs a short lesson with an evening message from Tony, so the teaching stays brief and usable.",
+  },
+  {
+    number: "02",
+    title: "Drainers vs. Drivers framework",
+    text: "You will name the habits and distractions that drain your energy and the work and people that drive you.",
+  },
+  {
+    number: "03",
+    title: "Guided daily reflection",
+    text: "The 2026 workbook gives you a place to write what you notice and turn those notes into a clear next step.",
+  },
+  {
+    number: "04",
+    title: "Progress tracking",
+    text: "Mark each lesson complete in the course portal, and keep a local copy of that progress on your device.",
+  },
+  {
+    number: "05",
+    title: "Watch anywhere",
+    text: "Open the course on desktop or mobile. After a day unlocks, you can rewatch it and download the workbook again.",
+  },
+  {
+    number: "06",
+    title: "A simple 5-day drip",
+    text: "Day 1 opens after you confirm your email. Each later day opens 24 hours after the last and also arrives in your inbox.",
+  },
+];
+
 const OUTCOMES = [
   {
-    title: "See where your energy goes",
+    title: "Spot hidden energy leaks",
     text: "You will audit your days in real time and notice the habits and distractions that quietly drain you.",
   },
   {
-    title: "Understand what keeps old patterns in place",
+    title: "See what keeps old patterns in place",
     text: "You will look honestly at the beliefs and stories that keep you stuck in draining obligations.",
   },
   {
-    title: "Choose what drives you",
+    title: "Focus on high-energy drivers",
     text: "You will name the work and the people that give you energy and start building your week around them.",
   },
   {
     title: "Leave with one clear commitment",
-    text: "By Day 5 you will turn a week of honest notes into a single commitment you can carry forward.",
+    text: "By Day 5 you will review the week, bring it into focus, and turn a week of honest notes into a single commitment you can carry forward.",
   },
 ];
 
@@ -85,9 +125,9 @@ export default function LandingPage() {
 
   return (
     <Layout>
-      {/* HERO: MasterClass split layout with Tony's studio portrait */}
+      {/* HERO: MasterClass split layout with the original course compass graphic */}
       <section className="dd-hero relative overflow-hidden border-b border-line">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-24 lg:pt-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-12 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20 lg:pt-20">
           <div className="relative z-10 max-w-2xl text-center lg:text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-blue">
               Free 5-Day Master Class
@@ -119,18 +159,29 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="dd-hero-portrait mx-auto w-full max-w-[420px] lg:max-w-none">
-            <div className="dd-portrait-frame aspect-[4/5] w-full">
+          <div className="mx-auto w-full max-w-[520px] lg:max-w-none">
+            <div className="dd-hero-art-card aspect-[5/4] w-full sm:aspect-[4/3]">
               <img
-                src="/images/tony-grebmeier-hero.webp"
-                alt="Tony Grebmeier, instructor of the Drainers and Drivers Master Class"
-                width={1100}
-                height={1319}
-                className="h-full w-full object-cover object-center"
+                src="/images/hero-compass-gold.webp"
+                alt="A brass compass on dark stone, the Drainers and Drivers course graphic"
+                width={1400}
+                height={1050}
+                className="h-full w-full object-cover object-[72%_48%]"
               />
             </div>
-            <p className="dd-hero-chip">With Tony Grebmeier</p>
           </div>
+        </div>
+      </section>
+
+      {/* COURSE AT A GLANCE */}
+      <section className="border-b border-line bg-sage py-8 sm:py-10" aria-label="Course at a glance">
+        <div className="mx-auto grid max-w-6xl gap-3 px-5 sm:grid-cols-2 lg:grid-cols-4">
+          {HIGHLIGHTS.map((item) => (
+            <div key={item.label} className="dd-highlight rounded-2xl px-4 py-4">
+              <p className="font-serif text-2xl leading-tight text-ink">{item.label}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -190,20 +241,43 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* WHAT YOU'LL WALK AWAY WITH */}
+      {/* FEATURES AND WHAT'S INCLUDED */}
+      <section className="border-b border-line bg-mist py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Features</p>
+          <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">What is included</h2>
+          <p className="mt-3 max-w-2xl text-base text-muted">
+            Everything in the class is built around the real 5-day course: short videos, the Drainers and Drivers framework, the workbook, and a course portal you can return to.
+          </p>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((item) => (
+              <article key={item.title} className="dd-feature-card rounded-2xl p-5">
+                <p className="font-serif text-2xl leading-none text-blue">{item.number}</p>
+                <h3 className="mt-3 font-serif text-2xl leading-tight text-ink">{item.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BENEFITS AND OUTCOMES */}
       <section className="border-b border-line bg-sage py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Why This Class</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Benefits</p>
           <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">What you will walk away with</h2>
-          <div className="mt-9 grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9">
+          <p className="mt-3 max-w-2xl text-base text-muted">
+            By Day 5, the class is designed to leave you with a clearer read on your energy and one commitment you can carry forward.
+          </p>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2">
             {OUTCOMES.map((item, index) => (
-              <div key={item.title} className="dd-day flex gap-4 rounded-2xl border border-transparent p-3">
+              <article key={item.title} className="dd-day flex gap-4 rounded-2xl border border-line bg-paper p-5">
                 <span className="font-serif text-2xl leading-none text-blue">0{index + 1}</span>
                 <div>
                   <h3 className="font-serif text-2xl leading-tight text-ink">{item.title}</h3>
                   <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
