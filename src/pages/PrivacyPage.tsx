@@ -43,6 +43,26 @@ export default function PrivacyPage() {
         Course records are stored with Supabase. Course emails are sent with Resend. These providers
         process data only as needed to run the course.
       </p>
+      <h2 className="font-serif text-3xl text-ink">Cookies and browser storage</h2>
+      <p>
+        This site does not set tracking or advertising cookies. It does not load third-party
+        analytics or advertising pixels.
+      </p>
+      <p>
+        We use your browser's local storage, under the key dd-a11y-settings, to remember the
+        accessibility preferences you choose, such as text size, contrast, and reduced motion. Those
+        preferences stay on your device.
+      </p>
+      <p>
+        After you sign in to the course, we set a strictly necessary session cookie so the course
+        can stay open for you. That cookie is used only to keep your signed-in session working. We
+        also keep a local copy of the lessons you mark complete, so your progress can still appear
+        if a save does not reach our servers.
+      </p>
+      <p>
+        You can clear cookies and local storage in your browser settings. Clearing the session
+        cookie will sign you out of the course.
+      </p>
       <h2 className="font-serif text-3xl text-ink">We do not sell personal data</h2>
       <p>
         TAEO, LLC does not sell your personal data. We do not share it for unrelated advertising.
