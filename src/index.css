@@ -438,40 +438,14 @@ textarea:autofill {
   object-fit: cover;
   object-position: 72% 48%;
 }
-.dd-highlight {
-  border: 1px solid #d5e3f4;
-  background: #ffffff;
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-}
-.dd-highlight:hover {
-  transform: translateY(-2px);
-  border-color: #c1d6ef;
-  box-shadow: 0 14px 28px -20px rgba(20, 32, 51, 0.28);
-}
-.dd-feature-card {
-  border: 1px solid #d5e3f4;
-  background: #ffffff;
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-}
-.dd-feature-card:hover {
-  transform: translateY(-3px);
-  border-color: #c1d6ef;
-  box-shadow: 0 16px 32px -22px rgba(20, 32, 51, 0.3);
-}
 @keyframes ddFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-7px); }
 }
 .dd-float-card { animation: ddFloat 7s ease-in-out infinite; }
-.dd-day { transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease; }
-.dd-day:hover {
-  transform: translateY(-3px);
-  border-color: #c1d6ef;
-  background: #eaf2fc;
-}
 @media (prefers-reduced-motion: reduce) {
   .dd-float-card { animation: none; }
-  .dd-hero-cta:hover, .dd-day:hover, .dd-highlight:hover, .dd-feature-card:hover { transform: none; }
+  .dd-hero-cta:hover { transform: none; }
 }
 
 /* ---------- MasterClass-style horizontal video carousel ---------- */

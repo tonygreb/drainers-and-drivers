@@ -183,10 +183,13 @@ export default function LandingPage() {
       </section>
 
       {/* COURSE AT A GLANCE */}
-      <section className="border-b border-line bg-sage py-8 sm:py-10" aria-label="Course at a glance">
-        <div className="mx-auto grid max-w-6xl gap-3 px-5 sm:grid-cols-2 lg:grid-cols-4">
-          {HIGHLIGHTS.map((item) => (
-            <div key={item.label} className="dd-highlight rounded-2xl px-4 py-4">
+      <section className="border-b border-line bg-sage" aria-label="Course at a glance">
+        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-5 px-5 py-6 sm:grid-cols-2 sm:py-7 lg:grid-cols-4 lg:gap-x-0">
+          {HIGHLIGHTS.map((item, index) => (
+            <div
+              key={item.label}
+              className={index > 0 ? "lg:border-l lg:border-line lg:pl-6" : "lg:pr-6"}
+            >
               <p className="font-serif text-2xl leading-tight text-ink">{item.label}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
             </div>
@@ -195,7 +198,7 @@ export default function LandingPage() {
       </section>
 
       {/* COURSE LESSONS CAROUSEL: all 10 videos */}
-      <section id="lessons" className="overflow-hidden border-b border-line bg-paper py-14 sm:py-20">
+      <section id="lessons" className="overflow-hidden border-b border-line bg-paper py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Course Lessons</p>
@@ -251,21 +254,21 @@ export default function LandingPage() {
       </section>
 
       {/* FEATURES AND WHAT'S INCLUDED */}
-      <section className="border-b border-line bg-mist py-14 sm:py-20">
+      <section className="border-b border-line bg-paper py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Features</p>
-          <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
+          <h2 className="mt-2 max-w-3xl font-serif text-4xl text-ink sm:text-5xl">
             Built for busy people who actually want to finish
           </h2>
           <p className="mt-3 max-w-2xl text-base text-muted">
             No two-hour lectures or fluff. Confirm your email, open Day 1 right away, and move through five days at a pace that fits real life.
           </p>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-16 sm:grid-cols-2">
             {FEATURES.map((item) => (
-              <article key={item.title} className="dd-feature-card rounded-2xl p-5">
-                <p className="font-serif text-2xl leading-none text-blue">{item.number}</p>
-                <h3 className="mt-3 font-serif text-2xl leading-tight text-ink">{item.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
+              <article key={item.title} className="border-t border-line py-7">
+                <p className="font-serif text-xl leading-none text-blue">{item.number}</p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">{item.title}</h3>
+                <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{item.text}</p>
               </article>
             ))}
           </div>
@@ -273,21 +276,19 @@ export default function LandingPage() {
       </section>
 
       {/* BENEFITS AND OUTCOMES */}
-      <section className="border-b border-line bg-sage py-14 sm:py-20">
+      <section className="border-b border-line bg-sage py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Benefits</p>
           <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">What changes in five days</h2>
           <p className="mt-3 max-w-2xl text-base text-muted">
             You don't need a brand-new life to feel lighter. You just need to see where your energy has been leaking.
           </p>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2">
+          <div className="mt-12 grid gap-x-16 sm:grid-cols-2">
             {OUTCOMES.map((item, index) => (
-              <article key={item.title} className="dd-day flex gap-4 rounded-2xl border border-line bg-paper p-5">
-                <span className="font-serif text-2xl leading-none text-blue">0{index + 1}</span>
-                <div>
-                  <h3 className="font-serif text-2xl leading-tight text-ink">{item.title}</h3>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{item.text}</p>
-                </div>
+              <article key={item.title} className="border-t border-line py-7">
+                <p className="font-serif text-xl leading-none text-blue">0{index + 1}</p>
+                <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">{item.title}</h3>
+                <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{item.text}</p>
               </article>
             ))}
           </div>
