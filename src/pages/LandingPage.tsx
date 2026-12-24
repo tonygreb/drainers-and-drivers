@@ -314,30 +314,18 @@ export default function LandingPage() {
           <div className="text-center sm:text-left">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Meet Your Instructor</p>
             <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Tony Grebmeier</h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:mx-0">
-              Tony Grebmeier spent ten years behind the mic in Northern California commercial radio before co-founding ShipOffers in 2001. Along the way, he has interviewed over 500 guests on his own podcast, appeared as a guest on more than 100 others, and put over 35,000 BeFulfilled Journals into hands worldwide. Radio taught him to listen closely and speak to one person at a time, and that is how he teaches this class: plain, honest, and built for real life.
-            </p>
-
-            <div className="mt-7 grid grid-cols-3 gap-4 border-y border-line py-5">
-              <div>
-                <p className="font-serif text-3xl text-ink sm:text-4xl">
-                  35,000<span className="text-blue">+</span>
-                </p>
-                <p className="mt-1 text-xs text-muted">BeFulfilled Journals Worldwide</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-ink sm:text-4xl">
-                  500<span className="text-blue">+</span>
-                </p>
-                <p className="mt-1 text-xs text-muted">Podcast Guests Interviewed</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl text-ink sm:text-4xl">
-                  100<span className="text-blue">+</span>
-                </p>
-                <p className="mt-1 text-xs text-muted">Podcast Guest Appearances</p>
-              </div>
+            <div className="mx-auto mt-4 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:mx-0">
+              <p>
+                Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into an 11x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
+              </p>
+              <p>
+                That is why he teaches. After years of coaching entrepreneurs, creating the BeFulfilled Journal, and sitting down with hundreds of guests on his podcast to talk honestly about what actually works in life and business, Tony shares the exact tools he uses himself. A decade in Northern California radio taught him to skip the fluff and speak to one person at a time, so everything in this class is plain, practical, and built to help you make real changes starting today.
+              </p>
             </div>
+
+            <p className="mx-auto mt-6 max-w-xl border-t border-line pt-4 text-xs leading-relaxed tracking-[0.02em] text-muted sm:mx-0 sm:text-sm">
+              Co-Founder &amp; Co-Chair, ShipOffers · Creator of the BeFulfilled Journal · Host of The Real Stories Behind Success
+            </p>
           </div>
         </div>
       </section>
