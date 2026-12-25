@@ -143,21 +143,21 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
       </button>
 
       <p className="mt-3 text-center text-xs text-muted">
-        Free 5-day class with the 2026 companion workbook included. Opt out in one click.{" "}
+        By enrolling, you confirm you are 13 or older and agree to our{" "}
         <Link
           to="/privacy#california"
           className="underline decoration-blue/60 underline-offset-2 hover:text-ink"
         >
-          CA Privacy
+          Privacy Policy
         </Link>{" "}
-        &amp;{" "}
+        and{" "}
         <Link
           to="/terms"
           className="underline decoration-blue/60 underline-offset-2 hover:text-ink"
         >
           Terms
         </Link>
-        .
+        . Free 5-day class with the 2026 companion workbook included. Opt out in one click.
       </p>
       {error ? <p className="mt-2.5 text-center text-sm text-blue">{error}</p> : null}
     </form>

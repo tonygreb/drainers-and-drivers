@@ -301,6 +301,7 @@ function layout(input: {
             <tr>
               <td style="padding:20px 32px 28px;border-top:1px solid #2A2824;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#C69C6D;">
                 Tony Grebmeier · Drainers and Drivers<br />
+                TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA<br />
                 ${escapeHtml(COPYRIGHT)}<br />
                 ${escapeHtml(EDUCATIONAL_DISCLAIMER)}<br /><br />
                 ${unsubRow}
@@ -322,6 +323,7 @@ function textFooter(unsubscribeUrl: string, siteUrl: string): string {
   return [
     "",
     "Tony Grebmeier · Drainers and Drivers",
+    "TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA",
     COPYRIGHT,
     EDUCATIONAL_DISCLAIMER,
     `How to Opt Out: ${siteUrl}/opt-out`,
