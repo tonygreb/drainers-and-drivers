@@ -4,13 +4,10 @@ import {
   safeTimeZone,
   unlockedDayFromEnrollment,
 } from "../../shared/course.js";
+import { nextDueDripSlot } from "../../shared/drip.js";
 import { hasBackendEnv } from "../_lib/env.js";
 import { json, methodNotAllowed, missingBackend } from "../_lib/http.js";
-import {
-  logKeysFor,
-  sendScheduledEmail,
-  type ScheduledEmailKey,
-} from "../_lib/send.js";
+import { logKeysFor, sendScheduledEmail } from "../_lib/send.js";
 import { getSupabase, isEmailSendable, type EnrollmentRow } from "../_lib/supabase.js";
 
 function authorized(request: Request): boolean {
@@ -21,20 +18,6 @@ function authorized(request: Request): boolean {
   const right = createHash("sha256").update("Bearer " + secret).digest();
   return timingSafeEqual(left, right);
 }
-
-type Slot = { key: ScheduledEmailKey; day: number; hour: number };
-
-/** Morning emails go out from 7:00 AM local, evening emails from 7:00 PM local. */
-const SCHEDULE: Slot[] = [
-  { key: "day1_evening", day: 1, hour: 19 },
-  { key: "day2_morning", day: 2, hour: 7 },
-  { key: "day2_evening", day: 2, hour: 19 },
-  { key: "day3_morning", day: 3, hour: 7 },
-  { key: "day3_evening", day: 3, hour: 19 },
-  { key: "day4_morning", day: 4, hour: 7 },
-  { key: "day4_evening", day: 4, hour: 19 },
-  { key: "day5_morning", day: 5, hour: 7 },
-];
 
 async function sentKeysFor(enrollmentId: string): Promise<Set<string> | null> {
   const { data, error } = await getSupabase()
@@ -95,13 +78,11 @@ export async function GET(request: Request): Promise<Response> {
       continue;
     }
 
-    // Send the earliest due email that has not been sent yet, and at most one
-    // email per student per hourly run so nothing arrives at the same instant.
-    const next = SCHEDULE.find(
-      (slot) =>
-        dayNum >= slot.day &&
-        (dayNum > slot.day || localHour >= slot.hour) &&
-        !logKeysFor(slot.key).some((key) => sentKeys.has(key)),
+    // Send the earliest due email for the current local day that has not been
+    // sent yet, and at most one email per student per hourly run so nothing
+    // arrives at the same instant. Past-day slots are not replayed.
+    const next = nextDueDripSlot(dayNum, localHour, (slotKey) =>
+      logKeysFor(slotKey).some((key) => sentKeys.has(key)),
     );
 
     if (!next) {
