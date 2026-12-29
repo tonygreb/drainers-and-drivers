@@ -63,9 +63,9 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
     dayNumber: 0,
     defaultSubject: "Confirm your email for Drainers and Drivers",
     defaultHeading: "Confirm your email",
-    defaultPreview: "One click to confirm your email and unlock Day 1.",
+    defaultPreview: "One click to confirm your email and start Day 1.",
     defaultBodyText: [
-      "Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email below to unlock Day 1 and your course workbook. This link expires in 24 hours.",
+      "Thanks for signing up for the Drainers and Drivers Master Class. Confirm your email below to start Day 1 and get your course workbook. This link expires in 24 hours.",
       "If you did not request this email, you can safely ignore this message or unsubscribe below.",
     ].join("\n\n"),
     buttonLabel: "Confirm Email",
@@ -251,6 +251,8 @@ function greeting(firstName: string): string {
   return name ? `Hi ${name},` : "Hi,";
 }
 
+const FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+
 function layout(input: {
   preview: string;
   heading: string;
@@ -261,46 +263,59 @@ function layout(input: {
 }): string {
   const optOutUrl = `${input.siteUrl}/opt-out`;
   const privacyUrl = `${input.siteUrl}/privacy`;
+  const linkStyle = "color:#57534E;text-decoration:underline;";
   const unsubRow =
     input.includeUnsubscribe !== false && input.unsubscribeUrl
-      ? `<a href="${escapeHtml(optOutUrl)}" style="color:#C69C6D;">How to Opt Out</a>
-                ·
-                <a href="${escapeHtml(privacyUrl)}" style="color:#C69C6D;">Privacy Policy</a>
-                ·
-                <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:#C69C6D;">Unsubscribe in one click</a>`
-      : `<a href="${escapeHtml(privacyUrl)}" style="color:#C69C6D;">Privacy Policy</a>`;
+      ? `<a href="${escapeHtml(optOutUrl)}" style="${linkStyle}">How to Opt Out</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${escapeHtml(privacyUrl)}" style="${linkStyle}">Privacy Policy</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${escapeHtml(input.unsubscribeUrl)}" style="${linkStyle}">Unsubscribe in one click</a>`
+      : `<a href="${escapeHtml(privacyUrl)}" style="${linkStyle}">Privacy Policy</a>`;
 
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
     <title>${escapeHtml(input.heading)}</title>
   </head>
-  <body style="margin:0;padding:0;background:#F6F2EA;color:#111110;font-family:Georgia,'Times New Roman',serif;">
+  <body style="margin:0;padding:0;background:#F5F5F4;color:#1F2937;font-family:${FONT_STACK};">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(input.preview)}</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F2EA;padding:32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F5F4" style="background:#F5F5F4;">
       <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#111110;border:1px solid #2A2824;">
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;border:1px solid #E7E5E4;border-radius:8px;">
             <tr>
-              <td style="padding:28px 32px 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#C69C6D;">
+              <td style="height:4px;line-height:4px;font-size:0;background:#C89B3C;border-radius:8px 8px 0 0;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="padding:26px 32px 0;font-family:${FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#1C1C20;">
                 Drainers and Drivers
               </td>
             </tr>
             <tr>
-              <td style="padding:8px 32px 24px;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.2;color:#F6F2EA;">
+              <td style="padding:18px 32px 0;">
+                <div style="height:1px;line-height:1px;font-size:0;background:#E7E5E4;">&nbsp;</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px 6px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#1C1C20;">
                 ${escapeHtml(input.heading)}
               </td>
             </tr>
             <tr>
-              <td style="padding:0 32px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.7;color:#EFE9DE;">
+              <td style="padding:10px 32px 32px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#1F2937;">
                 ${input.bodyHtml}
               </td>
             </tr>
+          </table>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
             <tr>
-              <td style="padding:20px 32px 28px;border-top:1px solid #2A2824;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#C69C6D;">
-                Tony Grebmeier · Drainers and Drivers<br />
+              <td align="center" style="padding:20px 24px 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#6B7280;">
+                Drainers and Drivers<br />
                 TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA<br />
                 ${escapeHtml(COPYRIGHT)}<br />
                 ${escapeHtml(EDUCATIONAL_DISCLAIMER)}<br /><br />
@@ -316,7 +331,7 @@ function layout(input: {
 }
 
 function button(href: string, label: string): string {
-  return `<p style="margin:22px 0;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#B88B58;color:#111110;text-decoration:none;padding:9px 18px;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.2;font-weight:600;white-space:nowrap;">${escapeHtml(label)}</a></p>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td bgcolor="#C89B3C" style="background:#C89B3C;border-radius:6px;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#C89B3C;color:#1C1C20;text-decoration:none;padding:10px 20px;border-radius:6px;font-family:${FONT_STACK};font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
 function textFooter(unsubscribeUrl: string, siteUrl: string): string {
