@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How long are the daily videos?",
     answer:
-      "The videos are short, so you can watch a lesson and still use the workbook the same day.",
+      "Lessons run about 1.5 to 4 minutes. The shortest is 1:26 and the longest is 4:07.",
   },
   {
     question: "Do I get the workbook PDF?",
