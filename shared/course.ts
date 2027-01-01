@@ -14,7 +14,9 @@ export const WORKBOOK_ASSET_PATH = "/api/assets/workbook";
 
 export const CONTACT_EMAIL = "info@tonygrebmeier.com";
 
-export const COPYRIGHT = "© 2026 TAEO, LLC. All rights reserved.";
+export function copyrightNotice(year = new Date().getFullYear()): string {
+  return `© ${year} TAEO, LLC. All rights reserved.`;
+}
 
 export const EDUCATIONAL_DISCLAIMER =
   "Educational Disclaimer: This course and workbook are provided by TAEO, LLC for educational and personal development purposes only and are not medical, mental health, legal, or financial advice.";

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { renderDayEmail } from "../emails/templates.ts";
+import { copyrightNotice } from "../shared/course.ts";
 import {
   journalBonusCodeFromEnrollment,
   journalBonusEnabled,
@@ -38,6 +39,19 @@ function enrollment(code?: string): EnrollmentRow {
     timezone: "America/Denver",
   };
 }
+
+describe("copyright year", () => {
+  it("uses the current year", () => {
+    const year = new Date().getFullYear();
+    expect(copyrightNotice()).toBe(`© ${year} TAEO, LLC. All rights reserved.`);
+    expect(renderDayEmail(1, {
+      firstName: "Alex",
+      courseUrl: "https://drainersanddrivers.com/course",
+      unsubscribeUrl: "https://drainersanddrivers.com/unsubscribe?token=abc",
+      siteUrl: "https://drainersanddrivers.com",
+    }).html).toContain(`© ${year} TAEO, LLC`);
+  });
+});
 
 describe("journal bonus gate", () => {
   it("defaults to off and ignores a stored code", () => {

@@ -107,7 +107,7 @@ export default function WelcomePage() {
           </div>
         )}
 
-        <div className="dd-welcome-grid mx-auto max-w-6xl px-5 py-12 sm:py-16">
+        <div className="dd-welcome-grid mx-auto max-w-6xl px-5 py-6 sm:py-16">
           <div className="dd-welcome-copy">
             <p className="dd-kicker">Drainers and Drivers</p>
             <h1 className="dd-welcome-title">You're in.</h1>
@@ -147,7 +147,7 @@ export default function WelcomePage() {
               )}
             </div>
 
-            <div className="mt-8 flex flex-col items-start gap-4">
+            <div className="dd-welcome-actions mt-8 flex flex-col items-start gap-4">
               <a href={offer.claimUrl} className="dd-btn dd-welcome-claim">
                 Claim My 50% Off
               </a>

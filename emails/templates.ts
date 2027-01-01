@@ -1,5 +1,5 @@
 import {
-  COPYRIGHT,
+  copyrightNotice,
   EDUCATIONAL_DISCLAIMER,
   WORKBOOK_TITLE,
 } from "../shared/course.js";
@@ -324,7 +324,7 @@ function layout(input: {
               <td align="center" style="padding:8px 24px 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#31425A;">
                 Drainers and Drivers<br />
                 TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA<br />
-                ${escapeHtml(COPYRIGHT)}<br />
+                ${escapeHtml(copyrightNotice())}<br />
                 ${escapeHtml(EDUCATIONAL_DISCLAIMER)}<br /><br />
                 ${unsubRow}
               </td>
@@ -346,7 +346,7 @@ function textFooter(unsubscribeUrl: string, siteUrl: string): string {
     "",
     "Tony Grebmeier · Drainers and Drivers",
     "TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA",
-    COPYRIGHT,
+    copyrightNotice(),
     EDUCATIONAL_DISCLAIMER,
     `How to Opt Out: ${siteUrl}/opt-out`,
     `Privacy Policy: ${siteUrl}/privacy`,

@@ -922,6 +922,21 @@ textarea:autofill {
   width: 100%;
   height: auto;
 }
+@media (max-width: 767px) {
+  .dd-welcome-title { font-size: 2.35rem; }
+  .dd-welcome-gift { margin-top: 10px; font-size: 1.02rem; }
+  .dd-welcome-price { margin-top: 10px; font-size: 1.7rem; }
+  .dd-welcome-shot-inline { margin-top: 12px; }
+  .dd-welcome-shot-inline img {
+    height: 132px;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .dd-welcome-copy .mt-4 { margin-top: 10px; }
+  .dd-welcome-code { margin-top: 12px; padding-top: 0; }
+  .dd-welcome-code-value { font-size: 1.35rem; }
+  .dd-welcome-actions { margin-top: 14px; gap: 10px; }
+}
 .dd-confetti {
   position: absolute;
   inset: 0;

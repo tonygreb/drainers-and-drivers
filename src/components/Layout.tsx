@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import AccessibilityWidget from "./AccessibilityWidget";
 import {
   AI_DISCLOSURE,
-  COPYRIGHT,
+  copyrightNotice,
   EDUCATIONAL_DISCLAIMER,
 } from "../../shared/course";
 
@@ -184,7 +184,7 @@ export default function Layout({
           </div>
 
           <div className="dd-ft-legal">
-            <span className="dd-ft-copy">{COPYRIGHT}</span>
+            <span className="dd-ft-copy">{copyrightNotice()}</span>
           </div>
         </div>
       </footer>
