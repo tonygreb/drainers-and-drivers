@@ -10,20 +10,20 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <div className="divide-y divide-line rounded-3xl border border-line bg-mist text-ink">
+    <div className="dd-faq text-ink">
       {items.map((item, index) => {
         const open = openIndex === index;
         const panelId = `faq-panel-${index}`;
         const buttonId = `faq-button-${index}`;
         return (
-          <div key={item.question}>
+          <div key={item.question} className="dd-faq-item">
             <h3>
               <button
                 id={buttonId}
                 type="button"
                 aria-expanded={open}
                 aria-controls={panelId}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:py-5"
+                className="flex w-full items-center justify-between gap-4 py-4 text-left sm:py-5"
                 onClick={() => setOpenIndex(open ? null : index)}
               >
                 <span className="font-medium">{item.question}</span>
@@ -37,7 +37,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="px-5 pb-5 text-muted"
+                className="pb-5 text-muted"
               >
                 {item.answer}
               </div>

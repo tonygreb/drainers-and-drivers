@@ -61,14 +61,14 @@ export default function UnsubscribePage() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
           Email preferences
         </p>
-        <h1 className="mt-3 font-serif text-5xl">Unsubscribe</h1>
+        <h1 className="mt-3 dd-heading text-5xl">Unsubscribe</h1>
 
         {status === "working" ? (
           <p className="mt-6 text-muted">Removing you from course emails...</p>
         ) : null}
 
         {status === "done" ? (
-          <div className="mt-6 rounded-3xl border hairline bg-sage p-6">
+          <div className="mt-6">
             <p className="text-lg">{message}</p>
             <Link to="/" className="mt-4 inline-flex text-sm text-blue">
               Return to Drainers and Drivers
@@ -80,7 +80,7 @@ export default function UnsubscribePage() {
         ) : null}
 
         {status === "idle" || status === "error" ? (
-          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-sage p-6">
+          <form onSubmit={onSubmit} className="mt-8">
             <p className="text-muted">
               Enter the email address you used for the course. We will remove it from all course
               emails.

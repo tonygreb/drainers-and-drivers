@@ -2,7 +2,7 @@
 
 Standalone 5-day Master Class site and email backend for [drainersanddrivers.com](https://drainersanddrivers.com), created by Tony Grebmeier.
 
-The frontend is React, Vite, TypeScript, and Tailwind CSS. The backend is Vercel Serverless Functions in `/api`. Course videos and the Drainers and Drivers Workbook (2026 Edition) live in the private Supabase Storage bucket `drainers-and-drivers`. The app stores object keys only. Signed URLs are issued by the server after a confirmed session is verified. Enrollment, drip state, unsubscribes, and suppression live in the existing Supabase tables.
+The frontend is React, Vite, TypeScript, and Tailwind CSS. The backend is Vercel Serverless Functions in `/api`. Course videos and the Drainers and Drivers Workbook live in the private Supabase Storage bucket `drainers-and-drivers`. The app stores object keys only. Signed URLs are issued by the server after a confirmed session is verified. Enrollment, drip state, unsubscribes, and suppression live in the existing Supabase tables.
 
 ## Local development
 

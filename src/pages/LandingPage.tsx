@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import EnrollForm from "../components/EnrollForm";
 import FaqAccordion from "../components/FaqAccordion";
+import HeroMedia from "../components/HeroMedia";
 import Layout from "../components/Layout";
 import LessonVideo from "../components/LessonVideo";
 import VideoCarousel, { type CarouselItem } from "../components/VideoCarousel";
@@ -10,15 +11,15 @@ import { FAQ_ITEMS } from "../lib/faq";
 import { VIDEO_CATALOG } from "../lib/videoCatalog";
 
 const HIGHLIGHTS = [
-  { label: "5 focused days", detail: "One morning lesson and one evening message each day." },
-  { label: "2 to 4 minutes", detail: "Short videos you can watch with your morning coffee." },
+  { label: "5 focused days", detail: "A short lesson each day, with evening messages on Days 1 through 4." },
+  { label: "Short videos", detail: "Watch a lesson, then take the idea into the rest of your day." },
   {
     label: "Go at your pace",
     detail: "Watch on desktop or mobile and revisit any day whenever you want.",
   },
   {
     label: "100% free",
-    detail: "All five days, evening notes, and the 2026 companion workbook included.",
+    detail: "All five days, evening notes, and the companion workbook included.",
   },
 ];
 
@@ -26,16 +27,16 @@ const FEATURES = [
   {
     number: "01",
     title: "Five short morning lessons",
-    text: "Each video runs 2 to 4 minutes, giving you one clear idea from Tony to carry into your day.",
+    text: "Each video gives you one clear idea from Tony to carry into your day.",
   },
   {
     number: "02",
     title: "Evening check-in messages",
-    text: "A short note arrives each evening to help you pause, notice what pulled your energy, and reset before tomorrow.",
+    text: "A short note arrives in the evening on Days 1 through 4 to help you pause, notice what pulled your energy, and reset before tomorrow.",
   },
   {
     number: "03",
-    title: "The 2026 companion workbook",
+    title: "The companion workbook",
     text: "Download the PDF workbook so you can put your drainers and drivers on paper instead of trying to keep them in your head.",
   },
   {
@@ -131,35 +132,30 @@ export default function LandingPage() {
 
   return (
     <Layout>
-      {/* HERO: MasterClass split layout with the original course compass graphic */}
-      <section className="dd-hero relative overflow-hidden border-b border-line">
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-12 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pb-20 lg:pt-20">
-          <div className="relative z-10 max-w-2xl text-center lg:text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-blue">
-              FREE 5-DAY MASTER CLASS
-            </p>
-            <h1 className="mt-4 font-serif text-[2.85rem] leading-[0.98] tracking-tight text-ink sm:text-6xl lg:text-[4.4rem]">
-              Spot what drains you. Choose what{" "}
-              <span className="dd-hero-accent italic">drives you.</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-[1.02rem] leading-relaxed text-muted sm:text-lg lg:mx-0">
-              Most busy weeks don't wipe you out because you did too much. They wipe you out because too many small habits are quietly pulling your energy in the wrong direction. Spend five short days with Tony Grebmeier to name what's draining you and build a daily rhythm that actually gives you energy back.
+      <section className="dd-hero">
+        <HeroMedia />
+        <div className="dd-hero-scrim" aria-hidden="true" />
+        <div className="relative mx-auto flex min-h-[inherit] max-w-6xl items-start px-5 pb-16 pt-12 sm:items-center sm:pb-20 sm:pt-16 lg:pt-20">
+          <div className="dd-hero-copy dd-reveal">
+            <p className="dd-kicker">Free 5-day Master Class with Tony Grebmeier</p>
+            <h1 className="dd-hero-title">Five days to reclaim your energy and focus</h1>
+            <p className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-muted sm:text-lg">
+              Some habits and commitments quietly drain you, and others fuel you. In five short days, learn to tell them apart and make more room for what drives you.
             </p>
 
-            <div className="mt-8 flex flex-col items-center lg:items-start">
+            <ul className="dd-hero-benefits">
+              <li>A short evening message to help you reset before tomorrow.</li>
+              <li>A companion workbook so you can get your drainers and drivers down on paper.</li>
+            </ul>
+
+            <div className="mt-8 flex flex-col items-start">
               {course ? (
-                <Link
-                  to="/course"
-                  className="dd-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
-                >
+                <Link to="/course" className="dd-btn w-full sm:w-auto">
                   Continue Your Class
                 </Link>
               ) : (
-                <a
-                  href="#enroll"
-                  className="dd-hero-cta inline-flex h-12 w-full items-center justify-center rounded-full bg-blue px-8 text-sm font-semibold tracking-[0.06em] text-white sm:w-auto"
-                >
-                  Start Free Today
+                <a href="#enroll" className="dd-btn w-full sm:w-auto">
+                  Start Day 1 Free
                 </a>
               )}
               <p className="mt-3 text-sm text-muted">
@@ -167,46 +163,29 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
-
-          <div className="mx-auto w-full max-w-[520px] lg:max-w-none">
-            <div className="dd-hero-art-card aspect-[5/4] w-full sm:aspect-[4/3]">
-              <img
-                src="/images/hero-compass-gold.webp"
-                alt="A brass compass on dark stone, the Drainers and Drivers course graphic"
-                width={1400}
-                height={1050}
-                className="h-full w-full object-cover object-[72%_48%]"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* COURSE AT A GLANCE */}
-      <section className="border-b border-line bg-sage" aria-label="Course at a glance">
-        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-5 px-5 py-6 sm:grid-cols-2 sm:py-7 lg:grid-cols-4 lg:gap-x-0">
-          {HIGHLIGHTS.map((item, index) => (
-            <div
-              key={item.label}
-              className={index > 0 ? "lg:border-l lg:border-line lg:pl-6" : "lg:pr-6"}
-            >
-              <p className="font-serif text-2xl leading-tight text-ink">{item.label}</p>
+      <section className="bg-mist" aria-label="Course at a glance">
+        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-5 px-5 py-8 sm:grid-cols-2 sm:py-10 lg:grid-cols-4">
+          {HIGHLIGHTS.map((item) => (
+            <div key={item.label}>
+              <p className="dd-heading text-lg leading-tight">{item.label}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">{item.detail}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* COURSE LESSONS CAROUSEL: all 10 videos */}
-      <section id="lessons" className="overflow-hidden border-b border-line bg-paper py-10 sm:py-14">
+      <section id="lessons" className="overflow-hidden bg-paper py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-5">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Course Lessons</p>
-            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Five days, one short lesson at a time</h2>
+            <p className="dd-kicker">Course Lessons</p>
+            <h2 className="dd-heading mt-2 text-3xl sm:text-4xl">Five days, one short lesson at a time</h2>
             <p className="mt-3 text-base text-muted">
               {course
                 ? "Swipe through the lessons and tap any open video to watch it here."
-                : "Each day has a morning lesson and an evening message from Tony. Most videos run about 2 to 4 minutes."}
+                : "Each day has a short lesson from Tony. Days 1 through 4 also include an evening message."}
             </p>
           </div>
 
@@ -217,7 +196,7 @@ export default function LandingPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
                     Day&nbsp;{watching.day} <span aria-hidden="true">·</span> {watching.label}
                   </p>
-                  <h3 className="mt-1 truncate font-serif text-2xl text-ink sm:text-3xl">{watching.title}</h3>
+                  <h3 className="dd-heading mt-1 truncate text-2xl sm:text-3xl">{watching.title}</h3>
                 </div>
                 <button
                   type="button"
@@ -248,16 +227,15 @@ export default function LandingPage() {
           </div>
 
           <p className="mt-5 text-sm text-muted">
-            The 2026 companion workbook is included. You can download it from your course after you confirm your email.
+            The companion workbook is included. You can download it from your course after you confirm your email.
           </p>
         </div>
       </section>
 
-      {/* FEATURES AND WHAT'S INCLUDED */}
-      <section className="border-b border-line bg-paper py-16 sm:py-24">
+      <section className="bg-mist py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Features</p>
-          <h2 className="mt-2 max-w-3xl font-serif text-4xl text-ink sm:text-5xl">
+          <p className="dd-kicker">Features</p>
+          <h2 className="dd-heading mt-2 max-w-3xl text-3xl sm:text-4xl">
             Built for busy people who actually want to finish
           </h2>
           <p className="mt-3 max-w-2xl text-base text-muted">
@@ -265,9 +243,9 @@ export default function LandingPage() {
           </p>
           <div className="mt-12 grid gap-x-16 sm:grid-cols-2">
             {FEATURES.map((item) => (
-              <article key={item.title} className="border-t border-line py-7">
-                <p className="font-serif text-xl leading-none text-blue">{item.number}</p>
-                <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">{item.title}</h3>
+              <article key={item.title} className="py-7">
+                <p className="text-sm font-semibold tracking-[0.16em] text-blue">{item.number}</p>
+                <h3 className="dd-heading mt-3 text-2xl leading-tight">{item.title}</h3>
                 <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{item.text}</p>
               </article>
             ))}
@@ -275,19 +253,18 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* BENEFITS AND OUTCOMES */}
-      <section className="border-b border-line bg-sage py-16 sm:py-24">
+      <section className="bg-paper py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Benefits</p>
-          <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">What changes in five days</h2>
+          <p className="dd-kicker">Benefits</p>
+          <h2 className="dd-heading mt-2 text-3xl sm:text-4xl">What changes in five days</h2>
           <p className="mt-3 max-w-2xl text-base text-muted">
             You don't need a brand-new life to feel lighter. You just need to see where your energy has been leaking.
           </p>
           <div className="mt-12 grid gap-x-16 sm:grid-cols-2">
             {OUTCOMES.map((item, index) => (
-              <article key={item.title} className="border-t border-line py-7">
-                <p className="font-serif text-xl leading-none text-blue">0{index + 1}</p>
-                <h3 className="mt-3 font-serif text-3xl leading-tight text-ink">{item.title}</h3>
+              <article key={item.title} className="py-7">
+                <p className="text-sm font-semibold tracking-[0.16em] text-blue">0{index + 1}</p>
+                <h3 className="dd-heading mt-3 text-2xl leading-tight">{item.title}</h3>
                 <p className="mt-2 max-w-md text-base leading-relaxed text-muted">{item.text}</p>
               </article>
             ))}
@@ -295,11 +272,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* MEET YOUR INSTRUCTOR */}
-      <section className="border-b border-line bg-paper py-14 sm:py-20">
+      <section className="bg-pale py-14 sm:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-8 px-5 sm:grid-cols-[0.8fr_1.2fr] sm:gap-10">
           <div className="mx-auto w-full max-w-[280px] sm:max-w-[340px]">
-            <div className="dd-portrait-frame aspect-[4/5] w-full">
+            <div className="dd-portrait aspect-[4/5] w-full">
               <img
                 src="/images/tony-grebmeier-portrait.webp"
                 alt="Tony Grebmeier portrait"
@@ -312,8 +288,8 @@ export default function LandingPage() {
           </div>
 
           <div className="text-center sm:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Meet Your Instructor</p>
-            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Tony Grebmeier</h2>
+            <p className="dd-kicker">Meet Your Instructor</p>
+            <h2 className="dd-heading mt-2 text-3xl sm:text-4xl">Tony Grebmeier</h2>
             <div className="mx-auto mt-4 max-w-xl space-y-4 text-base leading-relaxed text-muted sm:mx-0">
               <p>
                 Tony knows firsthand what it feels like to build a big life and still feel stretched thin. He started ShipOffers in his garage in 2001 while raising a young family and spent the next 25 years as CEO growing it into an 11x Inc. 5000 company. Along the way, he learned the hard way that being busy is not the same as being fulfilled, and that the wrong habits and commitments will quietly drain your energy if you do not protect it.
@@ -323,39 +299,32 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <p className="mx-auto mt-6 max-w-xl border-t border-line pt-4 text-xs leading-relaxed tracking-[0.02em] text-muted sm:mx-0 sm:text-sm">
-              Co-Founder &amp; Co-Chair, ShipOffers · Creator of the BeFulfilled Journal · Host of The Real Stories Behind Success
+            <p className="mx-auto mt-6 max-w-xl pt-4 text-xs leading-relaxed tracking-[0.02em] text-muted sm:mx-0 sm:text-sm">
+              Co-Founder and Co-Chair, ShipOffers · Creator of the BeFulfilled Journal · Host of The Real Stories Behind Success
             </p>
           </div>
         </div>
       </section>
 
-      {/* START FREE */}
-      <section id="enroll" className="scroll-mt-16 border-b border-line bg-mist py-14 sm:py-20">
+      <section id="enroll" className="scroll-mt-16 bg-paper py-14 sm:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-8 px-5 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="text-center lg:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue">Start Free</p>
-            <h2 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">
+            <p className="dd-kicker">Start Free</p>
+            <h2 className="dd-heading mt-2 text-3xl sm:text-4xl">
               {course ? "You are already enrolled." : "Five days to stop running on empty."}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-base text-muted lg:mx-0">
               {course
                 ? "Open your course to keep watching the lessons that are open for you."
-                : "Confirm your email to open Day 1 and download the 2026 companion workbook free."}
+                : "Confirm your email to open Day 1 and download the companion workbook free."}
             </p>
             {course ? (
-              <Link
-                to="/course"
-                className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-blue px-8 text-sm font-semibold tracking-[0.06em] text-white"
-              >
+              <Link to="/course" className="dd-btn mt-6">
                 Open Your Course
               </Link>
             ) : (
-              <a
-                href="#enroll-email"
-                className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-blue px-8 text-sm font-semibold tracking-[0.06em] text-white"
-              >
-                Start Free Today
+              <a href="#enroll-email" className="dd-btn mt-6">
+                Start Day 1 Free
               </a>
             )}
           </div>
@@ -363,11 +332,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="border-t border-line bg-paper py-14 text-ink sm:py-16">
+      <section className="bg-mist py-14 text-ink sm:py-16">
         <div className="mx-auto max-w-4xl px-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">FAQ</p>
-          <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">Quick answers before you start</h2>
+          <p className="dd-kicker">FAQ</p>
+          <h2 className="dd-heading mt-2 text-3xl sm:text-4xl">Quick answers before you start</h2>
           <div className="mt-7">
             <FaqAccordion items={FAQ_ITEMS} />
           </div>

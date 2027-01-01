@@ -32,16 +32,19 @@ export default function Layout({
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 text-ink backdrop-blur-md">
+      <header className="sticky top-0 z-40 bg-paper/92 text-ink backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link
-            to="/"
-            className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.22em]"
-          >
-            <span>Tony Grebmeier</span>
-            <span className="hidden text-blue sm:inline">·</span>
-            <span className="hidden font-normal text-muted sm:inline">
-              Drainers &amp; Drivers
+          <Link to="/" className="dd-brand" aria-label="BeFulfilled, Drainers and Drivers home">
+            <img
+              src="/images/bf-logo-dark.svg"
+              alt="BeFulfilled"
+              width={168}
+              height={27}
+              className="dd-brand-logo"
+            />
+            <span className="dd-brand-course">
+              <img src="/favicon.svg" alt="" width={28} height={28} className="dd-brand-icon" />
+              <span>Drainers and Drivers</span>
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm text-muted" aria-label="Primary">
@@ -75,14 +78,14 @@ export default function Layout({
                 {isHome ? (
                   <a
                     href="#enroll"
-                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
+                    className="dd-btn dd-btn-small"
                   >
                     Start Free
                   </a>
                 ) : (
                   <Link
                     to="/#enroll"
-                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
+                    className="dd-btn dd-btn-small"
                   >
                     Start Free
                   </Link>
@@ -93,12 +96,19 @@ export default function Layout({
         </div>
       </header>
       <main id="main">{children}</main>
-      <footer className="dd-footer border-t border-line text-ink">
+      <footer className="dd-footer text-ink">
         <div className="mx-auto max-w-6xl px-5">
           <div className="dd-ft-top">
-            <Link to="/" aria-label="Tony Grebmeier, Drainers and Drivers home" className="dd-ft-brand">
-              Tony Grebmeier
+            <Link to="/" aria-label="BeFulfilled, Drainers and Drivers home" className="dd-ft-brand">
+              <img
+                src="/images/bf-logo-dark.svg"
+                alt="BeFulfilled"
+                width={148}
+                height={24}
+                className="dd-brand-logo"
+              />
             </Link>
+            <p className="dd-ft-course">Drainers and Drivers, a free class from Tony Grebmeier</p>
           </div>
 
           <div className="dd-ft-cols">
@@ -109,10 +119,10 @@ export default function Layout({
               <Link to="/faq">FAQ</Link>
             </nav>
             <nav aria-label="Privacy and legal" className="dd-ft-col">
-              <p className="dd-ft-h">Privacy &amp; Legal</p>
+              <p className="dd-ft-h">Privacy and Legal</p>
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/privacy#california">California Privacy Rights</Link>
-              <Link to="/terms">Terms &amp; Disclaimer</Link>
+              <Link to="/terms">Terms and Disclaimer</Link>
               <Link to="/opt-out">How to Opt Out</Link>
               <Link to="/accessibility">Accessibility</Link>
             </nav>

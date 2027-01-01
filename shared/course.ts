@@ -4,7 +4,7 @@ export const WORKBOOK_OBJECT_KEY = "private/drainersanddrivers.pdf";
 
 export const WORKBOOK_DOWNLOAD_NAME = "drainersanddrivers.pdf";
 
-export const WORKBOOK_TITLE = "Drainers and Drivers Workbook (2026 Edition)";
+export const WORKBOOK_TITLE = "Drainers and Drivers Workbook";
 
 export const WORKBOOK_SUBTITLE = "Printable PDF workbook for all 5 days";
 

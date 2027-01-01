@@ -76,9 +76,9 @@ type OverviewData = {
 type TabKey = "subscribers" | "templates" | "compliance";
 
 function formatDate(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "n/a";
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "n/a";
   return d.toLocaleString(undefined, {
     month: "short",
     day: "numeric",
@@ -384,7 +384,7 @@ export default function AdminPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
               Drainers and Drivers Admin
             </p>
-            <h1 className="mt-2 font-serif text-3xl text-ink">Sign in to manage the class</h1>
+            <h1 className="mt-2 dd-heading text-3xl text-ink">Sign in to manage the class</h1>
             <p className="mt-2 text-sm text-muted">
               Send a one-time login link straight to your admin inbox, or sign in with your admin password.
             </p>
@@ -455,7 +455,7 @@ export default function AdminPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
                   Drainers and Drivers Admin
                 </p>
-                <h1 className="mt-1 font-serif text-4xl text-ink">Course Manager</h1>
+                <h1 className="mt-1 dd-heading text-4xl text-ink">Course Manager</h1>
                 <p className="mt-1 text-sm text-muted">
                   Manage subscribers, customize the 11-email sequence, and review compliance logs.
                 </p>
@@ -498,7 +498,7 @@ export default function AdminPage() {
                   <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                     {stat.label}
                   </p>
-                  <p className="mt-2 font-serif text-3xl text-ink">{stat.value}</p>
+                  <p className="mt-2 dd-heading text-3xl text-ink">{stat.value}</p>
                 </div>
               ))}
             </div>
@@ -687,7 +687,7 @@ export default function AdminPage() {
                           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue">
                             {String(index + 1).padStart(2, "0")} · {t.schedule}
                           </p>
-                          <h2 className="mt-0.5 font-serif text-2xl text-ink">{t.label}</h2>
+                          <h2 className="mt-0.5 dd-heading text-2xl text-ink">{t.label}</h2>
                         </div>
                         <span className="text-xs text-muted">
                           {t.customized
@@ -790,7 +790,7 @@ export default function AdminPage() {
                   {/* Unsubscribed */}
                   <div className="rounded-2xl border border-line bg-mist p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-serif text-2xl text-ink">
+                      <h2 className="dd-heading text-2xl text-ink">
                         Unsubscribed ({data.unsubscribed.length})
                       </h2>
                       <button
@@ -812,7 +812,7 @@ export default function AdminPage() {
                           >
                             <p className="font-medium text-ink">{u.email}</p>
                             <p className="text-xs text-muted">
-                              {u.reason || "unsubscribed"} · {u.source || "—"} ·{" "}
+                              {u.reason || "unsubscribed"} · {u.source || "n/a"} ·{" "}
                               {formatDate(u.unsubscribed_at)}
                             </p>
                           </li>
@@ -824,7 +824,7 @@ export default function AdminPage() {
                   {/* Suppressed */}
                   <div className="rounded-2xl border border-line bg-mist p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-serif text-2xl text-ink">
+                      <h2 className="dd-heading text-2xl text-ink">
                         Suppressed ({data.suppressed.length})
                       </h2>
                       <button
@@ -846,7 +846,7 @@ export default function AdminPage() {
                           >
                             <p className="font-medium text-ink">{s.email}</p>
                             <p className="text-xs text-muted">
-                              {s.reason || "suppressed"} · {s.event_type || "—"} ·{" "}
+                              {s.reason || "suppressed"} · {s.event_type || "n/a"} ·{" "}
                               {formatDate(s.suppressed_at)}
                             </p>
                           </li>
@@ -858,7 +858,7 @@ export default function AdminPage() {
 
                 {/* Delivery Log */}
                 <div className="rounded-2xl border border-line bg-mist p-5">
-                  <h2 className="font-serif text-2xl text-ink">
+                  <h2 className="dd-heading text-2xl text-ink">
                     Recent Delivery Log (Last {data.emailLog.length})
                   </h2>
                   {data.emailLog.length === 0 ? (
@@ -883,9 +883,9 @@ export default function AdminPage() {
                               </td>
                               <td className="py-2.5 pr-4 font-medium text-ink">{row.email}</td>
                               <td className="whitespace-nowrap py-2.5 pr-4 text-blue">
-                                {row.template_key || `day ${row.day_number ?? "—"}`}
+                                {row.template_key || `day ${row.day_number ?? "n/a"}`}
                               </td>
-                              <td className="py-2.5 pr-4">{row.subject || "—"}</td>
+                              <td className="py-2.5 pr-4">{row.subject || "n/a"}</td>
                               <td className="whitespace-nowrap py-2.5">
                                 {row.status === "sent" ? (
                                   <span className="text-muted">Sent</span>

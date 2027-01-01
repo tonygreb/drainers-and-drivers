@@ -251,7 +251,7 @@ function greeting(firstName: string): string {
   return name ? `Hi ${name},` : "Hi,";
 }
 
-const FONT_STACK = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const FONT_STACK = "Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
 function layout(input: {
   preview: string;
@@ -263,7 +263,8 @@ function layout(input: {
 }): string {
   const optOutUrl = `${input.siteUrl}/opt-out`;
   const privacyUrl = `${input.siteUrl}/privacy`;
-  const linkStyle = "color:#57534E;text-decoration:underline;";
+  const logoUrl = `${input.siteUrl}/images/bf-logo-dark.png`;
+  const linkStyle = "color:#376CBE;text-decoration:underline;";
   const unsubRow =
     input.includeUnsubscribe !== false && input.unsubscribeUrl
       ? `<a href="${escapeHtml(optOutUrl)}" style="${linkStyle}">How to Opt Out</a>
@@ -282,39 +283,36 @@ function layout(input: {
     <meta name="supported-color-schemes" content="light" />
     <title>${escapeHtml(input.heading)}</title>
   </head>
-  <body style="margin:0;padding:0;background:#F5F5F4;color:#1F2937;font-family:${FONT_STACK};">
+  <body style="margin:0;padding:0;background:#FFFFFF;color:#142033;font-family:${FONT_STACK};">
     <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(input.preview)}</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F5F5F4" style="background:#F5F5F4;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background:#FFFFFF;">
       <tr>
-        <td align="center" style="padding:32px 12px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;border:1px solid #E7E5E4;border-radius:8px;">
+        <td align="center" style="padding:36px 16px 20px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="max-width:600px;background:#FFFFFF;">
             <tr>
-              <td style="height:4px;line-height:4px;font-size:0;background:#C89B3C;border-radius:8px 8px 0 0;">&nbsp;</td>
+              <td align="center" style="padding:0 24px 18px;">
+                <img src="${escapeHtml(logoUrl)}" alt="BeFulfilled" width="168" height="34" style="display:block;width:168px;height:auto;border:0;" />
+              </td>
             </tr>
             <tr>
-              <td style="padding:26px 32px 0;font-family:${FONT_STACK};font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#1C1C20;">
+              <td align="center" style="padding:0 24px 8px;font-family:${FONT_STACK};font-size:12px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#376CBE;">
                 Drainers and Drivers
               </td>
             </tr>
             <tr>
-              <td style="padding:18px 32px 0;">
-                <div style="height:1px;line-height:1px;font-size:0;background:#E7E5E4;">&nbsp;</div>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:24px 32px 6px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#1C1C20;">
+              <td align="center" style="padding:10px 24px 8px;font-family:${FONT_STACK};font-size:28px;line-height:1.25;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#142033;">
                 ${escapeHtml(input.heading)}
               </td>
             </tr>
             <tr>
-              <td style="padding:10px 32px 32px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#1F2937;">
+              <td style="padding:12px 24px 28px;font-family:${FONT_STACK};font-size:16px;line-height:1.7;color:#31425A;">
                 ${input.bodyHtml}
               </td>
             </tr>
           </table>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
             <tr>
-              <td align="center" style="padding:20px 24px 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#6B7280;">
+              <td align="center" style="padding:8px 24px 8px;font-family:${FONT_STACK};font-size:12px;line-height:1.7;color:#31425A;">
                 Drainers and Drivers<br />
                 TAEO, LLC, 8668 Concord Center Drive, Englewood, CO 80012, USA<br />
                 ${escapeHtml(COPYRIGHT)}<br />
@@ -331,7 +329,7 @@ function layout(input: {
 }
 
 function button(href: string, label: string): string {
-  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;"><tr><td bgcolor="#C89B3C" style="background:#C89B3C;border-radius:6px;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#C89B3C;color:#1C1C20;text-decoration:none;padding:10px 20px;border-radius:6px;font-family:${FONT_STACK};font-size:14px;line-height:1.2;font-weight:700;white-space:nowrap;">${escapeHtml(label)}</a></td></tr></table>`;
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:24px auto;"><tr><td bgcolor="#376CBE" style="background:#376CBE;border-radius:999px;"><a href="${escapeHtml(href)}" style="display:inline-block;background:#376CBE;color:#FFFFFF;text-decoration:none;padding:12px 24px;border-radius:999px;font-family:${FONT_STACK};font-size:13px;line-height:1.2;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap;">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
 function textFooter(unsubscribeUrl: string, siteUrl: string): string {

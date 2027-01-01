@@ -27,14 +27,14 @@ export default function OptOutPage() {
     <Layout>
       <div className="mx-auto max-w-3xl px-5 py-14">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">Email</p>
-        <h1 className="mt-3 font-serif text-5xl">How to Opt Out</h1>
+        <h1 className="mt-3 dd-heading text-5xl">How to Opt Out</h1>
         <div className="mt-8 space-y-5 text-[1.05rem] leading-7 text-muted">
           <p>
             When you enroll, you first receive a confirmation email. After you confirm, you receive
             5 daily course lesson emails, one each day. If you later opt in, you may also receive
             occasional future updates from Tony Grebmeier.
           </p>
-          <h2 className="font-serif text-3xl text-ink">Ways to opt out</h2>
+          <h2 className="dd-heading text-3xl text-ink">Ways to opt out</h2>
           <ol className="list-decimal space-y-3 pl-5">
             <li>Use the one-click unsubscribe link in the footer of every course email.</li>
             <li>
@@ -46,14 +46,14 @@ export default function OptOutPage() {
         </div>
 
         {status === "done" ? (
-          <div className="mt-8 rounded-3xl border hairline bg-sage p-6">
+          <div className="mt-8 bg-pale px-0 py-2">
             <p className="text-lg text-ink">{message}</p>
             <Link to="/" className="mt-4 inline-flex text-sm text-blue">
               Return to Drainers and Drivers
             </Link>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-8 rounded-3xl border hairline bg-sage p-6">
+          <form onSubmit={onSubmit} className="mt-8">
             <label className="block text-sm text-ink" htmlFor="opt-out-email">
               Email address
               <input

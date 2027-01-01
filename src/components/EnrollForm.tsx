@@ -47,11 +47,11 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
 
   if (confirmedEmail) {
     return (
-      <div className="w-full rounded-2xl border border-line bg-paper p-6 text-ink shadow-[0_24px_70px_-36px_rgba(20,32,51,0.35)]">
+      <div className="w-full bg-paper p-1 text-ink">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
           Check your inbox
         </p>
-        <h3 className="mt-2 font-serif text-3xl text-ink">Confirm your email to open Day 1.</h3>
+        <h3 className="dd-heading mt-2 text-2xl text-ink">Confirm your email to open Day 1.</h3>
         <p className="mt-2 text-sm text-muted">
           {message} Sent to <span className="text-ink">{confirmedEmail}</span>.
         </p>
@@ -77,7 +77,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="relative w-full rounded-2xl border border-line bg-paper p-5 shadow-[0_24px_70px_-36px_rgba(20,32,51,0.35)] sm:p-6"
+      className="relative w-full bg-paper p-0"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
@@ -157,7 +157,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         >
           Terms
         </Link>
-        . Free 5-day class with the 2026 companion workbook included. Opt out in one click.
+        . Free 5-day class with the companion workbook included. Opt out in one click.
       </p>
       {error ? <p className="mt-2.5 text-center text-sm text-blue">{error}</p> : null}
     </form>

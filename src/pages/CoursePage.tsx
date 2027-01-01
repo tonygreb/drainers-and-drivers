@@ -193,7 +193,7 @@ export default function CoursePage() {
     >
       <div className="mx-auto max-w-5xl overflow-hidden px-5 py-8 sm:py-12">
         {preview ? (
-          <p className="mb-6 rounded-2xl border hairline bg-mist border-line px-4 py-3 text-sm text-muted">
+          <p className="mb-6 bg-mist px-4 py-3 text-sm text-muted">
             Preview mode. This demo does not load real enrollment data or protected course files.
           </p>
         ) : null}
@@ -209,7 +209,7 @@ export default function CoursePage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
                   Drainers and Drivers
                 </p>
-                <h1 className="mt-2 font-serif text-4xl sm:text-5xl">
+                <h1 className="mt-2 dd-heading text-4xl sm:text-5xl">
                   {course.firstName ? "Welcome, " + course.firstName + "." : "Welcome."}
                 </h1>
                 <p className="mt-2 text-base text-muted">
@@ -243,7 +243,7 @@ export default function CoursePage() {
                     Day&nbsp;{active.day} <span aria-hidden="true">·</span> {active.label}
                     {active.duration ? <span className="text-muted"> <span aria-hidden="true">·</span> {active.duration}</span> : null}
                   </p>
-                  <h2 className="mt-1 font-serif text-3xl leading-tight text-ink sm:text-4xl">{active.title}</h2>
+                  <h2 className="mt-1 dd-heading text-3xl leading-tight text-ink sm:text-4xl">{active.title}</h2>
                 </div>
               </div>
 
@@ -308,7 +308,7 @@ export default function CoursePage() {
 
             {/* ALL 10 VIDEOS IN ONE CAROUSEL */}
             <section className="mt-10" aria-label="All course videos">
-              <h2 className="mb-3 font-serif text-2xl text-ink sm:text-3xl">All lessons</h2>
+              <h2 className="mb-3 dd-heading text-2xl text-ink sm:text-3xl">All lessons</h2>
               <VideoCarousel items={items} activeId={active.id} onSelect={selectLesson} ariaLabel="All 10 course videos" />
             </section>
 
