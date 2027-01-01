@@ -13,6 +13,10 @@ import {
 } from "../../emails/templates.js";
 import { getFromEmail, getSiteUrl } from "./env.js";
 import {
+  journalBonusCodeFromEnrollment,
+  journalClaimUrl,
+} from "./journal-bonus.js";
+import {
   getSupabase,
   isEmailSendable,
   isEmailSuppressed,
@@ -135,6 +139,7 @@ export async function sendDayEmail(
   };
   const override = await getTemplateOverride(keyMap[day] ?? "day5_morning");
   const links = courseLinks(enrollment);
+  const journalBonusCode = day === 1 ? journalBonusCodeFromEnrollment(enrollment) : null;
   const rendered = renderDayEmail(
     day,
     {
@@ -142,6 +147,8 @@ export async function sendDayEmail(
       courseUrl: links.courseUrl,
       unsubscribeUrl: links.unsubscribeUrl,
       siteUrl: links.siteUrl,
+      journalBonusCode,
+      journalClaimUrl: journalClaimUrl(journalBonusCode),
     },
     override,
   );
@@ -260,11 +267,14 @@ export async function sendScheduledEmail(
 
   const override = await getTemplateOverride(key);
   const links = courseLinks(enrollment);
+  const journalBonusCode = key === "day1_welcome" ? journalBonusCodeFromEnrollment(enrollment) : null;
   const input = {
     firstName: enrollment.first_name ?? "",
     courseUrl: links.courseUrl,
     unsubscribeUrl: links.unsubscribeUrl,
     siteUrl: links.siteUrl,
+    journalBonusCode,
+    journalClaimUrl: journalClaimUrl(journalBonusCode),
   };
   const day = scheduledEmailDay(key);
   const rendered =

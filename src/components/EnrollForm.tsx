@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { enroll } from "../lib/api";
+import { saveWelcomeOffer } from "../pages/WelcomePage";
 import { readUtmParams } from "../lib/utm";
 import { detectTimeZone } from "../lib/timezones";
 import TimeZoneSelect from "./TimeZoneSelect";
@@ -16,8 +17,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   const [timezone, setTimezone] = useState(() => detectTimeZone());
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [confirmedEmail, setConfirmedEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const navigate = useNavigate();
 
   async function submitEnrollment() {
     setError("");
@@ -31,8 +31,14 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         timezone,
         ...utm,
       });
-      setConfirmedEmail(result.email || email.trim());
-      setMessage(result.message);
+      saveWelcomeOffer({
+        email: result.email || email.trim(),
+        message: result.message,
+        code: result.journalBonusCode,
+        claimUrl: result.journalClaimUrl,
+        preview: false,
+      });
+      navigate("/welcome");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not start the class.");
     } finally {
@@ -43,31 +49,6 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     await submitEnrollment();
-  }
-
-  if (confirmedEmail) {
-    return (
-      <div className="w-full bg-paper p-1 text-ink">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue">
-          Check your inbox
-        </p>
-        <h3 className="dd-heading mt-2 text-2xl text-ink">Confirm your email to open Day 1.</h3>
-        <p className="mt-2 text-sm text-muted">
-          {message} Sent to <span className="text-ink">{confirmedEmail}</span>.
-        </p>
-        <button
-          type="button"
-          disabled={pending}
-          onClick={() => {
-            void submitEnrollment();
-          }}
-          className="mt-4 h-11 w-full rounded-full bg-blue px-5 text-sm font-semibold text-white transition hover:bg-blue-2 disabled:opacity-70"
-        >
-          {pending ? "Sending..." : "Resend confirmation email"}
-        </button>
-        {error ? <p className="mt-3 text-sm text-blue">{error}</p> : null}
-      </div>
-    );
   }
 
   const firstId = idPrefix + "-first-name";

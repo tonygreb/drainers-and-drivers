@@ -15,6 +15,11 @@ import {
   readJson,
 } from "./_lib/http.js";
 import { issueAccessToken } from "./_lib/issue-token.js";
+import {
+  ensureJournalBonusCode,
+  journalBonusCodeFromEnrollment,
+  journalClaimUrl,
+} from "./_lib/journal-bonus.js";
 import { checkPublicFormLimits, recentlySent } from "./_lib/rate-limit.js";
 import { sendConfirmEmail, sendSignInEmail } from "./_lib/send.js";
 import { getSupabase, isEmailSendable, isEmailSuppressed, type EnrollmentRow } from "./_lib/supabase.js";
@@ -39,12 +44,15 @@ function asOptionalString(value: unknown, max = 120): string | null {
   return trimmed.slice(0, max);
 }
 
-function inboxResponse(email: string): Response {
+function inboxResponse(email: string, enrollment?: EnrollmentRow | null): Response {
+  const code = enrollment ? journalBonusCodeFromEnrollment(enrollment) : null;
   return json({
     ok: true,
     needsConfirmation: true,
     email,
     message: CHECK_INBOX,
+    journalBonusCode: code,
+    journalClaimUrl: journalClaimUrl(code),
   });
 }
 
@@ -157,8 +165,10 @@ export async function POST(request: Request): Promise<Response> {
     }
   }
 
+  enrollment = await ensureJournalBonusCode(enrollment);
+
   if (recentlySent(enrollment.metadata?.lastAccessEmailSentAt, 60_000)) {
-    return inboxResponse(email);
+    return inboxResponse(email, enrollment);
   }
 
   // An address that previously unsubscribed and is already confirmed gets a
@@ -182,7 +192,7 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: "Could not send the confirmation email. Please try again." }, 500);
   }
 
-  return inboxResponse(email);
+  return inboxResponse(email, enrollment);
 }
 
 export function GET(): Response {

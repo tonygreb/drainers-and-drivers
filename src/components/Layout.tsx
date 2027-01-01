@@ -50,6 +50,31 @@ export default function Layout({
           <nav className="flex items-center gap-4 text-sm text-muted" aria-label="Primary">
             {courseSignedIn ? (
               <>
+                <button
+                  type="button"
+                  className="dd-a11y-header"
+                  aria-label="Accessibility options"
+                  onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="4.2" r="2.1" fill="currentColor" />
+                    <path
+                      d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                    <path
+                      d="M12 9.6v4.2m0 0-3 6.4m3-6.4 3 6.4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </button>
                 <Link
                   to="/course"
                   aria-current="page"
@@ -75,6 +100,31 @@ export default function Layout({
                 <Link to="/faq" className="hover:text-ink">
                   FAQ
                 </Link>
+                <button
+                  type="button"
+                  className="dd-a11y-header"
+                  aria-label="Accessibility options"
+                  onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="4.2" r="2.1" fill="currentColor" />
+                    <path
+                      d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                    <path
+                      d="M12 9.6v4.2m0 0-3 6.4m3-6.4 3 6.4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </button>
                 {isHome ? (
                   <a
                     href="#enroll"

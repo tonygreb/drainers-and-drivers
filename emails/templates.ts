@@ -9,7 +9,16 @@ export type DayEmailInput = {
   courseUrl: string;
   unsubscribeUrl: string;
   siteUrl: string;
+  journalBonusCode?: string | null;
+  journalClaimUrl?: string | null;
 };
+
+const JOURNAL_STORE_URL = "https://www.befulfilledjournal.com";
+const JOURNAL_CODE_PLACEHOLDER = "YOUR CODE";
+const WELCOME_GIFT_HEADING = "Your welcome gift: 50% off the BeFulfilled Journal";
+const WELCOME_GIFT_BODY =
+  "Thanks for joining Drainers and Drivers. Here's a gift from me. Use the code below to get the BeFulfilled Journal for $15, half off the usual $30. It's 200 pages built to carry you through 90 days of planning your day, closing your day, and writing down what you're grateful for.";
+const WELCOME_GIFT_SIGNOFF = "Glad you're here. Tony";
 
 export type EmailTemplateOverride = {
   subject: string;
@@ -358,6 +367,36 @@ function paragraphToHtml(paragraph: string): string {
   return `<p style="margin:0 0 16px;">${escaped}</p>`;
 }
 
+function welcomeGift(input: DayEmailInput): {
+  code: string;
+  claimUrl: string;
+  html: string;
+  text: string[];
+} {
+  const issued = input.journalBonusCode?.trim() || "";
+  const code = issued || JOURNAL_CODE_PLACEHOLDER;
+  const claimUrl = input.journalClaimUrl?.trim() || JOURNAL_STORE_URL;
+  const html = [
+    `<p style="margin:28px 0 8px;font-family:${FONT_STACK};font-size:18px;line-height:1.35;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#142033;">${escapeHtml(WELCOME_GIFT_HEADING)}</p>`,
+    `<p style="margin:0 0 16px;">${escapeHtml(WELCOME_GIFT_BODY)}</p>`,
+    `<p style="margin:8px 0 16px;font-size:22px;line-height:1.4;font-weight:600;letter-spacing:0.08em;color:#376CBE;">${escapeHtml(code)}</p>`,
+    button(claimUrl, "Claim My 50% Off"),
+    `<p style="margin:20px 0 0;">${escapeHtml(WELCOME_GIFT_SIGNOFF)}</p>`,
+  ].join("\n");
+  const text = [
+    WELCOME_GIFT_HEADING,
+    "",
+    WELCOME_GIFT_BODY,
+    "",
+    code,
+    "",
+    `Claim My 50% Off: ${claimUrl}`,
+    "",
+    WELCOME_GIFT_SIGNOFF,
+  ];
+  return { code, claimUrl, html, text };
+}
+
 export function renderTemplateByKey(
   key: EmailTemplateKey,
   input: DayEmailInput & { actionUrl?: string },
@@ -373,11 +412,12 @@ export function renderTemplateByKey(
   const paragraphs = splitParagraphs(bodyText);
   const hello = greeting(input.firstName);
   const ctaUrl = input.actionUrl || input.courseUrl;
+  const gift = key === "day1_welcome" ? welcomeGift(input) : null;
   const bodyHtml = [
     `<p style="margin:0 0 16px;">${escapeHtml(hello)}</p>`,
     ...paragraphs.map(paragraphToHtml),
     button(ctaUrl, def.buttonLabel),
-    `<p style="margin:20px 0 0;">Tony</p>`,
+    gift ? gift.html : `<p style="margin:20px 0 0;">Tony</p>`,
   ].join("\n");
 
   const html = layout({
@@ -394,7 +434,7 @@ export function renderTemplateByKey(
     ...paragraphs.flatMap((p) => [p, ""]),
     `${def.buttonLabel}: ${ctaUrl}`,
     "",
-    "Tony",
+    ...(gift ? gift.text : ["Tony"]),
     textFooter(input.unsubscribeUrl, input.siteUrl),
   ].join("\n");
 

@@ -16,7 +16,12 @@ export async function enroll(payload: {
   utmMedium: string | null;
   utmCampaign: string | null;
   timezone?: string;
-}): Promise<{ email: string; message: string }> {
+}): Promise<{
+  email: string;
+  message: string;
+  journalBonusCode: string | null;
+  journalClaimUrl: string;
+}> {
   const response = await fetch("/api/enroll", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -27,6 +32,8 @@ export async function enroll(payload: {
     message?: string;
     error?: string;
     needsConfirmation?: boolean;
+    journalBonusCode?: string | null;
+    journalClaimUrl?: string;
   };
   if (!response.ok || !data.needsConfirmation) {
     throw new Error(data.error || "Could not start the course. Please try again.");
@@ -34,6 +41,14 @@ export async function enroll(payload: {
   return {
     email: data.email || payload.email,
     message: data.message || "Check your inbox to confirm your email.",
+    journalBonusCode:
+      typeof data.journalBonusCode === "string" && data.journalBonusCode.trim()
+        ? data.journalBonusCode.trim()
+        : null,
+    journalClaimUrl:
+      typeof data.journalClaimUrl === "string" && data.journalClaimUrl
+        ? data.journalClaimUrl
+        : "https://www.befulfilledjournal.com",
   };
 }
 

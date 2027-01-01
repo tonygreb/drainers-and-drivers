@@ -42,12 +42,18 @@ npm run preview
 | `RESEND_FROM_EMAIL` | From address. Default: `Tony Grebmeier <drainers@tonygrebmeier.com>` |
 | `RESEND_WEBHOOK_SECRET` | Svix signing secret for `/api/webhooks/resend` |
 | `CRON_SECRET` | Bearer token for `/api/cron/drip` |
+| `JOURNAL_BONUS_ENABLED` | Journal gift codes. Default off. While off, no real code is issued. |
+| `SHOPIFY_STORE_DOMAIN` | Shopify store domain, used only when the journal gift flag is on |
+| `SHOPIFY_ADMIN_ACCESS_TOKEN` | Shopify Admin token for creating a single-use 50% code |
+| `SHOPIFY_JOURNAL_PRODUCT_ID` | Product id for one BeFulfilled Journal |
+| `SHOPIFY_API_VERSION` | Shopify Admin API version. Default: `2024-10` |
+| `JOURNAL_BONUS_CODE` | Optional shared fallback code, used only when the flag is on and Shopify credentials are absent |
 
 `RESEND_FROM_EMAIL` must use a domain verified in Resend.
 
 ## Double opt-in
 
-`POST /api/enroll` validates the email, checks a honeypot field and a simple rate limit, checks `is_email_sendable(email)`, and stores an unconfirmed enrollment. It sends a confirmation email from `drainers@tonygrebmeier.com` and does not open the course or send Day 1.
+`POST /api/enroll` validates the email, checks a honeypot field and a simple rate limit, checks `is_email_sendable(email)`, and stores an unconfirmed enrollment. It sends a confirmation email from `drainers@tonygrebmeier.com` and does not open the course or send Day 1. After a successful signup, the site shows the welcome gift screen. The public homepage does not show that offer. `/welcome?preview=1` shows the screen without a backend and without issuing a code.
 
 `GET /api/confirm?token=...` verifies the SHA-256 token hash and 24-hour expiry, sets `email_confirmed_at`, records `confirmed_ip`, clears the token, starts the Day 1 drip, sends the Day 1 email, and sets a signed `HttpOnly; SameSite=Lax` session cookie.
 

@@ -97,6 +97,14 @@ export default function AccessibilityWidget() {
   }, [open]);
 
   useEffect(() => {
+    function onOpen() {
+      openPanel();
+    }
+    window.addEventListener("dd-a11y-open", onOpen);
+    return () => window.removeEventListener("dd-a11y-open", onOpen);
+  }, [openPanel]);
+
+  useEffect(() => {
     if (!open) return;
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
