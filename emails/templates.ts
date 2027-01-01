@@ -90,6 +90,7 @@ export const EMAIL_TEMPLATE_DEFS: EmailTemplateDef[] = [
     defaultPreview: "Your Day 1 course link and workbook are ready.",
     defaultBodyText: [
       "Welcome to the Drainers and Drivers Master Class. Over the next five days we will slow down long enough to notice what drains your energy and what actually drives your fulfillment.",
+      "Less than five minutes a day. You'll feel the lift in the first few minutes.",
       `Day 1 is Commitment. Watch both lessons, download ${WORKBOOK_TITLE} inside the course portal, and write down what you notice with honesty and simplicity.`,
       "You can start Day 1 right now, and your evening message will arrive tonight at 7:00 PM in your time zone.",
     ].join("\n\n"),

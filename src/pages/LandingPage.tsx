@@ -74,9 +74,9 @@ export default function LandingPage() {
         <div className="dd-play-hero-inner mx-auto max-w-6xl px-5 pb-8 pt-8 sm:pt-12">
           <div className="dd-play-hero-copy">
             <p className="dd-play-kicker">Free 5-day class</p>
-            <h1 className="dd-play-title">Five days to reclaim your energy and focus</h1>
+            <h1 className="dd-play-title">Reclaim your energy in under five minutes a day</h1>
             <p className="dd-play-sub">
-              Free. Lessons run about 1.5 to 4 minutes.
+              You'll feel the lift in the first few minutes, at work and at home. Stick with it for five days and watch the breakthrough happen.
             </p>
             {course ? (
               <Link to="/course" className="dd-btn-sun">
@@ -84,9 +84,10 @@ export default function LandingPage() {
               </Link>
             ) : (
               <a href="#enroll" className="dd-btn-sun">
-                Start Free
+                Start My Breakthrough
               </a>
             )}
+            <p className="dd-play-micro">Free. Five days. Less than five minutes a day.</p>
           </div>
           <EnergyFlip />
         </div>
@@ -109,7 +110,7 @@ export default function LandingPage() {
           <p className="dd-play-kicker">Five days</p>
           <h2 className="dd-play-title dd-play-title-sm">One short lesson at a time</h2>
           <p className="dd-play-sub">
-            Five days. Free. Each lesson runs about 1.5 to 4 minutes.
+            You'll feel the lift in the first few minutes. Stick with it for five days and watch the breakthrough happen.
           </p>
 
           {watching ? (

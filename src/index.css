@@ -895,6 +895,15 @@ textarea:autofill {
   font-size: 1.05rem;
   line-height: 1.45;
 }
+.dd-play-title {
+  text-wrap: balance;
+}
+.dd-play-micro {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
 .dd-wave {
   display: block;
   width: 100%;
