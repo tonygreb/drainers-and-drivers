@@ -133,9 +133,7 @@ export default function LandingPage() {
   return (
     <Layout>
       <section className="dd-hero">
-        <HeroMedia />
-        <div className="dd-hero-scrim" aria-hidden="true" />
-        <div className="relative mx-auto flex min-h-[inherit] max-w-6xl items-start px-5 pb-16 pt-12 sm:items-center sm:pb-20 sm:pt-16 lg:pt-20">
+        <div className="dd-hero-grid mx-auto max-w-6xl px-5 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:pt-20">
           <div className="dd-hero-copy dd-reveal">
             <p className="dd-kicker">Free 5-day Master Class with Tony Grebmeier</p>
             <h1 className="dd-hero-title">Five days to reclaim your energy and focus</h1>
@@ -163,6 +161,7 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
+          <HeroMedia />
         </div>
       </section>
 

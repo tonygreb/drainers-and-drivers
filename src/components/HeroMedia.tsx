@@ -1,95 +1,85 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { posterForLesson } from "./LessonVideo";
+import { VIDEO_CATALOG } from "../lib/videoCatalog";
 
-const DESKTOP_VIDEO = "/videos/drainersanddrivers-hero-loop.mp4";
-const MOBILE_VIDEO = "/videos/drainersanddrivers-hero-loop-mobile.mp4";
-const DESKTOP_POSTER = "/images/hero-loop-poster.webp";
-const MOBILE_POSTER = "/images/hero-hf-mobile.webp";
-
-function useHeroPlayback() {
-  const [isMobile, setIsMobile] = useState(false);
+function useReduceMotion() {
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
-    const mobile = window.matchMedia("(max-width: 767px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      setIsMobile(mobile.matches);
       setReduceMotion(
         motion.matches || document.documentElement.classList.contains("dd-a11y-reduce"),
       );
     };
     update();
-    mobile.addEventListener("change", update);
     motion.addEventListener("change", update);
     const observer = new MutationObserver(update);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => {
-      mobile.removeEventListener("change", update);
       motion.removeEventListener("change", update);
       observer.disconnect();
     };
   }, []);
 
-  return { isMobile, reduceMotion };
-}
-
-function HeroStill() {
-  return (
-    <picture className="dd-hero-media">
-      <source
-        media="(max-width: 767px)"
-        type="image/webp"
-        srcSet="/images/hero-hf-mobile-780.webp 780w, /images/hero-hf-mobile.webp 1080w"
-        sizes="100vw"
-      />
-      <source
-        media="(min-width: 768px)"
-        type="image/webp"
-        srcSet="/images/hero-hf-desktop-1440.webp 1440w, /images/hero-hf-desktop.webp 2400w"
-        sizes="100vw"
-      />
-      <source media="(max-width: 767px)" srcSet="/images/hero-hf-mobile.jpg" />
-      <img
-        src="/images/hero-hf-desktop.jpg"
-        alt=""
-        width={2400}
-        height={1400}
-        decoding="async"
-        fetchPriority="high"
-      />
-    </picture>
-  );
+  return reduceMotion;
 }
 
 export default function HeroMedia() {
-  const { isMobile, reduceMotion } = useHeroPlayback();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const reduceMotion = useReduceMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || reduceMotion) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const play = video.play();
-    if (play) play.catch(() => undefined);
-  }, [isMobile, reduceMotion]);
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % VIDEO_CATALOG.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion]);
 
-  if (reduceMotion) return <HeroStill />;
+  const active = VIDEO_CATALOG[activeIndex] ?? VIDEO_CATALOG[0];
+  const stack = [0, 1, 2].map((offset) => VIDEO_CATALOG[(activeIndex + offset) % VIDEO_CATALOG.length]);
 
   return (
-    <video
-      key={isMobile ? "mobile" : "desktop"}
-      ref={videoRef}
-      className="dd-hero-media"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={isMobile ? MOBILE_POSTER : DESKTOP_POSTER}
-      aria-hidden="true"
-    >
-      <source src={isMobile ? MOBILE_VIDEO : DESKTOP_VIDEO} type="video/mp4" />
-    </video>
+    <div className={"dd-hero-stage" + (reduceMotion ? " is-still" : "")} aria-hidden="true">
+      <div className="dd-hero-course">
+        <img src="/favicon.svg" alt="" width={36} height={36} />
+        <span>Drainers and Drivers</span>
+      </div>
+
+      <div className="dd-hero-contrast">
+        <div className="dd-hero-side is-drain">
+          <p>Drainers</p>
+          <span>What pulls your energy down</span>
+        </div>
+        <div className="dd-hero-side is-drive">
+          <p>Drivers</p>
+          <span>What gives energy back</span>
+        </div>
+      </div>
+
+      <div className="dd-hero-stack">
+        {stack.map((entry, index) => (
+          <figure
+            key={entry.id + "-" + index}
+            className={"dd-hero-thumb" + (index === 0 ? " is-front" : "")}
+            style={{ zIndex: 3 - index }}
+          >
+            <img
+              src={posterForLesson(entry.id)}
+              alt=""
+              width={880}
+              height={495}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+            {index === 0 ? (
+              <figcaption>
+                Day {active.day} · {active.label}
+              </figcaption>
+            ) : null}
+          </figure>
+        ))}
+      </div>
+    </div>
   );
 }
