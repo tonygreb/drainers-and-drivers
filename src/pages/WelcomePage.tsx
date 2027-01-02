@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import Layout from "../components/Layout";
+import { JOURNAL_PRODUCT_URL, journalClaimUrl } from "../../shared/journal";
 
-const STORE_URL = "https://www.befulfilledjournal.com";
 const STORAGE_KEY = "dd-welcome-offer";
 
 export type WelcomeOffer = {
@@ -21,6 +21,12 @@ export function saveWelcomeOffer(offer: WelcomeOffer) {
   }
 }
 
+function claimHref(offer: WelcomeOffer): string {
+  if (!offer.code) return JOURNAL_PRODUCT_URL;
+  if (offer.claimUrl.includes("/cart/")) return offer.claimUrl;
+  return journalClaimUrl(offer.code);
+}
+
 function readWelcomeOffer(): WelcomeOffer | null {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -31,7 +37,10 @@ function readWelcomeOffer(): WelcomeOffer | null {
       email: typeof parsed.email === "string" ? parsed.email : "",
       message: typeof parsed.message === "string" ? parsed.message : "",
       code: typeof parsed.code === "string" && parsed.code.trim() ? parsed.code.trim() : null,
-      claimUrl: typeof parsed.claimUrl === "string" && parsed.claimUrl ? parsed.claimUrl : STORE_URL,
+      claimUrl:
+        typeof parsed.claimUrl === "string" && parsed.claimUrl
+          ? parsed.claimUrl
+          : journalClaimUrl(typeof parsed.code === "string" ? parsed.code : null),
       preview: Boolean(parsed.preview),
     };
   } catch {
@@ -89,7 +98,7 @@ export default function WelcomePage() {
         email: "",
         message: "Preview only. No discount code is issued.",
         code: null,
-        claimUrl: STORE_URL,
+        claimUrl: JOURNAL_PRODUCT_URL,
         preview: true,
       }
     : stored!;
@@ -135,7 +144,7 @@ export default function WelcomePage() {
               <span className="dd-welcome-now">$15</span>
             </p>
 
-            <a href={offer.claimUrl} className="dd-welcome-claim">
+            <a href={claimHref(offer)} className="dd-welcome-claim">
               Claim My 50% Off
             </a>
             <Link to="/course" className="dd-welcome-start">

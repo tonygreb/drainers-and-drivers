@@ -5,14 +5,18 @@ import {
   journalBonusCodeFromEnrollment,
   journalBonusEnabled,
   journalClaimUrl,
+  journalDiscountInput,
 } from "../api/_lib/journal-bonus.ts";
 import type { EnrollmentRow } from "../api/_lib/supabase.ts";
 
 const originalFlag = process.env.JOURNAL_BONUS_ENABLED;
+const originalVariant = process.env.SHOPIFY_JOURNAL_VARIANT_ID;
 
 afterEach(() => {
   if (originalFlag === undefined) delete process.env.JOURNAL_BONUS_ENABLED;
   else process.env.JOURNAL_BONUS_ENABLED = originalFlag;
+  if (originalVariant === undefined) delete process.env.SHOPIFY_JOURNAL_VARIANT_ID;
+  else process.env.SHOPIFY_JOURNAL_VARIANT_ID = originalVariant;
 });
 
 function enrollment(code?: string): EnrollmentRow {
@@ -58,15 +62,40 @@ describe("journal bonus gate", () => {
     delete process.env.JOURNAL_BONUS_ENABLED;
     expect(journalBonusEnabled()).toBe(false);
     expect(journalBonusCodeFromEnrollment(enrollment("BF50-TEST"))).toBeNull();
-    expect(journalClaimUrl(null)).toBe("https://www.befulfilledjournal.com");
+    expect(journalClaimUrl(null)).toBe(
+      "https://www.befulfilledjournal.com/products/be-fulfilled-journal",
+    );
   });
 
   it("returns a stored code only when the flag is on", () => {
     process.env.JOURNAL_BONUS_ENABLED = "true";
+    delete process.env.SHOPIFY_JOURNAL_VARIANT_ID;
     expect(journalBonusCodeFromEnrollment(enrollment("BF50-TEST"))).toBe("BF50-TEST");
     expect(journalClaimUrl("BF50-TEST")).toBe(
-      "https://www.befulfilledjournal.com/discount/BF50-TEST",
+      "https://www.befulfilledjournal.com/cart/54979521970459:1?discount=BF50-TEST",
     );
+  });
+
+  it("url-encodes the discount code and honors a configured variant id", () => {
+    process.env.SHOPIFY_JOURNAL_VARIANT_ID = "gid://shopify/ProductVariant/111";
+    expect(journalClaimUrl("BF50 A+B")).toBe(
+      "https://www.befulfilledjournal.com/cart/111:1?discount=BF50%20A%2BB",
+    );
+  });
+});
+
+describe("journal discount create input", () => {
+  it("scopes the code to the journal product, limits use, and ends after 30 days", () => {
+    const now = new Date("2027-01-02T00:00:00.000Z");
+    const input = journalDiscountInput("BF50-TEST", "gid://shopify/Product/99", now);
+    expect(input.usageLimit).toBe(1);
+    expect(input.appliesOncePerCustomer).toBe(true);
+    expect(input.customerGets.items.products.productsToAdd).toEqual([
+      "gid://shopify/Product/99",
+    ]);
+    expect(input.customerGets.value.percentage).toBe(0.5);
+    expect(input.startsAt).toBe("2027-01-02T00:00:00.000Z");
+    expect(input.endsAt).toBe("2027-02-01T00:00:00.000Z");
   });
 });
 
@@ -86,7 +115,10 @@ describe("welcome email gift", () => {
     );
     expect(rendered.text).toContain("YOUR CODE");
     expect(rendered.html).toContain("Claim My 50% Off");
-    expect(rendered.html).toContain("https://www.befulfilledjournal.com");
+    expect(rendered.html).toContain(
+      "https://www.befulfilledjournal.com/products/be-fulfilled-journal",
+    );
+    expect(rendered.html).not.toContain("/cart/");
     expect(rendered.html).not.toContain("/discount/");
     expect(rendered.text).toContain("Glad you're here. Tony");
     expect(rendered.html).not.toContain("—");
@@ -96,11 +128,23 @@ describe("welcome email gift", () => {
     const rendered = renderDayEmail(1, {
       ...input,
       journalBonusCode: "BF50-ABCD",
-      journalClaimUrl: "https://www.befulfilledjournal.com/discount/BF50-ABCD",
+      journalClaimUrl: "https://www.befulfilledjournal.com/cart/54979521970459:1?discount=BF50-ABCD",
     });
     expect(rendered.text).toContain("BF50-ABCD");
-    expect(rendered.html).toContain("https://www.befulfilledjournal.com/discount/BF50-ABCD");
+    expect(rendered.html).toContain(
+      "https://www.befulfilledjournal.com/cart/54979521970459:1?discount=BF50-ABCD",
+    );
     expect(rendered.text).not.toContain("YOUR CODE");
+  });
+
+  it("builds the cart claim link from the issued code when no claim URL is passed", () => {
+    const rendered = renderDayEmail(1, {
+      ...input,
+      journalBonusCode: "BF50-ABCD",
+    });
+    expect(rendered.html).toContain(
+      "https://www.befulfilledjournal.com/cart/54979521970459:1?discount=BF50-ABCD",
+    );
   });
 
   it("does not add the gift to later course emails", () => {

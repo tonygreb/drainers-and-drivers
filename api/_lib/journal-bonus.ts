@@ -1,19 +1,37 @@
 import { randomBytes } from "node:crypto";
+import {
+  DEFAULT_JOURNAL_VARIANT_ID,
+  JOURNAL_CODE_PLACEHOLDER,
+  JOURNAL_PRODUCT_URL,
+  JOURNAL_STORE_URL,
+  journalClaimUrl as buildJournalClaimUrl,
+  journalVariantId,
+} from "../../shared/journal.js";
 import { getSupabase, type EnrollmentRow } from "./supabase.js";
 
-export const JOURNAL_STORE_URL = "https://www.befulfilledjournal.com";
-export const JOURNAL_CODE_PLACEHOLDER = "YOUR CODE";
+export {
+  DEFAULT_JOURNAL_VARIANT_ID,
+  JOURNAL_CODE_PLACEHOLDER,
+  JOURNAL_PRODUCT_URL,
+  JOURNAL_STORE_URL,
+};
+
+const DISCOUNT_DAYS = 30;
 
 export function journalBonusEnabled(): boolean {
   return process.env.JOURNAL_BONUS_ENABLED?.trim().toLowerCase() === "true";
 }
 
+export function configuredJournalVariantId(): string {
+  return journalVariantId(process.env.SHOPIFY_JOURNAL_VARIANT_ID);
+}
+
 export function journalDiscountUrl(code: string): string {
-  return `${JOURNAL_STORE_URL}/discount/${encodeURIComponent(code)}`;
+  return buildJournalClaimUrl(code, configuredJournalVariantId());
 }
 
 export function journalClaimUrl(code: string | null): string {
-  return code ? journalDiscountUrl(code) : JOURNAL_STORE_URL;
+  return buildJournalClaimUrl(code, configuredJournalVariantId());
 }
 
 export function journalBonusCodeFromEnrollment(enrollment: EnrollmentRow): string | null {
@@ -40,6 +58,31 @@ function makeCode(): string {
   return `BF50-${randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
+function logJournalBonus(message: string, detail?: unknown) {
+  if (detail === undefined) {
+    console.error(`[journal-bonus] ${message}`);
+    return;
+  }
+  console.error(`[journal-bonus] ${message}`, detail);
+}
+
+export function journalDiscountInput(code: string, productId: string, now = new Date()) {
+  const endsAt = new Date(now.getTime() + DISCOUNT_DAYS * 24 * 60 * 60 * 1000);
+  return {
+    title: `Drainers and Drivers journal gift ${code}`,
+    code,
+    startsAt: now.toISOString(),
+    endsAt: endsAt.toISOString(),
+    usageLimit: 1,
+    appliesOncePerCustomer: true,
+    customerSelection: { all: true },
+    customerGets: {
+      value: { percentage: 0.5 },
+      items: { products: { productsToAdd: [productId] } },
+    },
+  };
+}
+
 async function createShopifyJournalCode(code: string): Promise<boolean> {
   const domain = process.env.SHOPIFY_STORE_DOMAIN!.trim().replace(/^https?:\/\//, "");
   const token = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN!.trim();
@@ -60,33 +103,55 @@ async function createShopifyJournalCode(code: string): Promise<boolean> {
         }
       }`,
       variables: {
-        basicCodeDiscount: {
-          title: `Drainers and Drivers journal gift ${code}`,
-          code,
-          startsAt: new Date().toISOString(),
-          usageLimit: 1,
-          appliesOncePerCustomer: true,
-          customerSelection: { all: true },
-          customerGets: {
-            value: { percentage: 0.5 },
-            items: { products: { productsToAdd: [productId] } },
-          },
-        },
+        basicCodeDiscount: journalDiscountInput(code, productId),
       },
     }),
   });
 
-  if (!response.ok) return false;
+  if (!response.ok) {
+    const body = await response.text().catch(() => "");
+    logJournalBonus(
+      `Shopify discount create failed with HTTP ${response.status} for code ${code}. Signup continues without a new code.`,
+      body.slice(0, 500),
+    );
+    return false;
+  }
+
   const payload = (await response.json()) as {
+    errors?: { message?: string }[];
     data?: {
       discountCodeBasicCreate?: {
         codeDiscountNode?: { id?: string } | null;
-        userErrors?: { message?: string }[];
+        userErrors?: { field?: string[]; message?: string }[];
       };
     };
   };
+
+  if (payload.errors?.length) {
+    logJournalBonus(
+      `Shopify discount create returned GraphQL errors for code ${code}. Signup continues without a new code.`,
+      payload.errors,
+    );
+    return false;
+  }
+
   const created = payload.data?.discountCodeBasicCreate;
-  return Boolean(created?.codeDiscountNode?.id) && !(created?.userErrors?.length);
+  if (created?.userErrors?.length) {
+    logJournalBonus(
+      `Shopify discount create returned user errors for code ${code}. Signup continues without a new code.`,
+      created.userErrors,
+    );
+    return false;
+  }
+
+  if (!created?.codeDiscountNode?.id) {
+    logJournalBonus(
+      `Shopify discount create did not return a discount id for code ${code}. Signup continues without a new code.`,
+    );
+    return false;
+  }
+
+  return true;
 }
 
 async function issueCode(): Promise<string | null> {
@@ -95,14 +160,25 @@ async function issueCode(): Promise<string | null> {
       const code = makeCode();
       try {
         if (await createShopifyJournalCode(code)) return code;
-      } catch {
+      } catch (error) {
+        logJournalBonus(
+          `Shopify discount create threw for code ${code}. Signup continues without a new code.`,
+          error instanceof Error ? error.message : error,
+        );
         break;
       }
     }
+  } else {
+    logJournalBonus(
+      "Shopify credentials are incomplete, so a unique journal code was not created. Set SHOPIFY_STORE_DOMAIN, SHOPIFY_ADMIN_ACCESS_TOKEN, and SHOPIFY_JOURNAL_PRODUCT_ID.",
+    );
   }
 
   const fallback = process.env.JOURNAL_BONUS_CODE?.trim();
-  return fallback || null;
+  if (fallback) return fallback;
+
+  logJournalBonus("No journal gift code could be issued. Signup continues without a code.");
+  return null;
 }
 
 /**
@@ -111,26 +187,40 @@ async function issueCode(): Promise<string | null> {
  * Never throws into the signup path. Does not call Shopify while the flag is off.
  */
 export async function ensureJournalBonusCode(enrollment: EnrollmentRow): Promise<EnrollmentRow> {
-  if (!journalBonusEnabled()) return enrollment;
+  try {
+    if (!journalBonusEnabled()) return enrollment;
 
-  const existing = journalBonusCodeFromEnrollment(enrollment);
-  if (existing) return enrollment;
+    const existing = journalBonusCodeFromEnrollment(enrollment);
+    if (existing) return enrollment;
 
-  const code = await issueCode();
-  if (!code) return enrollment;
+    const code = await issueCode();
+    if (!code) return enrollment;
 
-  const metadata = {
-    ...(enrollment.metadata ?? {}),
-    journalBonusCode: code,
-  };
+    const metadata = {
+      ...(enrollment.metadata ?? {}),
+      journalBonusCode: code,
+    };
 
-  const updated = await getSupabase()
-    .from("dd_enrollments")
-    .update({ metadata })
-    .eq("id", enrollment.id)
-    .select("*")
-    .maybeSingle();
+    const updated = await getSupabase()
+      .from("dd_enrollments")
+      .update({ metadata })
+      .eq("id", enrollment.id)
+      .select("*")
+      .maybeSingle();
 
-  if (updated.error || !updated.data) return enrollment;
-  return updated.data as EnrollmentRow;
+    if (updated.error || !updated.data) {
+      logJournalBonus(
+        "Could not save the journal gift code on the enrollment. Signup continues without storing the code.",
+        updated.error?.message,
+      );
+      return enrollment;
+    }
+    return updated.data as EnrollmentRow;
+  } catch (error) {
+    logJournalBonus(
+      "Journal gift code setup failed. Signup continues without a code.",
+      error instanceof Error ? error.message : error,
+    );
+    return enrollment;
+  }
 }

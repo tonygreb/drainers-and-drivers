@@ -3,6 +3,10 @@ import {
   EDUCATIONAL_DISCLAIMER,
   WORKBOOK_TITLE,
 } from "../shared/course.js";
+import {
+  JOURNAL_CODE_PLACEHOLDER,
+  journalClaimUrl,
+} from "../shared/journal.js";
 
 export type DayEmailInput = {
   firstName: string;
@@ -13,8 +17,6 @@ export type DayEmailInput = {
   journalClaimUrl?: string | null;
 };
 
-const JOURNAL_STORE_URL = "https://www.befulfilledjournal.com";
-const JOURNAL_CODE_PLACEHOLDER = "YOUR CODE";
 const WELCOME_GIFT_HEADING = "Your welcome gift: 50% off the BeFulfilled Journal";
 const WELCOME_GIFT_BODY =
   "Thanks for joining Drainers and Drivers. Here's a gift from me. Use the code below to get the BeFulfilled Journal for $15, half off the usual $30. It's 200 pages built to carry you through 90 days of planning your day, closing your day, and writing down what you're grateful for.";
@@ -376,7 +378,7 @@ function welcomeGift(input: DayEmailInput): {
 } {
   const issued = input.journalBonusCode?.trim() || "";
   const code = issued || JOURNAL_CODE_PLACEHOLDER;
-  const claimUrl = input.journalClaimUrl?.trim() || JOURNAL_STORE_URL;
+  const claimUrl = input.journalClaimUrl?.trim() || journalClaimUrl(issued || null);
   const html = [
     `<p style="margin:28px 0 8px;font-family:${FONT_STACK};font-size:18px;line-height:1.35;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#142033;">${escapeHtml(WELCOME_GIFT_HEADING)}</p>`,
     `<p style="margin:0 0 16px;">${escapeHtml(WELCOME_GIFT_BODY)}</p>`,

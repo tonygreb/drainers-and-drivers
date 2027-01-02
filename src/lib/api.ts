@@ -48,7 +48,7 @@ export async function enroll(payload: {
     journalClaimUrl:
       typeof data.journalClaimUrl === "string" && data.journalClaimUrl
         ? data.journalClaimUrl
-        : "https://www.befulfilledjournal.com",
+        : "https://www.befulfilledjournal.com/products/be-fulfilled-journal",
   };
 }
 
