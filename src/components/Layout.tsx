@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import AccessibilityWidget from "./AccessibilityWidget";
 import {
   AI_DISCLOSURE,
-  COPYRIGHT,
+  copyrightNotice,
   EDUCATIONAL_DISCLAIMER,
 } from "../../shared/course";
 
@@ -32,21 +32,46 @@ export default function Layout({
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/90 text-ink backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link
-            to="/"
-            className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.22em]"
-          >
-            <span>Tony Grebmeier</span>
-            <span className="hidden text-blue sm:inline">·</span>
-            <span className="hidden font-normal text-muted sm:inline">
-              Drainers &amp; Drivers
-            </span>
+      <header className="v3-nav sticky top-0 z-40">
+        <div className="v3-nav-inner">
+          <Link to="/" className="v3-brand" aria-label="BeFulfilled, Drainers and Drivers home">
+            <img
+              src="/images/bf-logo-official.png"
+              alt="BeFulfilled"
+              width={168}
+              height={27}
+              className="v3-brand-logo"
+            />
+            <span className="v3-brand-sub">Drainers and Drivers</span>
           </Link>
           <nav className="flex items-center gap-4 text-sm text-muted" aria-label="Primary">
             {courseSignedIn ? (
               <>
+                <button
+                  type="button"
+                  className="dd-a11y-header"
+                  aria-label="Accessibility options"
+                  onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="4.2" r="2.1" fill="currentColor" />
+                    <path
+                      d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                    <path
+                      d="M12 9.6v4.2m0 0-3 6.4m3-6.4 3 6.4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </button>
                 <Link
                   to="/course"
                   aria-current="page"
@@ -64,26 +89,48 @@ export default function Layout({
               </>
             ) : (
               <>
-                {isCourse ? null : (
+                {isHome || isCourse ? null : (
                   <Link to="/course" className="hidden hover:text-ink sm:inline">
                     Sign In
                   </Link>
                 )}
-                <Link to="/faq" className="hover:text-ink">
-                  FAQ
-                </Link>
+                {isHome ? null : (
+                  <Link to="/faq" className="hover:text-ink">
+                    FAQ
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="dd-a11y-header"
+                  aria-label="Accessibility options"
+                  onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="4.2" r="2.1" fill="currentColor" />
+                    <path
+                      d="M4.5 8.2c2.4.8 4.9 1.2 7.5 1.2s5.1-.4 7.5-1.2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      fill="none"
+                    />
+                    <path
+                      d="M12 9.6v4.2m0 0-3 6.4m3-6.4 3 6.4"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </button>
+                <span className="v3-free-pill">100% Free Class</span>
                 {isHome ? (
-                  <a
-                    href="#enroll"
-                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
-                  >
+                  <a href="#enroll" className="v3-nav-cta">
                     Start Free
                   </a>
                 ) : (
-                  <Link
-                    to="/#enroll"
-                    className="whitespace-nowrap rounded-full bg-blue px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-blue-2"
-                  >
+                  <Link to="/#enroll" className="v3-nav-cta">
                     Start Free
                   </Link>
                 )}
@@ -93,39 +140,33 @@ export default function Layout({
         </div>
       </header>
       <main id="main">{children}</main>
-      <footer className="dd-footer border-t border-line text-ink">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="dd-ft-top">
-            <Link to="/" aria-label="Tony Grebmeier, Drainers and Drivers home" className="dd-ft-brand">
-              Tony Grebmeier
-            </Link>
-          </div>
-
-          <div className="dd-ft-cols">
-            <nav aria-label="Class" className="dd-ft-col">
-              <p className="dd-ft-h">Class</p>
-              <Link to="/#lessons">Course Lessons</Link>
-              <Link to="/course">Course Sign In</Link>
-              <Link to="/faq">FAQ</Link>
-            </nav>
-            <nav aria-label="Privacy and legal" className="dd-ft-col">
-              <p className="dd-ft-h">Privacy &amp; Legal</p>
-              <Link to="/privacy">Privacy Policy</Link>
-              <Link to="/privacy#california">California Privacy Rights</Link>
-              <Link to="/terms">Terms &amp; Disclaimer</Link>
-              <Link to="/opt-out">How to Opt Out</Link>
-              <Link to="/accessibility">Accessibility</Link>
-            </nav>
-          </div>
-
-          <div className="dd-ft-notes">
-            <p>{EDUCATIONAL_DISCLAIMER}</p>
-            <p>{AI_DISCLOSURE}</p>
-          </div>
-
-          <div className="dd-ft-legal">
-            <span className="dd-ft-copy">{COPYRIGHT}</span>
-          </div>
+      <footer className="v3-footer">
+        <div className="v3-footer-brand">
+          <Link to="/" className="v3-footer-plate" aria-label="BeFulfilled, Drainers and Drivers home">
+            <img src="/images/bf-logo-official.png" alt="BeFulfilled" width={148} height={24} />
+          </Link>
+          <span className="v3-footer-sub">Drainers and Drivers</span>
+        </div>
+        <p className="v3-footer-copy">{copyrightNotice()}</p>
+        <nav className="v3-footer-links" aria-label="Footer">
+          <Link to="/faq">FAQ</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/privacy#california">California Privacy Rights</Link>
+          <Link to="/opt-out">How to Opt Out</Link>
+          <Link to="/accessibility">Accessibility</Link>
+          <button
+            type="button"
+            className="v3-footer-a11y"
+            onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+          >
+            Accessibility options
+          </button>
+          <Link to="/course">Course Sign In</Link>
+        </nav>
+        <div className="v3-footer-notes">
+          <p>{EDUCATIONAL_DISCLAIMER}</p>
+          <p>{AI_DISCLOSURE}</p>
         </div>
       </footer>
       <AccessibilityWidget />

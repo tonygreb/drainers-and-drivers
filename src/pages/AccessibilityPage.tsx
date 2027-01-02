@@ -14,13 +14,13 @@ export default function AccessibilityPage() {
         <li>Full keyboard access to navigation, forms, and FAQ accordions, with visible focus indicators.</li>
         <li>High color contrast for body text, descriptive image alternative text, and support for your device's reduced-motion setting.</li>
       </ul>
-      <h2 className="font-serif text-3xl text-ink">Accessibility options</h2>
+      <h2 className="dd-heading text-3xl text-ink">Accessibility options</h2>
       <p>
         Use the accessibility button on the right edge of every page to change the text size, turn on
         high contrast or a readable font, highlight links, or reduce motion. Your choices are saved in
         your browser and apply across the site.
       </p>
-      <h2 className="font-serif text-3xl text-ink">Feedback</h2>
+      <h2 className="dd-heading text-3xl text-ink">Feedback</h2>
       <p>
         If you encounter any accessibility barrier or need course content in an alternative format,
         please email{" "}

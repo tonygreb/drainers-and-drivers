@@ -8,11 +8,13 @@ import OptOutPage from "./pages/OptOutPage.tsx";
 import PrivacyPage from "./pages/PrivacyPage.tsx";
 import TermsPage from "./pages/TermsPage.tsx";
 import UnsubscribePage from "./pages/UnsubscribePage.tsx";
+import WelcomePage from "./pages/WelcomePage.tsx";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/welcome" element={<WelcomePage />} />
       <Route path="/course" element={<CoursePage />} />
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/unsubscribe" element={<UnsubscribePage />} />

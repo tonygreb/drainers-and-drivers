@@ -28,11 +28,11 @@ export default function CourseLock({ notice }: CourseLockProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-line bg-paper p-6 text-ink shadow-[0_24px_60px_-32px_rgba(20,32,51,0.35)] sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-blue">
+    <div className="mx-auto w-full max-w-md bg-paper p-1 text-ink sm:p-2">
+      <p className="dd-kicker">
         Tony Grebmeier
       </p>
-      <h1 className="mt-2 font-serif text-3xl text-ink">Unlock your course</h1>
+      <h1 className="dd-heading mt-2 text-3xl text-ink">Unlock your course</h1>
       <p className="mt-2 text-sm text-muted">Confirm your email, or request a sign-in link.</p>
       {notice ? <p className="mt-3 text-sm text-blue">{notice}</p> : null}
 

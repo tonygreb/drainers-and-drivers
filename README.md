@@ -2,7 +2,7 @@
 
 Standalone 5-day Master Class site and email backend for [drainersanddrivers.com](https://drainersanddrivers.com), created by Tony Grebmeier.
 
-The frontend is React, Vite, TypeScript, and Tailwind CSS. The backend is Vercel Serverless Functions in `/api`. Course videos and the Drainers and Drivers Workbook (2026 Edition) live in the private Supabase Storage bucket `drainers-and-drivers`. The app stores object keys only. Signed URLs are issued by the server after a confirmed session is verified. Enrollment, drip state, unsubscribes, and suppression live in the existing Supabase tables.
+The frontend is React, Vite, TypeScript, and Tailwind CSS. The backend is Vercel Serverless Functions in `/api`. Course videos and the Drainers and Drivers Workbook live in the private Supabase Storage bucket `drainers-and-drivers`. The app stores object keys only. Signed URLs are issued by the server after a confirmed session is verified. Enrollment, drip state, unsubscribes, and suppression live in the existing Supabase tables.
 
 ## Local development
 
@@ -42,12 +42,21 @@ npm run preview
 | `RESEND_FROM_EMAIL` | From address. Default: `Tony Grebmeier <drainers@tonygrebmeier.com>` |
 | `RESEND_WEBHOOK_SECRET` | Svix signing secret for `/api/webhooks/resend` |
 | `CRON_SECRET` | Bearer token for `/api/cron/drip` |
+| `JOURNAL_BONUS_ENABLED` | Journal gift codes. Default off. While off, no real code is issued. |
+| `SHOPIFY_STORE_DOMAIN` | Shopify store domain, used only when the journal gift flag is on |
+| `SHOPIFY_ADMIN_ACCESS_TOKEN` | Optional legacy Shopify Admin token. When set, it is used to create a single-use 50% code. |
+| `SHOPIFY_CLIENT_ID` | Dev Dashboard app client id. Used with `SHOPIFY_CLIENT_SECRET` when no admin token is set. |
+| `SHOPIFY_CLIENT_SECRET` | Dev Dashboard app client secret. Never logged. |
+| `SHOPIFY_JOURNAL_PRODUCT_ID` | Product id for one BeFulfilled Journal |
+| `SHOPIFY_JOURNAL_VARIANT_ID` | Variant id used in the cart claim link. Default: `54979521970459` |
+| `SHOPIFY_API_VERSION` | Shopify Admin API version. Default: `2026-01` |
+| `JOURNAL_BONUS_CODE` | Optional shared fallback code, used only when the flag is on and Shopify credentials are absent |
 
 `RESEND_FROM_EMAIL` must use a domain verified in Resend.
 
 ## Double opt-in
 
-`POST /api/enroll` validates the email, checks a honeypot field and a simple rate limit, checks `is_email_sendable(email)`, and stores an unconfirmed enrollment. It sends a confirmation email from `drainers@tonygrebmeier.com` and does not open the course or send Day 1.
+`POST /api/enroll` validates the email, checks a honeypot field and a simple rate limit, checks `is_email_sendable(email)`, and stores an unconfirmed enrollment. It sends a confirmation email from `drainers@tonygrebmeier.com` and does not open the course or send Day 1. After a successful signup, the site shows the welcome gift screen. The public homepage does not show that offer. `/welcome?preview=1` shows the screen without a backend and without issuing a code.
 
 `GET /api/confirm?token=...` verifies the SHA-256 token hash and 24-hour expiry, sets `email_confirmed_at`, records `confirmed_ip`, clears the token, starts the Day 1 drip, sends the Day 1 email, and sets a signed `HttpOnly; SameSite=Lax` session cookie.
 
