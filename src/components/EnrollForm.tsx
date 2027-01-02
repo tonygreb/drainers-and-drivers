@@ -8,9 +8,10 @@ import TimeZoneSelect from "./TimeZoneSelect";
 
 type EnrollFormProps = {
   idPrefix?: string;
+  submitLabel?: string;
 };
 
-export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
+export default function EnrollForm({ idPrefix = "enroll", submitLabel = "Start Day 1 Free" }: EnrollFormProps) {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -120,7 +121,7 @@ export default function EnrollForm({ idPrefix = "enroll" }: EnrollFormProps) {
         disabled={pending}
         className="mt-3 h-12 w-full rounded-full bg-blue px-6 text-sm font-semibold tracking-[0.04em] text-white transition hover:bg-blue-2 disabled:opacity-70"
       >
-        {pending ? "Sending your link..." : "Start Day 1 Free"}
+        {pending ? "Sending your link..." : submitLabel}
       </button>
 
       <p className="mt-3 text-center text-xs text-muted">

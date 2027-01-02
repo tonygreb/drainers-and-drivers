@@ -32,20 +32,17 @@ export default function Layout({
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 bg-paper/92 text-ink backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link to="/" className="dd-brand" aria-label="BeFulfilled, Drainers and Drivers home">
+      <header className="v3-nav sticky top-0 z-40">
+        <div className="v3-nav-inner">
+          <Link to="/" className="v3-brand" aria-label="BeFulfilled, Drainers and Drivers home">
             <img
-              src="/images/bf-logo-dark.svg"
+              src="/images/bf-logo-official.png"
               alt="BeFulfilled"
               width={168}
               height={27}
-              className="dd-brand-logo"
+              className="v3-brand-logo"
             />
-            <span className="dd-brand-course">
-              <img src="/favicon.svg" alt="" width={28} height={28} className="dd-brand-icon" />
-              <span>Drainers and Drivers</span>
-            </span>
+            <span className="v3-brand-sub">Drainers and Drivers</span>
           </Link>
           <nav className="flex items-center gap-4 text-sm text-muted" aria-label="Primary">
             {courseSignedIn ? (
@@ -92,14 +89,16 @@ export default function Layout({
               </>
             ) : (
               <>
-                {isCourse ? null : (
+                {isHome || isCourse ? null : (
                   <Link to="/course" className="hidden hover:text-ink sm:inline">
                     Sign In
                   </Link>
                 )}
-                <Link to="/faq" className="hover:text-ink">
-                  FAQ
-                </Link>
+                {isHome ? null : (
+                  <Link to="/faq" className="hover:text-ink">
+                    FAQ
+                  </Link>
+                )}
                 <button
                   type="button"
                   className="dd-a11y-header"
@@ -125,18 +124,13 @@ export default function Layout({
                     />
                   </svg>
                 </button>
+                <span className="v3-free-pill">100% Free Class</span>
                 {isHome ? (
-                  <a
-                    href="#enroll"
-                    className="dd-btn dd-btn-small"
-                  >
+                  <a href="#enroll" className="v3-nav-cta">
                     Start Free
                   </a>
                 ) : (
-                  <Link
-                    to="/#enroll"
-                    className="dd-btn dd-btn-small"
-                  >
+                  <Link to="/#enroll" className="v3-nav-cta">
                     Start Free
                   </Link>
                 )}
@@ -146,46 +140,33 @@ export default function Layout({
         </div>
       </header>
       <main id="main">{children}</main>
-      <footer className="dd-footer text-ink">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="dd-ft-top">
-            <Link to="/" aria-label="BeFulfilled, Drainers and Drivers home" className="dd-ft-brand">
-              <img
-                src="/images/bf-logo-dark.svg"
-                alt="BeFulfilled"
-                width={148}
-                height={24}
-                className="dd-brand-logo"
-              />
-            </Link>
-            <p className="dd-ft-course">Drainers and Drivers, a free class from Tony Grebmeier</p>
-          </div>
-
-          <div className="dd-ft-cols">
-            <nav aria-label="Class" className="dd-ft-col">
-              <p className="dd-ft-h">Class</p>
-              <Link to="/#lessons">Course Lessons</Link>
-              <Link to="/course">Course Sign In</Link>
-              <Link to="/faq">FAQ</Link>
-            </nav>
-            <nav aria-label="Privacy and legal" className="dd-ft-col">
-              <p className="dd-ft-h">Privacy and Legal</p>
-              <Link to="/privacy">Privacy Policy</Link>
-              <Link to="/privacy#california">California Privacy Rights</Link>
-              <Link to="/terms">Terms and Disclaimer</Link>
-              <Link to="/opt-out">How to Opt Out</Link>
-              <Link to="/accessibility">Accessibility</Link>
-            </nav>
-          </div>
-
-          <div className="dd-ft-notes">
-            <p>{EDUCATIONAL_DISCLAIMER}</p>
-            <p>{AI_DISCLOSURE}</p>
-          </div>
-
-          <div className="dd-ft-legal">
-            <span className="dd-ft-copy">{copyrightNotice()}</span>
-          </div>
+      <footer className="v3-footer">
+        <div className="v3-footer-brand">
+          <Link to="/" className="v3-footer-plate" aria-label="BeFulfilled, Drainers and Drivers home">
+            <img src="/images/bf-logo-official.png" alt="BeFulfilled" width={148} height={24} />
+          </Link>
+          <span className="v3-footer-sub">Drainers and Drivers</span>
+        </div>
+        <p className="v3-footer-copy">{copyrightNotice()}</p>
+        <nav className="v3-footer-links" aria-label="Footer">
+          <Link to="/faq">FAQ</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/privacy#california">California Privacy Rights</Link>
+          <Link to="/opt-out">How to Opt Out</Link>
+          <Link to="/accessibility">Accessibility</Link>
+          <button
+            type="button"
+            className="v3-footer-a11y"
+            onClick={() => window.dispatchEvent(new Event("dd-a11y-open"))}
+          >
+            Accessibility options
+          </button>
+          <Link to="/course">Course Sign In</Link>
+        </nav>
+        <div className="v3-footer-notes">
+          <p>{EDUCATIONAL_DISCLAIMER}</p>
+          <p>{AI_DISCLOSURE}</p>
         </div>
       </footer>
       <AccessibilityWidget />

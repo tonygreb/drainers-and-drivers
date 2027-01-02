@@ -2,41 +2,6 @@ import { useEffect, useState } from "react";
 
 const SOUND_KEY = "dd-flip-sound";
 
-function DrainerArt() {
-  return (
-    <svg viewBox="0 0 160 120" aria-hidden="true" className="dd-energy-art">
-      <ellipse cx="80" cy="104" rx="42" ry="8" fill="#d5e3f4" />
-      <path d="M46 28h68l-8 62H54L46 28z" fill="#ffffff" stroke="#142033" strokeWidth="4" />
-      <path d="M54 48h52" stroke="#376cbe" strokeWidth="4" />
-      <path d="M58 62c8 10 8 18 0 26" fill="none" stroke="#376cbe" strokeWidth="4" strokeLinecap="round" />
-      <path d="M80 66c8 10 8 18 0 26" fill="none" stroke="#376cbe" strokeWidth="4" strokeLinecap="round" />
-      <path d="M102 62c8 10 8 18 0 26" fill="none" stroke="#376cbe" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="118" cy="86" r="5" fill="#ffd23f" />
-    </svg>
-  );
-}
-
-function DriverArt() {
-  return (
-    <svg viewBox="0 0 160 120" aria-hidden="true" className="dd-energy-art">
-      <circle cx="80" cy="58" r="28" fill="#ffd23f" />
-      <g stroke="#142033" strokeWidth="4" strokeLinecap="round">
-        <path d="M80 16v10" />
-        <path d="M80 90v10" />
-        <path d="M38 58h10" />
-        <path d="M112 58h10" />
-        <path d="M50 28l7 7" />
-        <path d="M103 81l7 7" />
-        <path d="M110 28l-7 7" />
-        <path d="M57 81l-7 7" />
-      </g>
-      <rect x="58" y="78" width="44" height="22" rx="6" fill="#ffffff" stroke="#142033" strokeWidth="4" />
-      <rect x="102" y="84" width="6" height="10" rx="2" fill="#142033" />
-      <rect x="64" y="84" width="24" height="10" rx="3" fill="#376cbe" />
-    </svg>
-  );
-}
-
 function prefersReducedMotion() {
   return (
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -58,7 +23,9 @@ function readMuted() {
 let audioContext: AudioContext | null = null;
 
 function getAudioContext() {
-  const AudioCtx = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!AudioCtx) return null;
   if (!audioContext) audioContext = new AudioCtx();
   if (audioContext.state === "suspended") void audioContext.resume();
@@ -125,47 +92,60 @@ export default function EnergyFlip() {
   }
 
   return (
-    <div className="dd-energy">
-      <div className="dd-energy-stage">
-        <button
-          type="button"
-          className={"dd-energy-card" + (flipped ? " is-flipped" : "")}
-          aria-pressed={flipped}
-          onClick={flip}
-        >
-          <span className="dd-energy-face dd-energy-front">
-            <DrainerArt />
-            <span className="dd-energy-label">Drainer</span>
-            <span className="dd-energy-hint">Tap to flip</span>
+    <div className="v3-flip-stage">
+      <button
+        type="button"
+        className="v3-sound-bar"
+        aria-label={muted ? "Unmute flip sound" : "Mute flip sound"}
+        aria-pressed={!muted}
+        onClick={toggleMute}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+          {muted ? null : (
+            <>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </>
+          )}
+        </svg>
+        {muted ? "Sound off" : flipped ? "Flip chime played" : "Sound on"} · {flipped ? "Back of card" : "Tap card to flip"}
+      </button>
+
+      <button
+        type="button"
+        className={"v3-flip" + (flipped ? " is-flipped" : "")}
+        aria-pressed={flipped}
+        aria-label={flipped ? "Driver card. Tap to flip back to drainer." : "Drainer card. Tap to flip into a driver."}
+        onClick={flip}
+      >
+        <span className="v3-flip-inner">
+          <span className="v3-flip-face v3-flip-front">
+            <span className="v3-card-top">
+              <span className="v3-card-badge">Drainer</span>
+              <span className="v3-meter">
+                <span className="v3-meter-track"><span className="v3-meter-fill" /></span>
+                <span className="v3-meter-pct">18%</span>
+              </span>
+            </span>
+            <span className="v3-card-quote">Saying yes to everything that steals your morning.</span>
+            <span className="v3-card-note">A drainer quietly leaks your focus before noon. Flip it to see the driver.</span>
+            <span className="v3-card-action">Tap to flip into a driver</span>
           </span>
-          <span className="dd-energy-face dd-energy-back">
-            <DriverArt />
-            <span className="dd-energy-label">Driver</span>
-            <span className="dd-energy-hint">Tap to flip back</span>
+          <span className="v3-flip-face v3-flip-back">
+            <span className="v3-card-top">
+              <span className="v3-card-badge">Driver</span>
+              <span className="v3-meter">
+                <span className="v3-meter-track"><span className="v3-meter-fill" /></span>
+                <span className="v3-meter-pct">100%</span>
+              </span>
+            </span>
+            <span className="v3-card-quote">Protecting 20 minutes first thing so you own the day.</span>
+            <span className="v3-card-note">A driver fuels your focus and gives you energy back. Build five days of these.</span>
+            <span className="v3-card-action">Tap to flip back to drainer</span>
           </span>
-        </button>
-        <button
-          type="button"
-          className="dd-energy-mute"
-          aria-label={muted ? "Unmute flip sound" : "Mute flip sound"}
-          aria-pressed={muted}
-          onClick={toggleMute}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 9.5h3.2L12 5.8v12.4L7.2 14.5H4z" fill="currentColor" />
-            {muted ? (
-              <path d="M15 9.2 20 14.2M20 9.2 15 14.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            ) : (
-              <path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
-      </div>
-      <p className="dd-energy-copy">
-        {flipped
-          ? "A driver gives energy back. Make more room for those."
-          : "A drainer leaks energy. Tap the cup to flip it into a driver."}
-      </p>
+        </span>
+      </button>
     </div>
   );
 }
