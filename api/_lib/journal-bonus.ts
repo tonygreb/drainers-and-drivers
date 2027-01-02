@@ -17,6 +17,21 @@ export {
 };
 
 const DISCOUNT_DAYS = 30;
+const TOKEN_REFRESH_SKEW_MS = 60_000;
+const DEFAULT_SHOPIFY_API_VERSION = "2026-01";
+
+type CachedShopifyToken = {
+  token: string;
+  expiresAt: number;
+  clientId: string;
+  domain: string;
+};
+
+let cachedShopifyToken: CachedShopifyToken | null = null;
+
+export function resetShopifyTokenCache() {
+  cachedShopifyToken = null;
+}
 
 export function journalBonusEnabled(): boolean {
   return process.env.JOURNAL_BONUS_ENABLED?.trim().toLowerCase() === "true";
@@ -40,12 +55,33 @@ export function journalBonusCodeFromEnrollment(enrollment: EnrollmentRow): strin
   return typeof code === "string" && code.trim() ? code.trim() : null;
 }
 
+function shopifyDomain(): string {
+  return process.env.SHOPIFY_STORE_DOMAIN?.trim().replace(/^https?:\/\//, "") ?? "";
+}
+
+function staticAdminToken(): string {
+  return process.env.SHOPIFY_ADMIN_ACCESS_TOKEN?.trim() ?? "";
+}
+
+function clientCredentials(): { clientId: string; clientSecret: string } | null {
+  const clientId = process.env.SHOPIFY_CLIENT_ID?.trim() ?? "";
+  const clientSecret = process.env.SHOPIFY_CLIENT_SECRET?.trim() ?? "";
+  if (!clientId || !clientSecret) return null;
+  return { clientId, clientSecret };
+}
+
+function shopifyAuthConfigured(): boolean {
+  return Boolean(staticAdminToken() || clientCredentials());
+}
+
 function shopifyReady(): boolean {
   return Boolean(
-    process.env.SHOPIFY_STORE_DOMAIN?.trim() &&
-      process.env.SHOPIFY_ADMIN_ACCESS_TOKEN?.trim() &&
-      process.env.SHOPIFY_JOURNAL_PRODUCT_ID?.trim(),
+    shopifyDomain() && process.env.SHOPIFY_JOURNAL_PRODUCT_ID?.trim() && shopifyAuthConfigured(),
   );
+}
+
+function shopifyApiVersion(): string {
+  return process.env.SHOPIFY_API_VERSION?.trim() || DEFAULT_SHOPIFY_API_VERSION;
 }
 
 function productGid(raw: string): string {
@@ -66,6 +102,71 @@ function logJournalBonus(message: string, detail?: unknown) {
   console.error(`[journal-bonus] ${message}`, detail);
 }
 
+function cachedClientToken(domain: string, clientId: string): string | null {
+  if (!cachedShopifyToken) return null;
+  if (cachedShopifyToken.domain !== domain || cachedShopifyToken.clientId !== clientId) return null;
+  if (Date.now() >= cachedShopifyToken.expiresAt - TOKEN_REFRESH_SKEW_MS) return null;
+  return cachedShopifyToken.token;
+}
+
+export async function getShopifyAdminAccessToken(): Promise<string | null> {
+  const existing = staticAdminToken();
+  if (existing) return existing;
+
+  const credentials = clientCredentials();
+  const domain = shopifyDomain();
+  if (!credentials || !domain) return null;
+
+  const cached = cachedClientToken(domain, credentials.clientId);
+  if (cached) return cached;
+
+  try {
+    const response = await fetch(`https://${domain}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "client_credentials",
+        client_id: credentials.clientId,
+        client_secret: credentials.clientSecret,
+      }),
+    });
+
+    if (!response.ok) {
+      logJournalBonus(
+        `Shopify client credentials token request failed with HTTP ${response.status}. Signup continues without a new code.`,
+      );
+      return null;
+    }
+
+    const payload = (await response.json()) as {
+      access_token?: unknown;
+      expires_in?: unknown;
+    };
+    const token = typeof payload.access_token === "string" ? payload.access_token.trim() : "";
+    const expiresIn = typeof payload.expires_in === "number" ? payload.expires_in : Number(payload.expires_in);
+    if (!token || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+      logJournalBonus(
+        "Shopify client credentials token response was missing a usable access token. Signup continues without a new code.",
+      );
+      return null;
+    }
+
+    cachedShopifyToken = {
+      token,
+      expiresAt: Date.now() + expiresIn * 1000,
+      clientId: credentials.clientId,
+      domain,
+    };
+    return token;
+  } catch (error) {
+    logJournalBonus(
+      "Shopify client credentials token request threw. Signup continues without a new code.",
+      error instanceof Error ? error.message : "unknown error",
+    );
+    return null;
+  }
+}
+
 export function journalDiscountInput(code: string, productId: string, now = new Date()) {
   const endsAt = new Date(now.getTime() + DISCOUNT_DAYS * 24 * 60 * 60 * 1000);
   return {
@@ -84,9 +185,10 @@ export function journalDiscountInput(code: string, productId: string, now = new 
 }
 
 async function createShopifyJournalCode(code: string): Promise<boolean> {
-  const domain = process.env.SHOPIFY_STORE_DOMAIN!.trim().replace(/^https?:\/\//, "");
-  const token = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN!.trim();
-  const version = process.env.SHOPIFY_API_VERSION?.trim() || "2024-10";
+  const domain = shopifyDomain();
+  const token = await getShopifyAdminAccessToken();
+  if (!token) return false;
+  const version = shopifyApiVersion();
   const productId = productGid(process.env.SHOPIFY_JOURNAL_PRODUCT_ID!);
 
   const response = await fetch(`https://${domain}/admin/api/${version}/graphql.json`, {
@@ -156,21 +258,24 @@ async function createShopifyJournalCode(code: string): Promise<boolean> {
 
 async function issueCode(): Promise<string | null> {
   if (shopifyReady()) {
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const code = makeCode();
-      try {
-        if (await createShopifyJournalCode(code)) return code;
-      } catch (error) {
-        logJournalBonus(
-          `Shopify discount create threw for code ${code}. Signup continues without a new code.`,
-          error instanceof Error ? error.message : error,
-        );
-        break;
+    const token = await getShopifyAdminAccessToken();
+    if (token) {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const code = makeCode();
+        try {
+          if (await createShopifyJournalCode(code)) return code;
+        } catch (error) {
+          logJournalBonus(
+            `Shopify discount create threw for code ${code}. Signup continues without a new code.`,
+            error instanceof Error ? error.message : error,
+          );
+          break;
+        }
       }
     }
   } else {
     logJournalBonus(
-      "Shopify credentials are incomplete, so a unique journal code was not created. Set SHOPIFY_STORE_DOMAIN, SHOPIFY_ADMIN_ACCESS_TOKEN, and SHOPIFY_JOURNAL_PRODUCT_ID.",
+      "Shopify credentials are incomplete, so a unique journal code was not created. Set SHOPIFY_STORE_DOMAIN, SHOPIFY_JOURNAL_PRODUCT_ID, and either SHOPIFY_ADMIN_ACCESS_TOKEN or SHOPIFY_CLIENT_ID plus SHOPIFY_CLIENT_SECRET.",
     );
   }
 

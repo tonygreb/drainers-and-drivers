@@ -44,10 +44,12 @@ npm run preview
 | `CRON_SECRET` | Bearer token for `/api/cron/drip` |
 | `JOURNAL_BONUS_ENABLED` | Journal gift codes. Default off. While off, no real code is issued. |
 | `SHOPIFY_STORE_DOMAIN` | Shopify store domain, used only when the journal gift flag is on |
-| `SHOPIFY_ADMIN_ACCESS_TOKEN` | Shopify Admin token for creating a single-use 50% code |
+| `SHOPIFY_ADMIN_ACCESS_TOKEN` | Optional legacy Shopify Admin token. When set, it is used to create a single-use 50% code. |
+| `SHOPIFY_CLIENT_ID` | Dev Dashboard app client id. Used with `SHOPIFY_CLIENT_SECRET` when no admin token is set. |
+| `SHOPIFY_CLIENT_SECRET` | Dev Dashboard app client secret. Never logged. |
 | `SHOPIFY_JOURNAL_PRODUCT_ID` | Product id for one BeFulfilled Journal |
 | `SHOPIFY_JOURNAL_VARIANT_ID` | Variant id used in the cart claim link. Default: `54979521970459` |
-| `SHOPIFY_API_VERSION` | Shopify Admin API version. Default: `2024-10` |
+| `SHOPIFY_API_VERSION` | Shopify Admin API version. Default: `2026-01` |
 | `JOURNAL_BONUS_CODE` | Optional shared fallback code, used only when the flag is on and Shopify credentials are absent |
 
 `RESEND_FROM_EMAIL` must use a domain verified in Resend.
