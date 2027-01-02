@@ -145,7 +145,7 @@ export default function LandingPage() {
           <div className="v3-days-grid">
             {DAYS.map((day) => (
               <article key={day.num} className="v3-day v3-lift">
-                <p className="v3-day-num">{day.num}</p>
+                <span className="v3-day-num">{day.num}</span>
                 <div>
                   <h3>{day.name}</h3>
                   <p>{day.desc}</p>
@@ -177,7 +177,7 @@ export default function LandingPage() {
             </picture>
           </div>
           <div className="v3-wb-copy">
-            <p className="v3-sec-eyebrow">Included free on day one</p>
+            <p className="v3-sec-eyebrow v3-wb-eyebrow">Included free on day one</p>
             <h2>Free 2027 workbook included.</h2>
             <p>
               Stop trying to sort your week in your head. Download the printable 2027 Drainers and Drivers Workbook free the moment you join and map all five days on paper.

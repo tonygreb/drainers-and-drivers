@@ -65,6 +65,21 @@ function playFlipSound(rising: boolean) {
   pop.stop(now + 0.34);
 }
 
+function FlipArrow() {
+  return (
+    <svg className="v3-flip-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M4.5 12a7.5 7.5 0 0 1 12.7-5.4M19.5 12a7.5 7.5 0 0 1-12.7 5.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path d="M16.2 3.8v4.2h4.2M7.8 20.2v-4.2H3.6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function EnergyFlip() {
   const [flipped, setFlipped] = useState(false);
   const [muted, setMuted] = useState(readMuted);
@@ -130,7 +145,7 @@ export default function EnergyFlip() {
             </span>
             <span className="v3-card-quote">Saying yes to everything that steals your morning.</span>
             <span className="v3-card-note">A drainer quietly leaks your focus before noon. Flip it to see the driver.</span>
-            <span className="v3-card-action">Tap to flip into a driver</span>
+            <span className="v3-card-action"><FlipArrow />Tap to flip into a driver</span>
           </span>
           <span className="v3-flip-face v3-flip-back">
             <span className="v3-card-top">
@@ -142,7 +157,7 @@ export default function EnergyFlip() {
             </span>
             <span className="v3-card-quote">Protecting 20 minutes first thing so you own the day.</span>
             <span className="v3-card-note">A driver fuels your focus and gives you energy back. Build five days of these.</span>
-            <span className="v3-card-action">Tap to flip back to drainer</span>
+            <span className="v3-card-action"><FlipArrow />Tap to flip back to drainer</span>
           </span>
         </span>
       </button>
